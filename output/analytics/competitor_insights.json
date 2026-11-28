@@ -2,10 +2,10 @@
   "source": "youtube_api",
   "videos_analyzed": 45,
   "pattern_counts": {
-    "statement": 23,
+    "statement": 22,
     "science-discovery": 1,
+    "number-lead": 8,
     "wh-question": 7,
-    "number-lead": 7,
     "statistic": 4,
     "did-you-know": 3
   },
@@ -29,6 +29,7 @@
     "human",
     "scienceandfun",
     "sciencefacts",
+    "earth",
     "unbelievable",
     "amazing",
     "never",
@@ -37,19 +38,19 @@
   "top_hashtags": [
     "#shorts",
     "#facts",
-    "#viral",
     "#science",
+    "#viral",
     "#knowledge",
-    "#trending",
-    "#education",
-    "#experiment",
-    "#youtubeshorts",
     "#funny",
     "#physics",
-    "#factsmine",
     "#new",
+    "#education",
+    "#trending",
+    "#experiment",
+    "#animation",
+    "#youtubeshorts",
+    "#factsmine",
     "#latest",
-    "#amazing",
     "#didyouknow"
   ],
   "top_topics": [
@@ -60,12 +61,12 @@
     "scienceandfun",
     "physics",
     "sciencefacts",
+    "earth",
     "human",
     "cool",
     "gravity",
     "gifts",
     "ocean",
-    "earth",
     "chemistry",
     "ytshorts",
     "could",
@@ -85,7 +86,7 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 43.1,
+  "avg_duration_secs": 42.9,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
@@ -96,5 +97,5 @@
     "How wound stitches really work",
     "How to Remove Ear Wax"
   ],
-  "timestamp": "2026-11-27T23:40:30"
+  "timestamp": "2026-11-28T22:14:01"
 }
