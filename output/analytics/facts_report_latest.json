@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-28T22:14:01",
+  "timestamp": "2026-11-29T22:15:30",
   "internal": {
     "top5_patterns": [
       {
@@ -30,12 +30,12 @@
   },
   "competitor": {
     "status": "youtube_api",
-    "videos_analyzed": 45,
+    "videos_analyzed": 46,
     "popular_topics": [
       "science",
       "experiment",
-      "ashusir",
       "didn",
+      "ashusir",
       "scienceandfun",
       "physics",
       "sciencefacts",
@@ -44,20 +44,19 @@
     "hashtags": [
       "#shorts",
       "#facts",
-      "#science",
       "#viral",
+      "#science",
       "#knowledge",
+      "#trending",
       "#funny",
       "#physics",
       "#new",
       "#education",
-      "#trending",
       "#experiment",
+      "#didyouknow",
       "#animation",
       "#youtubeshorts",
-      "#factsmine",
-      "#latest",
-      "#didyouknow"
+      "#youtube shorts"
     ],
     "hook_phrases": [
       "This is SO cool",
@@ -89,15 +88,15 @@
       "scienceandfun",
       "sciencefacts",
       "earth",
-      "unbelievable",
       "amazing",
+      "unbelievable",
       "never",
       "fastest"
     ],
     "pattern_counts": {
       "statement": 22,
       "science-discovery": 1,
-      "number-lead": 8,
+      "number-lead": 9,
       "wh-question": 7,
       "statistic": 4,
       "did-you-know": 3
@@ -111,24 +110,28 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "big ten football standings",
-        "adrian morejon",
-        "jude bellingham",
-        "kylian mbappé",
-        "liga española",
-        "judge",
-        "john mateer",
-        "manny diaz",
-        "bergen reilly",
-        "nate sheppard"
+        "hawks vs knicks",
+        "kevin burkhardt",
+        "luis arraez",
+        "josh johnson",
+        "rhamondre stevenson",
+        "arraez",
+        "treylon burks",
+        "atlético-mg x vasco da gama",
+        "sugar ray leonard",
+        "suns vs jazz"
       ]
     },
     "youtube_trending": {
       "status": "ok",
       "topics": [
+        "World Most Dangerous Jobs #shortvideo",
         "China&#39;s Futuristic School 😱",
         "How Much Is Too Much 😱",
         "Walking On Water Trick Revealed! #facts #shorts",
+        "The Lobster 😱",
+        "How Rare Are You 😱",
+        "Animal Fact Time! 🪲 #shorts #kids #learn #animals",
         "10 Facts You Didn’t Know That Could Save Your Life #Shorts",
         "क्या आपको BLACK रंग पसंद है? | Top 3 AMAZING facts | Vanta Black | #shorts #factsmine",
         "Slicing A Bullet In Half?  #3danimationfact #facts #science",
@@ -136,11 +139,7 @@
         "Strongest Glass in The World",
         "IPL Shocking Facts that will blow your mind 🤯🏏 | Kuldeep Singhaniaa #shorts #ipl",
         "How Many Hours Do You Sleep 😱",
-        "Fun Facts That Are Not Funny",
-        "गज़ब के Desi Jugaad 🤣 | Hilarious Desi Jugaad | The Fact | #shorts #trending #viralshorts",
-        "सबसे सुरक्षित Bike 🏍️ | Safest Bike In The World | The Fact | #shorts #ytshorts",
-        "यह गलती कभी मत करना ❌ | Never Make This Mistake | The Fact | #shorts #ytshorts",
-        "The Lobster 😱"
+        "Fun Facts That Are Not Funny"
       ]
     },
     "pytrends": {
@@ -169,9 +168,18 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 232,
+    "total_tests": 233,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,
-  "description_refreshed": 3
+  "playlist_sync": {
+    "Amazing Facts #Shorts": 55,
+    "Animal Facts #Shorts": 5,
+    "Human Body Facts #Shorts": 25,
+    "Space Facts #Shorts": 10,
+    "Earth Science Facts #Shorts": 11,
+    "Ocean Facts #Shorts": 4,
+    "History Facts #Shorts": 3
+  },
+  "description_refreshed": 0
 }

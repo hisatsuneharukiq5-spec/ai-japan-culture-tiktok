@@ -2752,7 +2752,12 @@
     "title_a": "Did you know that a day on Venus is longer than its year? (3 Facts) #Shorts",
     "title_b": "Only 1% of people know this about Mantis Shrimp #Shorts",
     "compare_after_hours": 48,
-    "status": "pending"
+    "status": "learned",
+    "winner": "title_a",
+    "loser": "title_b",
+    "views_a": 7021,
+    "views_b": 1452,
+    "reason": "Compared 48h view counts from facts upload registry"
   },
   {
     "created_at": "2026-11-27T23:40:32",
@@ -2765,6 +2770,13 @@
     "created_at": "2026-11-28T22:14:02",
     "title_a": "Did you know that your skin sheds 30,000 cells every minute? #Shorts",
     "title_b": "The tardigrade is SO cool (3 Facts) #Shorts",
+    "compare_after_hours": 48,
+    "status": "pending"
+  },
+  {
+    "created_at": "2026-11-29T22:15:31",
+    "title_a": "Did you know that your brain runs on just 20 watts? #Shorts",
+    "title_b": "Why Earth's shape is more shocking than you think (3 Facts) #Shorts",
     "compare_after_hours": 48,
     "status": "pending"
   }

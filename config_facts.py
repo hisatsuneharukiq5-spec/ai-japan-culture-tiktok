@@ -59,7 +59,7 @@ ANTHROPIC_MODELS = [
 ]
 
 # FACTS_BRAIN_MANAGED_START
-LEARNED_TOPIC_STYLE = "science, experiment, ashusir, didn, scienceandfun, physics, sciencefacts, earth"
+LEARNED_TOPIC_STYLE = "science, experiment, didn, ashusir, scienceandfun, physics, sciencefacts, earth"
 LEARNED_TITLE_TEMPLATES = [
   "Did you know that {fact}? #Shorts",
   "Only {number}% of people know this about {topic} #Shorts",
@@ -83,20 +83,19 @@ LEARNED_HOOK_PHRASES = [
 LEARNED_HASHTAGS = [
   "#shorts",
   "#facts",
-  "#science",
   "#viral",
+  "#science",
   "#knowledge",
+  "#trending",
   "#funny",
   "#physics",
   "#new",
   "#education",
-  "#trending",
   "#experiment",
+  "#didyouknow",
   "#animation",
   "#youtubeshorts",
-  "#factsmine",
-  "#latest",
-  "#didyouknow"
+  "#youtube shorts"
 ]
 PREFERRED_POST_HOURS = [3, 4, 10, 16, 17]
 # FACTS_BRAIN_MANAGED_END
