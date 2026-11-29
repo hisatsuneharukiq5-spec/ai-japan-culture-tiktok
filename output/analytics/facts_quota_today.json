@@ -1,6 +1,6 @@
 {
   "date": "2026-11-29",
-  "used": 3576,
+  "used": 3627,
   "log": [
     {
       "op": "channels.list",
@@ -176,6 +176,16 @@
       "op": "videos.update",
       "units": 50,
       "ts": "2026-11-29T18:46:18"
+    },
+    {
+      "op": "channels.list",
+      "units": 1,
+      "ts": "2026-11-29T18:54:11"
+    },
+    {
+      "op": "commentThreads.insert",
+      "units": 50,
+      "ts": "2026-11-29T18:54:26"
     }
   ]
 }
