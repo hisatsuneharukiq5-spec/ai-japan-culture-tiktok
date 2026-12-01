@@ -673,6 +673,21 @@
       "file_sha256": "d527f47ad41cbb8655bf993e5552925c1becb8029d6e9fb385c0aabaf8b639c0",
       "script_sha256": "4d7ec2e93982d38d9185ad8db78c55261bbe758392699e27c51a724e019811d7",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-01T08:00:46.672605+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "4NgdvwuQY7k",
+      "video_url": "https://www.youtube.com/shorts/4NgdvwuQY7k",
+      "title": "He Attacked 50 People Before Dawn — Neve #Shorts #DarkHistory #Mystery",
+      "topic": "The Original Night Stalker Case",
+      "title_pattern_type": "number_hook",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261201_075941.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_4NgdvwuQY7k_He_Attacked_50_People_Before_Dawn_Neve_Shorts_DarkHistory_My.jpg",
+      "file_sha256": "cb691349038d9aea9f2ab91b306231b27fb53b9c69daf4be0808046228c3c881",
+      "script_sha256": "eb7fb4d67afd1f9b160286bbc657b2c0fb04be1da34ae9c975041e830e78461c",
+      "status": "uploaded"
     }
   ]
 }
