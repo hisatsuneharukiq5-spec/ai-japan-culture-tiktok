@@ -87,15 +87,16 @@ LEARNED_HASHTAGS = [
   "#science",
   "#knowledge",
   "#trending",
-  "#funny",
   "#physics",
-  "#new",
   "#education",
   "#experiment",
-  "#didyouknow",
-  "#animation",
   "#youtubeshorts",
-  "#youtube shorts"
+  "#youtube shorts",
+  "#funny",
+  "#factsmine",
+  "#new",
+  "#latest",
+  "#didyouknow"
 ]
 PREFERRED_POST_HOURS = [3, 4, 10, 16, 17]
 # FACTS_BRAIN_MANAGED_END

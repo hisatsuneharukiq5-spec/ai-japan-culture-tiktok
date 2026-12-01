@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-29T22:15:30",
+  "timestamp": "2026-12-01T06:01:24",
   "internal": {
     "top5_patterns": [
       {
@@ -30,7 +30,7 @@
   },
   "competitor": {
     "status": "youtube_api",
-    "videos_analyzed": 46,
+    "videos_analyzed": 45,
     "popular_topics": [
       "science",
       "experiment",
@@ -48,15 +48,16 @@
       "#science",
       "#knowledge",
       "#trending",
-      "#funny",
       "#physics",
-      "#new",
       "#education",
       "#experiment",
-      "#didyouknow",
-      "#animation",
       "#youtubeshorts",
-      "#youtube shorts"
+      "#youtube shorts",
+      "#funny",
+      "#factsmine",
+      "#new",
+      "#latest",
+      "#didyouknow"
     ],
     "hook_phrases": [
       "This is SO cool",
@@ -96,7 +97,7 @@
     "pattern_counts": {
       "statement": 22,
       "science-discovery": 1,
-      "number-lead": 9,
+      "number-lead": 8,
       "wh-question": 7,
       "statistic": 4,
       "did-you-know": 3
@@ -110,16 +111,16 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "hawks vs knicks",
-        "kevin burkhardt",
-        "luis arraez",
-        "josh johnson",
-        "rhamondre stevenson",
-        "arraez",
-        "treylon burks",
-        "atlético-mg x vasco da gama",
-        "sugar ray leonard",
-        "suns vs jazz"
+        "salli newman",
+        "supreme court assault weapons ban",
+        "disneyland",
+        "dc studios executive leadership change",
+        "dylan cardwell",
+        "cyber attack canada",
+        "nme",
+        "chi",
+        "gabe vincent",
+        "timothee chalamet"
       ]
     },
     "youtube_trending": {
@@ -129,9 +130,6 @@
         "China&#39;s Futuristic School 😱",
         "How Much Is Too Much 😱",
         "Walking On Water Trick Revealed! #facts #shorts",
-        "The Lobster 😱",
-        "How Rare Are You 😱",
-        "Animal Fact Time! 🪲 #shorts #kids #learn #animals",
         "10 Facts You Didn’t Know That Could Save Your Life #Shorts",
         "क्या आपको BLACK रंग पसंद है? | Top 3 AMAZING facts | Vanta Black | #shorts #factsmine",
         "Slicing A Bullet In Half?  #3danimationfact #facts #science",
@@ -139,7 +137,10 @@
         "Strongest Glass in The World",
         "IPL Shocking Facts that will blow your mind 🤯🏏 | Kuldeep Singhaniaa #shorts #ipl",
         "How Many Hours Do You Sleep 😱",
-        "Fun Facts That Are Not Funny"
+        "Fun Facts That Are Not Funny",
+        "गज़ब के Desi Jugaad 🤣 | Hilarious Desi Jugaad | The Fact | #shorts #trending #viralshorts",
+        "सबसे सुरक्षित Bike 🏍️ | Safest Bike In The World | The Fact | #shorts #ytshorts",
+        "यह गलती कभी मत करना ❌ | Never Make This Mistake | The Fact | #shorts #ytshorts"
       ]
     },
     "pytrends": {
@@ -147,9 +148,8 @@
       "topics": []
     },
     "seasonal": [
-      "space exploration",
-      "human body mysteries",
-      "extreme nature facts"
+      "winter space phenomena",
+      "holiday science myths"
     ]
   },
   "video_quality": {
@@ -168,18 +168,9 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 233,
+    "total_tests": 234,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,
-  "playlist_sync": {
-    "Amazing Facts #Shorts": 55,
-    "Animal Facts #Shorts": 5,
-    "Human Body Facts #Shorts": 25,
-    "Space Facts #Shorts": 10,
-    "Earth Science Facts #Shorts": 11,
-    "Ocean Facts #Shorts": 4,
-    "History Facts #Shorts": 3
-  },
-  "description_refreshed": 0
+  "description_refreshed": 3
 }
