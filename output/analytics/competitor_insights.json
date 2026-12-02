@@ -1,11 +1,11 @@
 {
   "source": "youtube_api",
-  "videos_analyzed": 45,
+  "videos_analyzed": 46,
   "pattern_counts": {
-    "statement": 22,
+    "statement": 24,
     "science-discovery": 1,
     "number-lead": 8,
-    "wh-question": 7,
+    "wh-question": 6,
     "statistic": 4,
     "did-you-know": 3
   },
@@ -25,12 +25,11 @@
     "science",
     "experiment",
     "physics",
+    "amazing",
     "ashusir",
     "human",
     "scienceandfun",
     "sciencefacts",
-    "earth",
-    "amazing",
     "unbelievable",
     "never",
     "fastest"
@@ -38,42 +37,41 @@
   "top_hashtags": [
     "#shorts",
     "#facts",
-    "#viral",
     "#science",
+    "#viral",
     "#knowledge",
     "#trending",
-    "#physics",
     "#education",
     "#experiment",
     "#youtubeshorts",
     "#youtube shorts",
     "#funny",
+    "#physics",
     "#factsmine",
-    "#new",
     "#latest",
     "#didyouknow"
   ],
   "top_topics": [
     "science",
     "experiment",
+    "physics",
     "didn",
     "ashusir",
+    "amazing",
     "scienceandfun",
-    "physics",
     "sciencefacts",
-    "earth",
     "human",
     "cool",
     "gravity",
     "gifts",
     "ocean",
+    "earth",
     "chemistry",
     "ytshorts",
     "could",
     "without",
     "want",
-    "experiments",
-    "frozen"
+    "experiments"
   ],
   "title_templates": [
     "Did you know that {fact}? #Shorts",
@@ -86,7 +84,7 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 42.6,
+  "avg_duration_secs": 42.8,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
@@ -97,5 +95,5 @@
     "How wound stitches really work",
     "How to Remove Ear Wax"
   ],
-  "timestamp": "2026-12-01T06:01:23"
+  "timestamp": "2026-12-02T13:13:38"
 }

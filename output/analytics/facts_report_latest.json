@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-01T06:01:24",
+  "timestamp": "2026-12-02T13:13:39",
   "internal": {
     "top5_patterns": [
       {
@@ -30,32 +30,31 @@
   },
   "competitor": {
     "status": "youtube_api",
-    "videos_analyzed": 45,
+    "videos_analyzed": 46,
     "popular_topics": [
       "science",
       "experiment",
+      "physics",
       "didn",
       "ashusir",
+      "amazing",
       "scienceandfun",
-      "physics",
-      "sciencefacts",
-      "earth"
+      "sciencefacts"
     ],
     "hashtags": [
       "#shorts",
       "#facts",
-      "#viral",
       "#science",
+      "#viral",
       "#knowledge",
       "#trending",
-      "#physics",
       "#education",
       "#experiment",
       "#youtubeshorts",
       "#youtube shorts",
       "#funny",
+      "#physics",
       "#factsmine",
-      "#new",
       "#latest",
       "#didyouknow"
     ],
@@ -84,21 +83,20 @@
       "science",
       "experiment",
       "physics",
+      "amazing",
       "ashusir",
       "human",
       "scienceandfun",
       "sciencefacts",
-      "earth",
-      "amazing",
       "unbelievable",
       "never",
       "fastest"
     ],
     "pattern_counts": {
-      "statement": 22,
+      "statement": 24,
       "science-discovery": 1,
       "number-lead": 8,
-      "wh-question": 7,
+      "wh-question": 6,
       "statistic": 4,
       "did-you-know": 3
     },
@@ -111,16 +109,16 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "salli newman",
-        "supreme court assault weapons ban",
-        "disneyland",
-        "dc studios executive leadership change",
-        "dylan cardwell",
-        "cyber attack canada",
-        "nme",
-        "chi",
-        "gabe vincent",
-        "timothee chalamet"
+        "christmas music",
+        "national signing day 2026",
+        "wordle — the new york times",
+        "miniseries",
+        "us-iran",
+        "tim teter",
+        "weather houston",
+        "bobby petrino arkansas state interview",
+        "line of fire",
+        "沈晓明"
       ]
     },
     "youtube_trending": {
@@ -130,6 +128,7 @@
         "China&#39;s Futuristic School 😱",
         "How Much Is Too Much 😱",
         "Walking On Water Trick Revealed! #facts #shorts",
+        "This Video Can Save Your Life 😱",
         "10 Facts You Didn’t Know That Could Save Your Life #Shorts",
         "क्या आपको BLACK रंग पसंद है? | Top 3 AMAZING facts | Vanta Black | #shorts #factsmine",
         "Slicing A Bullet In Half?  #3danimationfact #facts #science",
@@ -139,8 +138,7 @@
         "How Many Hours Do You Sleep 😱",
         "Fun Facts That Are Not Funny",
         "गज़ब के Desi Jugaad 🤣 | Hilarious Desi Jugaad | The Fact | #shorts #trending #viralshorts",
-        "सबसे सुरक्षित Bike 🏍️ | Safest Bike In The World | The Fact | #shorts #ytshorts",
-        "यह गलती कभी मत करना ❌ | Never Make This Mistake | The Fact | #shorts #ytshorts"
+        "सबसे सुरक्षित Bike 🏍️ | Safest Bike In The World | The Fact | #shorts #ytshorts"
       ]
     },
     "pytrends": {
@@ -154,7 +152,7 @@
   },
   "video_quality": {
     "status": "ok",
-    "avg_real_clips": 28.8,
+    "avg_real_clips": 28.7,
     "avg_lavfi_clips": 0,
     "avg_static_skipped": 0,
     "lavfi_rate_pct": 0.0,
@@ -168,7 +166,7 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 234,
+    "total_tests": 235,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,
