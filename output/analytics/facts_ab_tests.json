@@ -2800,12 +2800,24 @@
     "title_a": "Did you know that a day on Venus is longer than its year? (3 Facts) #Shorts",
     "title_b": "Why Earth's shape is more shocking than you think (3 Facts) #Shorts",
     "compare_after_hours": 48,
-    "status": "pending"
+    "status": "learned",
+    "winner": "title_a",
+    "loser": "title_b",
+    "views_a": 7049,
+    "views_b": 208,
+    "reason": "Compared 48h view counts from facts upload registry"
   },
   {
     "created_at": "2026-12-02T13:13:39",
     "title_a": "Did you know that the Sun holds 99.86% of our solar system's mass? #Shorts",
     "title_b": "Why the deep ocean is more shocking than you think (3 Facts) #Shorts",
+    "compare_after_hours": 48,
+    "status": "pending"
+  },
+  {
+    "created_at": "2026-12-03T17:27:22",
+    "title_a": "Did you know that your brain runs on just 20 watts? #Shorts",
+    "title_b": "Tardigrades are SO cool (3 Facts) #Shorts",
     "compare_after_hours": 48,
     "status": "pending"
   }

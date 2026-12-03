@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-02T13:13:39",
+  "timestamp": "2026-12-03T17:27:21",
   "internal": {
     "top5_patterns": [
       {
@@ -109,28 +109,27 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "christmas music",
-        "national signing day 2026",
-        "wordle — the new york times",
-        "miniseries",
-        "us-iran",
-        "tim teter",
-        "weather houston",
-        "bobby petrino arkansas state interview",
-        "line of fire",
-        "沈晓明"
+        "senator gallego",
+        "home",
+        "doug christie",
+        "al-hilal vs diriyah",
+        "senator kim",
+        "colter shaw tracker season 4 updates",
+        "raphael warnock",
+        "ava duvernay",
+        "ps5 system software update",
+        "iron man game trailer"
       ]
     },
     "youtube_trending": {
       "status": "ok",
       "topics": [
-        "World Most Dangerous Jobs #shortvideo",
         "China&#39;s Futuristic School 😱",
         "How Much Is Too Much 😱",
         "Walking On Water Trick Revealed! #facts #shorts",
         "This Video Can Save Your Life 😱",
-        "10 Facts You Didn’t Know That Could Save Your Life #Shorts",
         "क्या आपको BLACK रंग पसंद है? | Top 3 AMAZING facts | Vanta Black | #shorts #factsmine",
+        "10 Facts You Didn’t Know That Could Save Your Life #Shorts",
         "Slicing A Bullet In Half?  #3danimationfact #facts #science",
         "Inside A Camel Hump 😱",
         "Strongest Glass in The World",
@@ -138,6 +137,7 @@
         "How Many Hours Do You Sleep 😱",
         "Fun Facts That Are Not Funny",
         "गज़ब के Desi Jugaad 🤣 | Hilarious Desi Jugaad | The Fact | #shorts #trending #viralshorts",
+        "How Deep The Ocean REALLY Is",
         "सबसे सुरक्षित Bike 🏍️ | Safest Bike In The World | The Fact | #shorts #ytshorts"
       ]
     },
@@ -166,7 +166,7 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 235,
+    "total_tests": 236,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,
