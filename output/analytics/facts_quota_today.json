@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "used": 3834,
+  "used": 5598,
   "log": [
     {
       "op": "channels.list",
@@ -241,6 +241,96 @@
       "op": "channels.list",
       "units": 1,
       "ts": "2026-12-03T21:50:44"
+    },
+    {
+      "op": "channels.list",
+      "units": 1,
+      "ts": "2026-12-04T03:05:53"
+    },
+    {
+      "op": "channels.list",
+      "units": 1,
+      "ts": "2026-12-04T03:06:06"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-04T03:06:06"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-04T03:06:07"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-04T03:06:07"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-04T03:06:07"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-04T03:06:08"
+    },
+    {
+      "op": "channels.list",
+      "units": 1,
+      "ts": "2026-12-04T03:08:32"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-04T03:08:32"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-04T03:08:32"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-04T03:08:32"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-04T03:08:32"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-04T03:08:33"
+    },
+    {
+      "op": "videos.insert",
+      "units": 1600,
+      "ts": "2026-12-04T03:08:36"
+    },
+    {
+      "op": "thumbnails.set",
+      "units": 50,
+      "ts": "2026-12-04T03:08:39"
+    },
+    {
+      "op": "playlistItems.insert",
+      "units": 50,
+      "ts": "2026-12-04T03:08:54"
+    },
+    {
+      "op": "videos.list",
+      "units": 1,
+      "ts": "2026-12-04T03:09:12"
+    },
+    {
+      "op": "videos.update",
+      "units": 50,
+      "ts": "2026-12-04T03:09:12"
     }
   ]
 }
