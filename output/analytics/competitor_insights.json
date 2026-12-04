@@ -1,38 +1,39 @@
 {
   "source": "youtube_api",
-  "videos_analyzed": 46,
+  "videos_analyzed": 50,
   "pattern_counts": {
-    "statement": 24,
+    "statement": 27,
     "science-discovery": 1,
-    "number-lead": 8,
-    "wh-question": 6,
-    "statistic": 4,
-    "did-you-know": 3
+    "statistic": 6,
+    "wh-question": 7,
+    "number-lead": 7,
+    "did-you-know": 2
   },
   "top_hooks": [
     "This is SO cool",
     "What Is The Real Shape",
     "Never Do This | Science",
+    "The Last Country Norway",
     "This can help make Artificial",
     "How Deep Do Humans Have",
-    "Did You Know That In",
+    "What If You Were 4D",
     "How wound stitches really work",
-    "How to Remove Ear Wax",
-    "Did You Know This Fact",
-    "Did You Know: Titanic Fun"
+    "Did You Know This Fact"
   ],
   "power_words": [
     "science",
     "experiment",
     "physics",
-    "amazing",
     "ashusir",
-    "human",
-    "scienceandfun",
     "sciencefacts",
-    "unbelievable",
+    "scienceandfun",
+    "human",
+    "shock",
+    "shocking",
+    "amazing",
     "never",
-    "fastest"
+    "fastest",
+    "unbelievable"
   ],
   "top_hashtags": [
     "#shorts",
@@ -40,14 +41,15 @@
     "#science",
     "#viral",
     "#knowledge",
-    "#trending",
-    "#education",
-    "#experiment",
-    "#youtubeshorts",
-    "#youtube shorts",
-    "#funny",
+    "#short",
     "#physics",
     "#factsmine",
+    "#education",
+    "#trending",
+    "#sciencefacts",
+    "#experiment",
+    "#youtubeshorts",
+    "#funny",
     "#latest",
     "#didyouknow"
   ],
@@ -57,21 +59,21 @@
     "physics",
     "didn",
     "ashusir",
-    "amazing",
-    "scienceandfun",
     "sciencefacts",
-    "human",
+    "scienceandfun",
     "cool",
     "gravity",
     "gifts",
+    "funny",
+    "strongest",
     "ocean",
+    "journey",
     "earth",
+    "shocking",
     "chemistry",
     "ytshorts",
-    "could",
-    "without",
-    "want",
-    "experiments"
+    "human",
+    "want"
   ],
   "title_templates": [
     "Did you know that {fact}? #Shorts",
@@ -84,16 +86,16 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 42.8,
+  "avg_duration_secs": 42.9,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
     "Never Do This | Science",
+    "The Last Country Norway",
     "This can help make Artificial",
     "How Deep Do Humans Have",
-    "Did You Know That In",
-    "How wound stitches really work",
-    "How to Remove Ear Wax"
+    "What If You Were 4D",
+    "How wound stitches really work"
   ],
-  "timestamp": "2026-12-03T17:27:21"
+  "timestamp": "2026-12-04T22:42:18"
 }
