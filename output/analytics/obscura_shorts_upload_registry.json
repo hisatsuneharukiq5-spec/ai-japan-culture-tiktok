@@ -688,6 +688,21 @@
       "file_sha256": "cb691349038d9aea9f2ab91b306231b27fb53b9c69daf4be0808046228c3c881",
       "script_sha256": "eb7fb4d67afd1f9b160286bbc657b2c0fb04be1da34ae9c975041e830e78461c",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-05T00:38:46.774337+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "4FM3zzdKBFo",
+      "video_url": "https://www.youtube.com/shorts/4FM3zzdKBFo",
+      "title": "He Only Killed When the Moon Rose #Shorts #DarkHistory #Mystery",
+      "topic": "The Texarkana Moonlight Murders",
+      "title_pattern_type": "emotion_word_present",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261205_003737.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_4FM3zzdKBFo_He_Only_Killed_When_the_Moon_Rose_Shorts_DarkHistory_Mystery.jpg",
+      "file_sha256": "4f4734eef5743e06f9d332fd597932fbf595a989d09ed0d59e55db4f65b36344",
+      "script_sha256": "730228007eadecb66e104e2a46705b23f558dc65b3a000ad2a702df99867d32d",
+      "status": "uploaded"
     }
   ]
 }
