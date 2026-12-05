@@ -1,13 +1,13 @@
 {
   "source": "youtube_api",
-  "videos_analyzed": 50,
+  "videos_analyzed": 47,
   "pattern_counts": {
-    "statement": 27,
+    "statement": 25,
     "science-discovery": 1,
-    "statistic": 6,
-    "wh-question": 7,
-    "number-lead": 7,
-    "did-you-know": 2
+    "number-lead": 8,
+    "wh-question": 6,
+    "statistic": 4,
+    "did-you-know": 3
   },
   "top_hooks": [
     "This is SO cool",
@@ -16,8 +16,9 @@
     "The Last Country Norway",
     "This can help make Artificial",
     "How Deep Do Humans Have",
-    "What If You Were 4D",
+    "Did You Know That In",
     "How wound stitches really work",
+    "How to Remove Ear Wax",
     "Did You Know This Fact"
   ],
   "power_words": [
@@ -26,54 +27,51 @@
     "physics",
     "ashusir",
     "sciencefacts",
-    "scienceandfun",
     "human",
-    "shock",
-    "shocking",
+    "scienceandfun",
     "amazing",
+    "unbelievable",
     "never",
-    "fastest",
-    "unbelievable"
+    "fastest"
   ],
   "top_hashtags": [
     "#shorts",
     "#facts",
     "#science",
     "#viral",
-    "#knowledge",
-    "#short",
-    "#physics",
-    "#factsmine",
-    "#education",
     "#trending",
+    "#funny",
+    "#knowledge",
+    "#education",
     "#sciencefacts",
     "#experiment",
+    "#didyouknow",
+    "#animation",
     "#youtubeshorts",
-    "#funny",
-    "#latest",
-    "#didyouknow"
+    "#youtube shorts",
+    "#physics"
   ],
   "top_topics": [
     "science",
     "experiment",
     "physics",
-    "didn",
     "ashusir",
     "sciencefacts",
+    "didn",
     "scienceandfun",
+    "human",
     "cool",
     "gravity",
     "gifts",
-    "funny",
-    "strongest",
     "ocean",
     "journey",
     "earth",
-    "shocking",
     "chemistry",
     "ytshorts",
-    "human",
-    "want"
+    "without",
+    "amazing",
+    "want",
+    "experiments"
   ],
   "title_templates": [
     "Did you know that {fact}? #Shorts",
@@ -86,7 +84,7 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 42.9,
+  "avg_duration_secs": 42.6,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
@@ -94,8 +92,8 @@
     "The Last Country Norway",
     "This can help make Artificial",
     "How Deep Do Humans Have",
-    "What If You Were 4D",
+    "Did You Know That In",
     "How wound stitches really work"
   ],
-  "timestamp": "2026-12-04T22:42:18"
+  "timestamp": "2026-12-05T22:27:44"
 }

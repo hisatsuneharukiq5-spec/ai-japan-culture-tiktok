@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-04T22:42:19",
+  "timestamp": "2026-12-05T22:27:45",
   "internal": {
     "top5_patterns": [
       {
@@ -30,34 +30,33 @@
   },
   "competitor": {
     "status": "youtube_api",
-    "videos_analyzed": 50,
+    "videos_analyzed": 47,
     "popular_topics": [
       "science",
       "experiment",
       "physics",
-      "didn",
       "ashusir",
       "sciencefacts",
+      "didn",
       "scienceandfun",
-      "cool"
+      "human"
     ],
     "hashtags": [
       "#shorts",
       "#facts",
       "#science",
       "#viral",
-      "#knowledge",
-      "#short",
-      "#physics",
-      "#factsmine",
-      "#education",
       "#trending",
+      "#funny",
+      "#knowledge",
+      "#education",
       "#sciencefacts",
       "#experiment",
+      "#didyouknow",
+      "#animation",
       "#youtubeshorts",
-      "#funny",
-      "#latest",
-      "#didyouknow"
+      "#youtube shorts",
+      "#physics"
     ],
     "hook_phrases": [
       "This is SO cool",
@@ -66,7 +65,7 @@
       "The Last Country Norway",
       "This can help make Artificial",
       "How Deep Do Humans Have",
-      "What If You Were 4D",
+      "Did You Know That In",
       "How wound stitches really work"
     ],
     "title_templates": [
@@ -86,22 +85,20 @@
       "physics",
       "ashusir",
       "sciencefacts",
-      "scienceandfun",
       "human",
-      "shock",
-      "shocking",
+      "scienceandfun",
       "amazing",
+      "unbelievable",
       "never",
-      "fastest",
-      "unbelievable"
+      "fastest"
     ],
     "pattern_counts": {
-      "statement": 27,
+      "statement": 25,
       "science-discovery": 1,
-      "statistic": 6,
-      "wh-question": 7,
-      "number-lead": 7,
-      "did-you-know": 2
+      "number-lead": 8,
+      "wh-question": 6,
+      "statistic": 4,
+      "did-you-know": 3
     },
     "optimal_length_seconds": [
       55,
@@ -112,21 +109,22 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "vladimir tarasenko",
-        "76ers vs hawks",
-        "cboe volatility index",
-        "jax state vs liberty",
-        "tom holland",
-        "hula bowl",
-        "winter storm warning",
-        "jurickson profar",
-        "victor wembanyama stats",
-        "us travel association government shutdown warning"
+        "fc barcelona vs rc celta de vigo standings",
+        "cleetus mcfarland",
+        "taylor sheridan",
+        "anthony gordon",
+        "fawn weaver",
+        "unlv vs san diego st",
+        "erling haaland",
+        "charles iii",
+        "rockefeller center",
+        "paris hilton"
       ]
     },
     "youtube_trending": {
       "status": "ok",
       "topics": [
+        "World Most Dangerous Jobs #shortvideo",
         "China&#39;s Futuristic School 😱",
         "How Much Is Too Much 😱",
         "Walking On Water Trick Revealed! #facts #shorts",
@@ -136,10 +134,9 @@
         "Pictures That Confused The Internet #shorts",
         "Inside A Camel Hump 😱",
         "Strongest Glass in The World",
-        "IPL Shocking Facts that will blow your mind 🤯🏏 | Kuldeep Singhaniaa #shorts #ipl",
         "How Many Hours Do You Sleep 😱",
         "Fun Facts That Are Not Funny",
-        "How Deep The Ocean REALLY Is",
+        "गज़ब के Desi Jugaad 🤣 | Hilarious Desi Jugaad | The Fact | #shorts #trending #viralshorts",
         "सबसे सुरक्षित Bike 🏍️ | Safest Bike In The World | The Fact | #shorts #ytshorts",
         "यह गलती कभी मत करना ❌ | Never Make This Mistake | The Fact | #shorts #ytshorts"
       ]
@@ -169,7 +166,7 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 237,
+    "total_tests": 238,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,

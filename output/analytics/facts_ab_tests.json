@@ -2824,12 +2824,24 @@
     "title_a": "Did you know that your brain runs on just 20 watts? #Shorts",
     "title_b": "Tardigrades are SO cool (3 Facts) #Shorts",
     "compare_after_hours": 48,
-    "status": "pending"
+    "status": "learned",
+    "winner": "title_a",
+    "loser": "title_b",
+    "views_a": 7219,
+    "views_b": 22,
+    "reason": "Compared 48h view counts from facts upload registry"
   },
   {
     "created_at": "2026-12-04T22:42:21",
     "title_a": "Did you know that octopuses have three hearts and blue blood? (3 Facts) #Shorts",
     "title_b": "4 honey facts that will blow your mind #Shorts",
+    "compare_after_hours": 48,
+    "status": "pending"
+  },
+  {
+    "created_at": "2026-12-05T22:27:45",
+    "title_a": "Did you know that your brain runs on just 20 watts? #Shorts",
+    "title_b": "5 octopus facts that will blow your mind #Shorts",
     "compare_after_hours": 48,
     "status": "pending"
   }
