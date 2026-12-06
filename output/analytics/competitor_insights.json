@@ -1,8 +1,8 @@
 {
   "source": "youtube_api",
-  "videos_analyzed": 47,
+  "videos_analyzed": 46,
   "pattern_counts": {
-    "statement": 25,
+    "statement": 24,
     "science-discovery": 1,
     "number-lead": 8,
     "wh-question": 6,
@@ -13,13 +13,13 @@
     "This is SO cool",
     "What Is The Real Shape",
     "Never Do This | Science",
-    "The Last Country Norway",
     "This can help make Artificial",
     "How Deep Do Humans Have",
     "Did You Know That In",
     "How wound stitches really work",
     "How to Remove Ear Wax",
-    "Did You Know This Fact"
+    "Did You Know This Fact",
+    "Did You Know: Titanic Fun"
   ],
   "power_words": [
     "science",
@@ -28,8 +28,8 @@
     "ashusir",
     "sciencefacts",
     "human",
-    "scienceandfun",
     "amazing",
+    "scienceandfun",
     "unbelievable",
     "never",
     "fastest"
@@ -39,17 +39,17 @@
     "#facts",
     "#science",
     "#viral",
+    "#knowledge",
     "#trending",
     "#funny",
-    "#knowledge",
     "#education",
-    "#sciencefacts",
     "#experiment",
     "#didyouknow",
     "#animation",
     "#youtubeshorts",
     "#youtube shorts",
-    "#physics"
+    "#physics",
+    "#factsmine"
   ],
   "top_topics": [
     "science",
@@ -59,6 +59,7 @@
     "sciencefacts",
     "didn",
     "scienceandfun",
+    "amazing",
     "human",
     "cool",
     "gravity",
@@ -69,7 +70,6 @@
     "chemistry",
     "ytshorts",
     "without",
-    "amazing",
     "want",
     "experiments"
   ],
@@ -89,11 +89,11 @@
     "This is SO cool",
     "What Is The Real Shape",
     "Never Do This | Science",
-    "The Last Country Norway",
     "This can help make Artificial",
     "How Deep Do Humans Have",
     "Did You Know That In",
-    "How wound stitches really work"
+    "How wound stitches really work",
+    "How to Remove Ear Wax"
   ],
-  "timestamp": "2026-12-05T22:27:44"
+  "timestamp": "2026-12-06T22:28:42"
 }

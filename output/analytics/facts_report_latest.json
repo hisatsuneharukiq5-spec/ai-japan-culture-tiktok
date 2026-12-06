@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-05T22:27:45",
+  "timestamp": "2026-12-06T22:28:42",
   "internal": {
     "top5_patterns": [
       {
@@ -30,7 +30,7 @@
   },
   "competitor": {
     "status": "youtube_api",
-    "videos_analyzed": 47,
+    "videos_analyzed": 46,
     "popular_topics": [
       "science",
       "experiment",
@@ -39,34 +39,34 @@
       "sciencefacts",
       "didn",
       "scienceandfun",
-      "human"
+      "amazing"
     ],
     "hashtags": [
       "#shorts",
       "#facts",
       "#science",
       "#viral",
+      "#knowledge",
       "#trending",
       "#funny",
-      "#knowledge",
       "#education",
-      "#sciencefacts",
       "#experiment",
       "#didyouknow",
       "#animation",
       "#youtubeshorts",
       "#youtube shorts",
-      "#physics"
+      "#physics",
+      "#factsmine"
     ],
     "hook_phrases": [
       "This is SO cool",
       "What Is The Real Shape",
       "Never Do This | Science",
-      "The Last Country Norway",
       "This can help make Artificial",
       "How Deep Do Humans Have",
       "Did You Know That In",
-      "How wound stitches really work"
+      "How wound stitches really work",
+      "How to Remove Ear Wax"
     ],
     "title_templates": [
       "Did you know that {fact}? #Shorts",
@@ -86,14 +86,14 @@
       "ashusir",
       "sciencefacts",
       "human",
-      "scienceandfun",
       "amazing",
+      "scienceandfun",
       "unbelievable",
       "never",
       "fastest"
     ],
     "pattern_counts": {
-      "statement": 25,
+      "statement": 24,
       "science-discovery": 1,
       "number-lead": 8,
       "wh-question": 6,
@@ -109,16 +109,16 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "fc barcelona vs rc celta de vigo standings",
-        "cleetus mcfarland",
-        "taylor sheridan",
-        "anthony gordon",
-        "fawn weaver",
-        "unlv vs san diego st",
-        "erling haaland",
-        "charles iii",
-        "rockefeller center",
-        "paris hilton"
+        "the motley fool",
+        "jacob rodriguez",
+        "eli stowers",
+        "wizards vs knicks",
+        "magic vs cavaliers",
+        "kansas vs missouri",
+        "hunter henry",
+        "bill self",
+        "mike vrabel",
+        "tornado watch atlanta"
       ]
     },
     "youtube_trending": {
@@ -134,11 +134,11 @@
         "Pictures That Confused The Internet #shorts",
         "Inside A Camel Hump 😱",
         "Strongest Glass in The World",
+        "IPL Shocking Facts that will blow your mind 🤯🏏 | Kuldeep Singhaniaa #shorts #ipl",
         "How Many Hours Do You Sleep 😱",
         "Fun Facts That Are Not Funny",
         "गज़ब के Desi Jugaad 🤣 | Hilarious Desi Jugaad | The Fact | #shorts #trending #viralshorts",
-        "सबसे सुरक्षित Bike 🏍️ | Safest Bike In The World | The Fact | #shorts #ytshorts",
-        "यह गलती कभी मत करना ❌ | Never Make This Mistake | The Fact | #shorts #ytshorts"
+        "सबसे सुरक्षित Bike 🏍️ | Safest Bike In The World | The Fact | #shorts #ytshorts"
       ]
     },
     "pytrends": {
@@ -152,9 +152,9 @@
   },
   "video_quality": {
     "status": "ok",
-    "avg_real_clips": 28.6,
+    "avg_real_clips": 28.5,
     "avg_lavfi_clips": 0,
-    "avg_static_skipped": 0,
+    "avg_static_skipped": 0.0,
     "lavfi_rate_pct": 0.0,
     "suggestions": []
   },
@@ -166,9 +166,18 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 238,
+    "total_tests": 239,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,
-  "description_refreshed": 3
+  "playlist_sync": {
+    "Amazing Facts #Shorts": 55,
+    "Animal Facts #Shorts": 5,
+    "Human Body Facts #Shorts": 25,
+    "Space Facts #Shorts": 10,
+    "Earth Science Facts #Shorts": 11,
+    "Ocean Facts #Shorts": 4,
+    "History Facts #Shorts": 3
+  },
+  "description_refreshed": 0
 }
