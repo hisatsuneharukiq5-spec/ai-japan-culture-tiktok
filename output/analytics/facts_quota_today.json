@@ -1,376 +1,96 @@
 {
-  "date": "2026-12-07",
-  "used": 5655,
+  "date": "2026-12-08",
+  "used": 1764,
   "log": [
     {
       "op": "channels.list",
       "units": 1,
-      "ts": "2026-12-07T11:23:11"
+      "ts": "2026-12-08T13:05:54"
     },
     {
       "op": "channels.list",
       "units": 1,
-      "ts": "2026-12-07T11:23:22"
+      "ts": "2026-12-08T13:06:11"
     },
     {
       "op": "playlistItems.list",
       "units": 1,
-      "ts": "2026-12-07T11:23:22"
+      "ts": "2026-12-08T13:06:11"
     },
     {
       "op": "playlistItems.list",
       "units": 1,
-      "ts": "2026-12-07T11:23:23"
+      "ts": "2026-12-08T13:06:11"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-08T13:06:12"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-08T13:06:12"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-08T13:06:12"
     },
     {
       "op": "channels.list",
       "units": 1,
-      "ts": "2026-12-07T11:23:43"
+      "ts": "2026-12-08T13:08:22"
     },
     {
       "op": "playlistItems.list",
       "units": 1,
-      "ts": "2026-12-07T11:23:43"
+      "ts": "2026-12-08T13:08:22"
     },
     {
       "op": "playlistItems.list",
       "units": 1,
-      "ts": "2026-12-07T11:23:43"
+      "ts": "2026-12-08T13:08:22"
     },
     {
       "op": "playlistItems.list",
       "units": 1,
-      "ts": "2026-12-07T11:23:44"
+      "ts": "2026-12-08T13:08:23"
     },
     {
       "op": "playlistItems.list",
       "units": 1,
-      "ts": "2026-12-07T11:23:44"
+      "ts": "2026-12-08T13:08:23"
     },
     {
       "op": "playlistItems.list",
       "units": 1,
-      "ts": "2026-12-07T11:23:45"
-    },
-    {
-      "op": "channels.list",
-      "units": 1,
-      "ts": "2026-12-07T11:26:10"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-07T11:26:10"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-07T11:26:11"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-07T11:26:11"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-07T11:26:11"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-07T11:26:12"
+      "ts": "2026-12-08T13:08:23"
     },
     {
       "op": "videos.insert",
       "units": 1600,
-      "ts": "2026-12-07T11:26:14"
+      "ts": "2026-12-08T13:08:26"
     },
     {
       "op": "thumbnails.set",
       "units": 50,
-      "ts": "2026-12-07T11:26:16"
+      "ts": "2026-12-08T13:08:29"
     },
     {
       "op": "playlistItems.insert",
       "units": 50,
-      "ts": "2026-12-07T11:26:26"
+      "ts": "2026-12-08T13:08:34"
     },
     {
       "op": "videos.list",
       "units": 1,
-      "ts": "2026-12-07T11:26:46"
+      "ts": "2026-12-08T13:08:57"
     },
     {
       "op": "videos.update",
       "units": 50,
-      "ts": "2026-12-07T11:26:46"
-    },
-    {
-      "op": "channels.list",
-      "units": 1,
-      "ts": "2026-12-07T12:08:10"
-    },
-    {
-      "op": "commentThreads.insert",
-      "units": 50,
-      "ts": "2026-12-07T12:08:40"
-    },
-    {
-      "op": "channels.list",
-      "units": 1,
-      "ts": "2026-12-07T20:13:35"
-    },
-    {
-      "op": "channels.list",
-      "units": 1,
-      "ts": "2026-12-07T23:52:42"
-    },
-    {
-      "op": "channels.list",
-      "units": 1,
-      "ts": "2026-12-07T23:52:56"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-07T23:52:56"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-07T23:52:57"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-07T23:52:57"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-07T23:52:57"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-07T23:52:58"
-    },
-    {
-      "op": "channels.list",
-      "units": 1,
-      "ts": "2026-12-07T23:55:13"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-07T23:55:13"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-07T23:55:13"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-07T23:55:13"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-07T23:55:13"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-07T23:55:14"
-    },
-    {
-      "op": "videos.insert",
-      "units": 1600,
-      "ts": "2026-12-07T23:55:16"
-    },
-    {
-      "op": "thumbnails.set",
-      "units": 50,
-      "ts": "2026-12-07T23:55:19"
-    },
-    {
-      "op": "playlistItems.insert",
-      "units": 50,
-      "ts": "2026-12-07T23:55:27"
-    },
-    {
-      "op": "videos.list",
-      "units": 1,
-      "ts": "2026-12-07T23:55:57"
-    },
-    {
-      "op": "videos.update",
-      "units": 50,
-      "ts": "2026-12-07T23:55:57"
-    },
-    {
-      "op": "channels.list",
-      "units": 1,
-      "ts": "2026-12-08T00:04:50"
-    },
-    {
-      "op": "commentThreads.insert",
-      "units": 50,
-      "ts": "2026-12-08T00:05:16"
-    },
-    {
-      "op": "channels.list",
-      "units": 1,
-      "ts": "2026-12-08T04:34:42"
-    },
-    {
-      "op": "channels.list",
-      "units": 1,
-      "ts": "2026-12-08T04:34:42"
-    },
-    {
-      "op": "channels.update",
-      "units": 50,
-      "ts": "2026-12-08T04:34:48"
-    },
-    {
-      "op": "videos.list",
-      "units": 1,
-      "ts": "2026-12-08T04:34:54"
-    },
-    {
-      "op": "videos.update",
-      "units": 50,
-      "ts": "2026-12-08T04:34:54"
-    },
-    {
-      "op": "videos.list",
-      "units": 1,
-      "ts": "2026-12-08T04:34:55"
-    },
-    {
-      "op": "videos.update",
-      "units": 50,
-      "ts": "2026-12-08T04:34:55"
-    },
-    {
-      "op": "videos.list",
-      "units": 1,
-      "ts": "2026-12-08T04:34:56"
-    },
-    {
-      "op": "videos.update",
-      "units": 50,
-      "ts": "2026-12-08T04:34:56"
-    },
-    {
-      "op": "channels.list",
-      "units": 1,
-      "ts": "2026-12-08T06:06:09"
-    },
-    {
-      "op": "channels.list",
-      "units": 1,
-      "ts": "2026-12-08T06:06:22"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-08T06:06:22"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-08T06:06:23"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-08T06:06:23"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-08T06:06:24"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-08T06:06:24"
-    },
-    {
-      "op": "channels.list",
-      "units": 1,
-      "ts": "2026-12-08T06:08:40"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-08T06:08:40"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-08T06:08:40"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-08T06:08:40"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-08T06:08:41"
-    },
-    {
-      "op": "playlistItems.list",
-      "units": 1,
-      "ts": "2026-12-08T06:08:41"
-    },
-    {
-      "op": "videos.insert",
-      "units": 1600,
-      "ts": "2026-12-08T06:08:43"
-    },
-    {
-      "op": "thumbnails.set",
-      "units": 50,
-      "ts": "2026-12-08T06:08:46"
-    },
-    {
-      "op": "playlistItems.insert",
-      "units": 50,
-      "ts": "2026-12-08T06:08:54"
-    },
-    {
-      "op": "videos.list",
-      "units": 1,
-      "ts": "2026-12-08T06:09:14"
-    },
-    {
-      "op": "videos.update",
-      "units": 50,
-      "ts": "2026-12-08T06:09:14"
-    },
-    {
-      "op": "channels.list",
-      "units": 1,
-      "ts": "2026-12-08T06:17:50"
-    },
-    {
-      "op": "commentThreads.insert",
-      "units": 50,
-      "ts": "2026-12-08T06:18:32"
-    },
-    {
-      "op": "channels.list",
-      "units": 1,
-      "ts": "2026-12-08T07:54:14"
+      "ts": "2026-12-08T13:08:57"
     }
   ]
 }
