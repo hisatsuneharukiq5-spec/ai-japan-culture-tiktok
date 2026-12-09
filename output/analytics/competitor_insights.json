@@ -1,12 +1,12 @@
 {
   "source": "youtube_api",
-  "videos_analyzed": 45,
+  "videos_analyzed": 49,
   "pattern_counts": {
-    "statement": 24,
-    "number-lead": 7,
-    "wh-question": 7,
-    "statistic": 4,
-    "did-you-know": 3
+    "statement": 25,
+    "statistic": 5,
+    "wh-question": 9,
+    "number-lead": 8,
+    "did-you-know": 2
   },
   "top_hooks": [
     "This is SO cool",
@@ -14,24 +14,24 @@
     "Never Do This | Science",
     "This can help make Artificial",
     "How Deep Do Humans Have",
-    "Did You Know That In",
+    "What If You Were 4D",
     "How wound stitches really work",
     "How to Remove Ear Wax",
-    "Did You Know This Fact",
-    "Did You Know: Titanic Fun"
+    "Did You Know This Fact"
   ],
   "power_words": [
     "science",
     "experiment",
     "physics",
-    "human",
     "sciencefacts",
     "ashusir",
     "earth",
+    "human",
     "amazing",
+    "shocking",
     "never",
-    "unbelievable",
-    "fastest"
+    "fastest",
+    "unbelievable"
   ],
   "top_hashtags": [
     "#shorts",
@@ -39,39 +39,39 @@
     "#science",
     "#viral",
     "#knowledge",
+    "#short",
     "#physics",
-    "#education",
+    "#factsmine",
     "#trending",
     "#experiment",
-    "#animation",
     "#youtubeshorts",
-    "#funny",
     "#sciencefacts",
-    "#factsmine",
     "#new",
+    "#latest",
+    "#fact",
     "#didyouknow"
   ],
   "top_topics": [
     "science",
     "experiment",
     "physics",
+    "didn",
     "sciencefacts",
-    "human",
     "ashusir",
     "earth",
-    "didn",
     "cool",
     "gravity",
     "gifts",
     "scienceandfun",
+    "funny",
     "ocean",
     "journey",
-    "without",
-    "never",
+    "could",
+    "save",
+    "life",
     "amazing",
-    "want",
-    "experiments",
-    "frozen"
+    "human",
+    "want"
   ],
   "title_templates": [
     "Did you know that {fact}? #Shorts",
@@ -84,16 +84,16 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 42.1,
+  "avg_duration_secs": 42.3,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
     "Never Do This | Science",
     "This can help make Artificial",
     "How Deep Do Humans Have",
-    "Did You Know That In",
+    "What If You Were 4D",
     "How wound stitches really work",
     "How to Remove Ear Wax"
   ],
-  "timestamp": "2026-12-08T04:34:40"
+  "timestamp": "2026-12-09T01:26:00"
 }
