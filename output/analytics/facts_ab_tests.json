@@ -2872,12 +2872,24 @@
     "title_a": "Did you know that the Sun holds 99.86% of our solar system's mass? #Shorts",
     "title_b": "Tardigrades are SO cool (3 Facts) #Shorts",
     "compare_after_hours": 48,
-    "status": "pending"
+    "status": "learned",
+    "winner": "title_a",
+    "loser": "title_b",
+    "views_a": 8033,
+    "views_b": 22,
+    "reason": "Compared 48h view counts from facts upload registry"
   },
   {
     "created_at": "2026-12-09T01:26:01",
     "title_a": "Did you know that Mount Everest isn't the farthest point from Earth's center? (3 Facts) #Shorts",
     "title_b": "Why octopuses are more incredible than you think (3 Facts) #Shorts",
+    "compare_after_hours": 48,
+    "status": "pending"
+  },
+  {
+    "created_at": "2026-12-10T05:54:14",
+    "title_a": "Did you know we've drilled only 0.2% of the way to Earth's center? #Shorts",
+    "title_b": "Why Venus is more extreme than you think (3 Facts) #Shorts",
     "compare_after_hours": 48,
     "status": "pending"
   }
