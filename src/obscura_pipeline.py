@@ -21,6 +21,7 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
+from src.upload_retry import next_chunk_with_retry
 from src.utils import PROJECT_ROOT, setup_logger
 
 load_dotenv()
@@ -1364,9 +1365,7 @@ class ObscuraYouTubeUploader:
             media_body=media,
         )
 
-        response = None
-        while response is None:
-            _, response = request.next_chunk()
+        response = next_chunk_with_retry(request, logger=logger)
         video_id = response["id"]
         try:
             self.youtube.commentThreads().insert(

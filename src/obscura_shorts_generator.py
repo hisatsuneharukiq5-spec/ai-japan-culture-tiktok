@@ -24,6 +24,7 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 from src.thumbnail_generator import create_obscura_thumbnail
+from src.upload_retry import next_chunk_with_retry
 from src.utils import PROJECT_ROOT, setup_logger
 
 load_dotenv()
@@ -1123,12 +1124,12 @@ class ObscuraShortsUploader:
             media_body=media
         )
         
-        response = None
-        while response is None:
-            status, response = request.next_chunk()
-            if status:
-                logger.info(f"Upload progress: {int(status.progress() * 100)}%")
-        
+        response = next_chunk_with_retry(
+            request,
+            logger=logger,
+            on_progress=lambda s: logger.info(f"Upload progress: {int(s.progress() * 100)}%"),
+        )
+
         video_id = response["id"]
         video_url = f"https://www.youtube.com/shorts/{video_id}"
 
