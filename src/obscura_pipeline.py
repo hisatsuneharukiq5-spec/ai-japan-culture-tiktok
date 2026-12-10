@@ -1767,8 +1767,11 @@ def run_obscura_pipeline(topic: str | None = None) -> dict:
                 "reason": "skip_upload",
             }
 
-        if uploader is None:
-            uploader = ObscuraYouTubeUploader()
+        # A fresh client for the duplicate check and the upload. The one from the channel check sat
+        # idle through the render (about an hour), and its connection can be gone by then: on
+        # 2026-12-10 the duplicate check failed with "Broken pipe" and the upload with an SSL EOF.
+        # The Shorts uploader already builds its client inside upload().
+        uploader = ObscuraYouTubeUploader()
         video_id = uploader.upload(video_path, script_data)
         if getattr(uploader, "duplicate_of", None):
             return _duplicate_skip(str(script_data.get("topic", topic or "")), script_data.get("title", ""),

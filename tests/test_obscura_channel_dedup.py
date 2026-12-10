@@ -277,10 +277,13 @@ class PipelineTests(_TempRegistry):
 
             def __init__(self):
                 FakeUploader.instances += 1
+                self.n = FakeUploader.instances
+                test.events.append(("client", self.n))
                 self.youtube = FakeYouTube(VIDEOS, fail=test.yt_fail)
                 self.duplicate_of = None
 
             def upload(self, path, meta):
+                test.events.append(("upload", self.n))
                 self.duplicate_of = test.dup
                 return test.dup or "NEWVIDEO001"
 
@@ -289,8 +292,10 @@ class PipelineTests(_TempRegistry):
 
             def generate(self, data):
                 FakeVideo.builds += 1
+                test.events.append(("render",))
                 return test.tmp / "synthetic.mp4"
 
+        self.events = []
         self.FakeUploader, self.FakeVideo = FakeUploader, FakeVideo
         self.dup, self.yt_fail = None, False
         for name, value in (("ObscuraYouTubeUploader", FakeUploader), ("ObscuraScriptGenerator", _Gen),
@@ -318,6 +323,15 @@ class PipelineTests(_TempRegistry):
         self.assertEqual(r["video_id"], "NEWVIDEO001")
         self.assertFalse(r.get("skipped"))
         self.assertNotIn("::warning", out)
+
+    def test_upload_uses_a_client_built_after_the_render(self):
+        # 2026-12-10: the client from the channel check sat idle through a 58-minute render, and
+        # the duplicate check and the upload both hit its dead connection.
+        r, _ = self.run_pipeline()
+        self.assertEqual(r["video_id"], "NEWVIDEO001")
+        self.assertEqual(self.events[0], ("client", 1))  # the channel check still runs first
+        (used,) = [n for kind, *rest in self.events if kind == "upload" for n in rest]
+        self.assertGreater(self.events.index(("client", used)), self.events.index(("render",)))
 
     def test_late_duplicate_is_skipped_loudly(self):
         self.dup = "HMwWmtynfvE"
