@@ -106,10 +106,18 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main || true
-          git add output/ logs/ || true
-          git diff --cached --quiet || git commit -m "ci: obscura registry update [skip ci]"
-          git push || true
+          git add output/ || true   # logs/ is in .gitignore; naming it made git add fail when it was missing
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "ci: obscura registry update [skip ci]"
+          # Other workflows push to main during the ~2-hour run. Commit first, then rebase onto
+          # what landed meanwhile (--autostash: files the run changed but we don't commit).
+          # The old order (pull, then add) failed on those files, and the 2026-12-10 push was
+          # rejected, so that upload never reached the registry.
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep $((attempt * 10))
+          done
+          echo "::warning title=Obscura registry not pushed::Pushing the upload registry failed 3 times. The next run's channel check adds missing videos back."
 
       # Always rotate the token — even if upload failed, token may have refreshed
       - name: Rotate Obscura token secret
