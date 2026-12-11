@@ -27,8 +27,9 @@
     "viral",
     "sciencefacts",
     "human",
-    "amazing",
     "ashusir",
+    "tricks",
+    "amazing",
     "unbelievable",
     "never",
     "fastest"
@@ -39,16 +40,16 @@
     "#science",
     "#viral",
     "#experiment",
-    "#youtubeshorts",
+    "#trending",
     "#knowledge",
     "#animation",
+    "#science experiments",
     "#funny",
     "#physics",
     "#education",
     "#sciencefacts",
-    "#didyouknow",
-    "#memes",
-    "#science experiments"
+    "#youtubeshorts",
+    "#didyouknow"
   ],
   "top_topics": [
     "science",
@@ -57,7 +58,7 @@
     "sciencefacts",
     "ashusir",
     "viral",
-    "amazing",
+    "tricks",
     "human",
     "didn",
     "cool",
@@ -68,9 +69,9 @@
     "journey",
     "earth",
     "without",
+    "amazing",
     "want",
-    "tricks",
-    "youtubeshorts"
+    "experiments"
   ],
   "title_templates": [
     "Did you know that {fact}? #Shorts",
@@ -83,7 +84,7 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 41.7,
+  "avg_duration_secs": 42.3,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
@@ -94,5 +95,5 @@
     "How wound stitches really work",
     "How to Remove Ear Wax"
   ],
-  "timestamp": "2026-12-10T05:54:13"
+  "timestamp": "2026-12-11T07:46:33"
 }
