@@ -1,12 +1,12 @@
 {
   "source": "youtube_api",
-  "videos_analyzed": 46,
+  "videos_analyzed": 47,
   "pattern_counts": {
-    "statement": 26,
-    "number-lead": 7,
+    "statement": 25,
+    "number-lead": 8,
     "wh-question": 6,
     "statistic": 4,
-    "did-you-know": 3
+    "did-you-know": 4
   },
   "top_hooks": [
     "This is SO cool",
@@ -17,8 +17,8 @@
     "Did You Know That In",
     "How wound stitches really work",
     "How to Remove Ear Wax",
-    "Did You Know This Fact",
-    "Did You Know: Titanic Fun"
+    "Did you know this about",
+    "Did You Know This Fact"
   ],
   "power_words": [
     "science",
@@ -28,7 +28,6 @@
     "sciencefacts",
     "human",
     "ashusir",
-    "tricks",
     "amazing",
     "unbelievable",
     "never",
@@ -36,20 +35,20 @@
   ],
   "top_hashtags": [
     "#shorts",
-    "#facts",
     "#science",
+    "#facts",
     "#viral",
     "#experiment",
-    "#trending",
-    "#knowledge",
+    "#didyouknow",
     "#animation",
-    "#science experiments",
     "#funny",
     "#physics",
     "#education",
     "#sciencefacts",
-    "#youtubeshorts",
-    "#didyouknow"
+    "#knowledge",
+    "#history",
+    "#memes",
+    "#science experiments"
   ],
   "top_topics": [
     "science",
@@ -58,7 +57,6 @@
     "sciencefacts",
     "ashusir",
     "viral",
-    "tricks",
     "human",
     "didn",
     "cool",
@@ -68,10 +66,11 @@
     "ocean",
     "journey",
     "earth",
+    "could",
     "without",
     "amazing",
     "want",
-    "experiments"
+    "have"
   ],
   "title_templates": [
     "Did you know that {fact}? #Shorts",
@@ -84,7 +83,7 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 42.3,
+  "avg_duration_secs": 41.5,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
@@ -95,5 +94,5 @@
     "How wound stitches really work",
     "How to Remove Ear Wax"
   ],
-  "timestamp": "2026-12-11T07:46:33"
+  "timestamp": "2026-12-12T07:49:13"
 }

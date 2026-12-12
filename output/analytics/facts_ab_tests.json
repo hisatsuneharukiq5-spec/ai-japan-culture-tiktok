@@ -2896,12 +2896,24 @@
     "title_a": "Did you know we've drilled only 0.2% of the way to Earth's center? #Shorts",
     "title_b": "Why Venus is more extreme than you think (3 Facts) #Shorts",
     "compare_after_hours": 48,
-    "status": "pending"
+    "status": "learned",
+    "winner": "title_a",
+    "loser": "title_b",
+    "views_a": 149,
+    "views_b": 85,
+    "reason": "Compared 48h view counts from facts upload registry"
   },
   {
     "created_at": "2026-12-11T07:46:34",
     "title_a": "Did you know that your DNA stretches 2 meters in every cell? #Shorts",
     "title_b": "Why Jupiter is more incredible than you think (3 Facts) #Shorts",
+    "compare_after_hours": 48,
+    "status": "pending"
+  },
+  {
+    "created_at": "2026-12-12T07:49:15",
+    "title_a": "Did you know that honey can last 3,000 years without spoiling? #Shorts",
+    "title_b": "The real reason a hammer and feather fall together will shock you (3 Facts) #Shorts",
     "compare_after_hours": 48,
     "status": "pending"
   }
