@@ -1,9 +1,9 @@
 {
   "source": "youtube_api",
-  "videos_analyzed": 47,
+  "videos_analyzed": 46,
   "pattern_counts": {
     "statement": 25,
-    "number-lead": 8,
+    "number-lead": 7,
     "wh-question": 6,
     "statistic": 4,
     "did-you-know": 4
@@ -24,7 +24,6 @@
     "science",
     "experiment",
     "physics",
-    "viral",
     "sciencefacts",
     "human",
     "ashusir",
@@ -35,20 +34,20 @@
   ],
   "top_hashtags": [
     "#shorts",
-    "#science",
     "#facts",
+    "#science",
     "#viral",
     "#experiment",
-    "#didyouknow",
-    "#animation",
-    "#funny",
+    "#youtubeshorts",
     "#physics",
     "#education",
     "#sciencefacts",
     "#knowledge",
     "#history",
+    "#didyouknow",
     "#memes",
-    "#science experiments"
+    "#science experiments",
+    "#youtube shorts"
   ],
   "top_topics": [
     "science",
@@ -56,7 +55,6 @@
     "physics",
     "sciencefacts",
     "ashusir",
-    "viral",
     "human",
     "didn",
     "cool",
@@ -70,7 +68,8 @@
     "without",
     "amazing",
     "want",
-    "have"
+    "have",
+    "tricks"
   ],
   "title_templates": [
     "Did you know that {fact}? #Shorts",
@@ -83,7 +82,7 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 41.5,
+  "avg_duration_secs": 42.2,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
@@ -94,5 +93,5 @@
     "How wound stitches really work",
     "How to Remove Ear Wax"
   ],
-  "timestamp": "2026-12-12T07:49:13"
+  "timestamp": "2026-12-13T06:03:32"
 }

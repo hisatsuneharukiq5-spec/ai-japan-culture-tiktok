@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-12T07:49:14",
+  "timestamp": "2026-12-13T06:03:32",
   "internal": {
     "top5_patterns": [
       {
@@ -30,33 +30,33 @@
   },
   "competitor": {
     "status": "youtube_api",
-    "videos_analyzed": 47,
+    "videos_analyzed": 46,
     "popular_topics": [
       "science",
       "experiment",
       "physics",
       "sciencefacts",
       "ashusir",
-      "viral",
       "human",
-      "didn"
+      "didn",
+      "cool"
     ],
     "hashtags": [
       "#shorts",
-      "#science",
       "#facts",
+      "#science",
       "#viral",
       "#experiment",
-      "#didyouknow",
-      "#animation",
-      "#funny",
+      "#youtubeshorts",
       "#physics",
       "#education",
       "#sciencefacts",
       "#knowledge",
       "#history",
+      "#didyouknow",
       "#memes",
-      "#science experiments"
+      "#science experiments",
+      "#youtube shorts"
     ],
     "hook_phrases": [
       "This is SO cool",
@@ -83,7 +83,6 @@
       "science",
       "experiment",
       "physics",
-      "viral",
       "sciencefacts",
       "human",
       "ashusir",
@@ -94,7 +93,7 @@
     ],
     "pattern_counts": {
       "statement": 25,
-      "number-lead": 8,
+      "number-lead": 7,
       "wh-question": 6,
       "statistic": 4,
       "did-you-know": 4
@@ -108,16 +107,16 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "tennis",
-        "bennett stirtz",
-        "travel vaccine",
-        "price of oil",
-        "price of gold today",
-        "drew barrymore",
-        "tickets",
-        "erin napier",
-        "michael douglas",
-        "marvel movies"
+        "reyner baker ucsb",
+        "denver nuggets vs utah jazz",
+        "kenan thompson",
+        "olivia wilde",
+        "bill cosby",
+        "hawaii basketball",
+        "bears game tomorrow",
+        "adam driver",
+        "nfl tomorrow",
+        "brazil"
       ]
     },
     "youtube_trending": {
@@ -132,12 +131,12 @@
         "How Rare Are You 😱",
         "10 Facts You Didn’t Know That Could Save Your Life #Shorts",
         "Slicing A Bullet In Half?  #3danimationfact #facts #science",
-        "Indonesia village Beauty 😍😲 #nature #travel #java #villagelife #rain #mountain #facts #shorts",
         "Inside A Camel Hump 😱",
         "Strongest Glass in The World",
         "IPL Shocking Facts that will blow your mind 🤯🏏 | Kuldeep Singhaniaa #shorts #ipl",
         "How Many Hours Do You Sleep 😱",
-        "Fun Facts That Are Not Funny"
+        "Fun Facts That Are Not Funny",
+        "Sharpest Knife In The World"
       ]
     },
     "pytrends": {
@@ -151,7 +150,7 @@
   },
   "video_quality": {
     "status": "ok",
-    "avg_real_clips": 28.5,
+    "avg_real_clips": 28.6,
     "avg_lavfi_clips": 0,
     "avg_static_skipped": 0.0,
     "lavfi_rate_pct": 0.0,
@@ -165,9 +164,18 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 244,
+    "total_tests": 245,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,
-  "description_refreshed": 3
+  "playlist_sync": {
+    "Amazing Facts #Shorts": 55,
+    "Animal Facts #Shorts": 5,
+    "Human Body Facts #Shorts": 25,
+    "Space Facts #Shorts": 10,
+    "Earth Science Facts #Shorts": 11,
+    "Ocean Facts #Shorts": 4,
+    "History Facts #Shorts": 3
+  },
+  "description_refreshed": 0
 }
