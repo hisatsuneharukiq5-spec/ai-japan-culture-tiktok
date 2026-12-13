@@ -703,6 +703,21 @@
       "file_sha256": "4f4734eef5743e06f9d332fd597932fbf595a989d09ed0d59e55db4f65b36344",
       "script_sha256": "730228007eadecb66e104e2a46705b23f558dc65b3a000ad2a702df99867d32d",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-13T07:21:07.235352+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "-8LfT72QkAk",
+      "video_url": "https://www.youtube.com/shorts/-8LfT72QkAk",
+      "title": "They Stole $500M in 81 Minutes — Chillin #Shorts #DarkHistory #Mystery",
+      "topic": "The Isabella Stewart Gardner Museum Heist",
+      "title_pattern_type": "dramatic_statement",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261213_072020.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_-8LfT72QkAk_They_Stole_500M_in_81_Minutes_Chillin_Shorts_DarkHistory_Mys.jpg",
+      "file_sha256": "a5dbdf2f3bf3461c5b299dfbea334383de4bb9913a0f7edbcec4cf919eb53550",
+      "script_sha256": "a040facd0267e0b260030822f02c575d16e7beeddd3c4d3068d21f146837b744",
+      "status": "uploaded"
     }
   ]
 }
