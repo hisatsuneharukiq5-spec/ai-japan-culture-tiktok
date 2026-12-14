@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-13T06:03:32",
+  "timestamp": "2026-12-14T05:51:41",
   "internal": {
     "top5_patterns": [
       {
@@ -37,26 +37,26 @@
       "physics",
       "sciencefacts",
       "ashusir",
+      "viral",
       "human",
-      "didn",
-      "cool"
+      "didn"
     ],
     "hashtags": [
       "#shorts",
-      "#facts",
       "#science",
+      "#facts",
       "#viral",
       "#experiment",
-      "#youtubeshorts",
+      "#didyouknow",
+      "#animation",
+      "#funny",
       "#physics",
       "#education",
       "#sciencefacts",
       "#knowledge",
       "#history",
-      "#didyouknow",
       "#memes",
-      "#science experiments",
-      "#youtube shorts"
+      "#science experiments"
     ],
     "hook_phrases": [
       "This is SO cool",
@@ -83,6 +83,7 @@
       "science",
       "experiment",
       "physics",
+      "viral",
       "sciencefacts",
       "human",
       "ashusir",
@@ -92,8 +93,8 @@
       "fastest"
     ],
     "pattern_counts": {
-      "statement": 25,
-      "number-lead": 7,
+      "statement": 24,
+      "number-lead": 8,
       "wh-question": 6,
       "statistic": 4,
       "did-you-know": 4
@@ -107,16 +108,16 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "reyner baker ucsb",
-        "denver nuggets vs utah jazz",
-        "kenan thompson",
-        "olivia wilde",
-        "bill cosby",
-        "hawaii basketball",
-        "bears game tomorrow",
-        "adam driver",
-        "nfl tomorrow",
-        "brazil"
+        "jakobi meyers",
+        "new orleans pelicans vs sacramento kings",
+        "willer ditta",
+        "instagram crash",
+        "nfl standings packers",
+        "bills nfl standings",
+        "la granja vip",
+        "deportes",
+        "mvp race nfl",
+        "chuvas"
       ]
     },
     "youtube_trending": {
@@ -129,14 +130,14 @@
         "Animal Fact Time! 🪲 #shorts #kids #learn #animals",
         "The Lobster 😱",
         "How Rare Are You 😱",
+        "गहरी नदी के ५० फुट बहते पानी के बीच Bridge का पिलर कैसे बनाते हैं? 😱 #shorts #shortsfeed",
         "10 Facts You Didn’t Know That Could Save Your Life #Shorts",
         "Slicing A Bullet In Half?  #3danimationfact #facts #science",
         "Inside A Camel Hump 😱",
         "Strongest Glass in The World",
         "IPL Shocking Facts that will blow your mind 🤯🏏 | Kuldeep Singhaniaa #shorts #ipl",
         "How Many Hours Do You Sleep 😱",
-        "Fun Facts That Are Not Funny",
-        "Sharpest Knife In The World"
+        "Fun Facts That Are Not Funny"
       ]
     },
     "pytrends": {
@@ -164,18 +165,9 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 245,
+    "total_tests": 246,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,
-  "playlist_sync": {
-    "Amazing Facts #Shorts": 55,
-    "Animal Facts #Shorts": 5,
-    "Human Body Facts #Shorts": 25,
-    "Space Facts #Shorts": 10,
-    "Earth Science Facts #Shorts": 11,
-    "Ocean Facts #Shorts": 4,
-    "History Facts #Shorts": 3
-  },
-  "description_refreshed": 0
+  "description_refreshed": 3
 }
