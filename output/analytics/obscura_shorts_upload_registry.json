@@ -718,6 +718,21 @@
       "file_sha256": "a5dbdf2f3bf3461c5b299dfbea334383de4bb9913a0f7edbcec4cf919eb53550",
       "script_sha256": "a040facd0267e0b260030822f02c575d16e7beeddd3c4d3068d21f146837b744",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-14T07:55:34.473977+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "P3L2y0UXHEg",
+      "video_url": "https://www.youtube.com/shorts/P3L2y0UXHEg",
+      "title": "Who Killed Severed Feet Keep Washing Ash #Shorts #DarkHistory #Mystery",
+      "topic": "The Salish Sea Severed Feet Mystery",
+      "title_pattern_type": "question",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261214_075421.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_P3L2y0UXHEg_Who_Killed_Severed_Feet_Keep_Washing_Ash_Shorts_DarkHistory_.jpg",
+      "file_sha256": "3f70cc697815ad90e2e6c13efa225f42403b75d1cca9dbe0af0c5abf184e9db1",
+      "script_sha256": "3e7e6678b509c818b0e1e5236a1a848e63ac0cc4884972f97e4a18a77751483a",
+      "status": "uploaded"
     }
   ]
 }
