@@ -1,10 +1,10 @@
 {
   "source": "youtube_api",
-  "videos_analyzed": 46,
+  "videos_analyzed": 44,
   "pattern_counts": {
     "statement": 24,
-    "number-lead": 8,
-    "wh-question": 6,
+    "number-lead": 7,
+    "wh-question": 5,
     "statistic": 4,
     "did-you-know": 4
   },
@@ -16,15 +16,14 @@
     "How Deep Do Humans Have",
     "Did You Know That In",
     "How wound stitches really work",
-    "How to Remove Ear Wax",
     "Did you know this about",
-    "Did You Know This Fact"
+    "Did You Know This Fact",
+    "Did You Know: Titanic Fun"
   ],
   "power_words": [
     "science",
     "experiment",
     "physics",
-    "viral",
     "sciencefacts",
     "human",
     "ashusir",
@@ -35,20 +34,20 @@
   ],
   "top_hashtags": [
     "#shorts",
-    "#science",
     "#facts",
+    "#science",
     "#viral",
     "#experiment",
-    "#didyouknow",
-    "#animation",
-    "#funny",
+    "#youtubeshorts",
     "#physics",
     "#education",
     "#sciencefacts",
     "#knowledge",
     "#history",
+    "#didyouknow",
     "#memes",
-    "#science experiments"
+    "#science experiments",
+    "#youtube shorts"
   ],
   "top_topics": [
     "science",
@@ -56,7 +55,6 @@
     "physics",
     "sciencefacts",
     "ashusir",
-    "viral",
     "human",
     "didn",
     "cool",
@@ -70,7 +68,8 @@
     "amazing",
     "want",
     "have",
-    "tricks"
+    "tricks",
+    "youtubeshorts"
   ],
   "title_templates": [
     "Did you know that {fact}? #Shorts",
@@ -83,7 +82,7 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 41.1,
+  "avg_duration_secs": 42.0,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
@@ -92,7 +91,7 @@
     "How Deep Do Humans Have",
     "Did You Know That In",
     "How wound stitches really work",
-    "How to Remove Ear Wax"
+    "Did you know this about"
   ],
-  "timestamp": "2026-12-14T05:51:40"
+  "timestamp": "2026-12-15T12:10:11"
 }

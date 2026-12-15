@@ -2920,19 +2920,36 @@
     "title_a": "Did you know that honey can last 3,000 years without spoiling? #Shorts",
     "title_b": "The real reason a hammer and feather fall together will shock you (3 Facts) #Shorts",
     "compare_after_hours": 48,
-    "status": "pending"
+    "status": "learned",
+    "winner": "title_a",
+    "loser": "title_b",
+    "views_a": 8261,
+    "views_b": 1071,
+    "reason": "Compared 48h view counts from facts upload registry"
   },
   {
     "created_at": "2026-12-13T06:03:33",
     "title_a": "Did you know that honey can last 3,000 years without spoiling? #Shorts",
     "title_b": "The real reason a hammer and feather fall together will shock you (3 Facts) #Shorts",
     "compare_after_hours": 48,
-    "status": "pending"
+    "status": "learned",
+    "winner": "title_a",
+    "loser": "title_b",
+    "views_a": 8261,
+    "views_b": 1071,
+    "reason": "Compared 48h view counts from facts upload registry"
   },
   {
     "created_at": "2026-12-14T05:51:42",
     "title_a": "Did you know the Boomerang Nebula is colder than space itself? (3 Facts) #Shorts",
     "title_b": "4 Earth shape facts that will blow your mind #Shorts",
+    "compare_after_hours": 48,
+    "status": "pending"
+  },
+  {
+    "created_at": "2026-12-15T12:10:12",
+    "title_a": "Did you know that the Sun holds 99.86% of our solar system's mass? #Shorts",
+    "title_b": "Why neutron stars are more extreme than you think (3 Facts) #Shorts",
     "compare_after_hours": 48,
     "status": "pending"
   }
