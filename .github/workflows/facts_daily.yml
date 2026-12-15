@@ -70,10 +70,17 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main || true
           git add output/analytics/ analysis/ || true
-          git diff --cached --quiet || git commit -m "ci: facts registry update [skip ci]"
-          git push || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "ci: facts registry update [skip ci]"
+          # Other workflows push to main while this runs. Commit first, then rebase onto what
+          # landed meanwhile (--autostash: files the run changed but we don't commit). The old
+          # order failed on those files and '|| true' hid the rejected push (Issue #10, 2026-12-09).
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push; then exit 0; fi
+            sleep $((attempt * 10))
+          done
+          echo "::warning title=Facts registry not pushed::Pushing failed 3 times; this run's registry update is not on main."
 
       # Always rotate token — even on failure the token may have been refreshed
       - name: Rotate token secret if refreshed
