@@ -35,6 +35,10 @@ OUTPUT_DIR = ROOT / "output"
 FACTS_DIR = OUTPUT_DIR / "facts"
 FACTS_DIR.mkdir(parents=True, exist_ok=True)
 FACTS_CTA = "Subscribe for daily 60-second science facts!"
+# Every script ends with a question to the viewer (after the CTA) to get comments.
+FACTS_QUESTION_FALLBACK = "Which fact surprised you the most?"
+FACTS_COMMENT_PROMPT = "Tell me in the comments!"
+FACTS_QUESTION_MAX_WORDS = 15
 (OUTPUT_DIR / "analytics").mkdir(parents=True, exist_ok=True)
 (ROOT / "logs").mkdir(parents=True, exist_ok=True)
 
@@ -907,20 +911,20 @@ def _mix_audio(video_path: Path, narration_mp3: Path, bgm_mp3: Path, out_path: P
     _run(cmd)
 
 
-def _build_script(topic: str | None = None, excluded_topics: set[str] | None = None) -> dict[str, Any]:
-    learned_topic_style = getattr(config_facts, "LEARNED_TOPIC_STYLE", config_facts.TOPIC_STYLE)
-    learned_topics = [t.strip() for t in learned_topic_style.split(",") if t.strip()]
-    fallback_topics = [
-        "space mysteries",
-        "human body facts",
-        "animal records",
-        "nature extremes",
-        "science surprises",
-    ]
-    source_topics = learned_topics or fallback_topics
+def _build_script(
+    topic: str | None = None,
+    excluded_topics: set[str] | None = None,
+    theme: str | None = None,
+) -> dict[str, Any]:
+    """Script, title, subject and closing question for one Short.
+
+    `topic` forces a subject. Otherwise `theme` (or the next one from the
+    rotation) is narrowed to one specific subject that is not in
+    `excluded_topics` (the subjects used in the last 30 days).
+    """
     excluded_topics = excluded_topics or set()
-    available_topics = [candidate for candidate in source_topics if _normalize_topic(candidate) not in excluded_topics]
-    selected_topic = topic or random.choice(available_topics or source_topics)
+    theme = theme or ("" if topic else _choose_theme(_registry_rows()))
+    selected_topic = topic or theme
 
     try:
         import anthropic
@@ -929,19 +933,33 @@ def _build_script(topic: str | None = None, excluded_topics: set[str] | None = N
         if not key:
             raise ValueError("ANTHROPIC_API_KEY is not set")
         client = anthropic.Anthropic(api_key=key)
-        avoided_topics = ", ".join(sorted(excluded_topics)) if excluded_topics else "N/A"
+        avoided_topics = "; ".join(sorted(excluded_topics)) if excluded_topics else "N/A"
 
-        # Pull competitor-learned hook phrases and title templates from config.
-        # Randomise which templates are shown so Claude doesn't always pick the
-        # same one (prevents the "Only X% of people know this" monotony).
+        # Hooks still come from the brain's broader analysis. Title templates and
+        # example titles come only from this channel's own top videos (facts_brain).
+        # Randomise which templates are shown so Claude doesn't always pick the same one.
         learned_hooks = getattr(config_facts, "LEARNED_HOOK_PHRASES", [])
-        learned_templates = getattr(config_facts, "LEARNED_TITLE_TEMPLATES", [])
+        learned_hooks = [h for h in learned_hooks if not _is_banned_title(h)]
+        learned_templates = [
+            t for t in getattr(config_facts, "LEARNED_TITLE_TEMPLATES", []) if not _is_banned_title(t)
+        ] or list(getattr(config_facts, "PROVEN_TITLE_TEMPLATES", [])) or ["Did you know that {fact}?"]
+        top_titles = list(getattr(config_facts, "LEARNED_TOP_TITLES", []))
         hook_examples = "\n".join(f"  - {h}" for h in learned_hooks[:5]) if learned_hooks else "  - Did you know that"
-        if learned_templates:
-            shown = random.sample(learned_templates, min(4, len(learned_templates)))
-        else:
-            shown = ["Did you know that {fact}? #Shorts"]
+        shown = random.sample(learned_templates, min(4, len(learned_templates)))
         template_examples = "\n".join(f"  - {t}" for t in shown)
+        top_examples = (
+            "\n".join(f"  - {t}" for t in random.sample(top_titles, min(4, len(top_titles))))
+            if top_titles else "  - Your Stomach Grows A New Lining Every 3 Days! 🤯"
+        )
+        if topic:
+            subject_rule = f"- Subject: {topic}"
+        else:
+            subject_rule = (
+                f"- Theme: {theme}. Pick ONE specific, surprising subject inside this theme "
+                "(a specific organ, creature, place or event), not the whole theme\n"
+                f"- Do NOT pick any of these subjects (used in the last "
+                f"{config_facts.SUBJECT_REPEAT_BAN_DAYS} days): {avoided_topics}"
+            )
 
         prompt = f"""Write a YouTube Shorts narration for channel '{config_facts.CHANNEL_NAME}'.
 
@@ -950,23 +968,33 @@ Rules:
 - Open with one of these proven viral hook phrases (pick the most fitting):
 {hook_examples}
 - Include 3 to 5 related facts with REAL, verifiable numbers/statistics
-- End with exactly: {FACTS_CTA}
+- End the script with exactly: {FACTS_CTA}
 - Keep sentences short and punchy (max 15 words each)
 - Use emotion/power words: shocking, incredible, never, secret, discovered
-- Topic focus: {selected_topic}
-- Avoid repeating any recent topic phrased like: {avoided_topics}
+{subject_rule}
 - Tone: {config_facts.TONE}
 
-For the title, use one of these high-performing templates (fill in the blanks):
+For the title, use one of these templates (they got the most views on this channel; fill in the blanks):
 {template_examples}
 
+Titles that got the most views on this channel (match this style):
+{top_examples}
+
 Title rules:
-- The title MUST be about the same topic as the script (no mismatches)
+- One concrete, surprising claim about the subject, with a specific number or a vivid verb
+- End with one fitting emoji
+- The title MUST be about the same subject as the script (no mismatches)
+- Never use vague hype such as "is SO cool" or "Why X is more Y than you think"
 - If using "Only X% of people know this", use believable percentages: 1%, 2%, 5%, or 10% — NEVER use 0.001%, 0.0001% etc. (those look fake)
-- Do NOT use placeholder text like {{fact}}, {{topic}}, {{number}} — fill them in with real content
+- Do NOT leave placeholder text like {{fact}}, {{subject}}, {{emoji}} — fill them in with real content
 - Keep title under 80 characters
 
-Return strict JSON with keys: title, script, topic
+Question for the viewer (said right after the script ends):
+- One short question about this subject that viewers can answer in a word or two
+- Max {FACTS_QUESTION_MAX_WORDS - 3} words, ends with "?"; do not mention comments or subscribing
+
+Return strict JSON with keys: title, script, topic, question
+(topic = the specific subject in 1 to 5 words)
 """
         model_candidates = list(dict.fromkeys(getattr(config_facts, "ANTHROPIC_MODELS", [])))
         if not model_candidates:
@@ -1012,10 +1040,16 @@ Return strict JSON with keys: title, script, topic
 
         title = data.get("title", f"Did You Know: {selected_topic.title()} Facts")
         # Reject titles that still contain unfilled template placeholders.
-        if re.search(r"\{(?:fact|topic|number|adjective|scenario|seconds)\}", title):
+        if re.search(r"\{[a-z_]+\}", title):
             logger.warning("Title has unfilled placeholders — using fallback: %s", title)
             title = f"Did You Know: {selected_topic.title()} Facts #Shorts"
-        return {"title": title, "script": script, "topic": data.get("topic", selected_topic)}
+        return {
+            "title": title,
+            "script": script,
+            "topic": data.get("topic", selected_topic),
+            "theme": theme,
+            "question": _viewer_question(str(data.get("question", ""))),
+        }
     except Exception as exc:
         logger.warning("Falling back to template script: %s", exc)
 
@@ -1031,7 +1065,141 @@ Return strict JSON with keys: title, script, topic
         "title": f"Did You Know: {selected_topic.title()} In 59 Seconds #Shorts",
         "script": script,
         "topic": selected_topic,
+        "theme": theme,
+        "question": FACTS_QUESTION_FALLBACK,
     }
+
+
+# ── Themes, subjects and the closing question ─────────────────────────────
+_THEME_KEYWORDS = {
+    "the human body": r"\b(your|body|brain|stomach|bones?|blood|heart|skin|eyes?|lungs?|liver|teeth|cells?|dna|muscles?|sleep|nose|ears?|hair|gut)\b",
+    "immortal and ageless creatures": r"immortal|ageless|never dies|reverses aging|live forever|lifespan|oldest living|regrow|regenerat",
+    "secrets of the Earth": r"\b(earth'?s?|ocean|volcano(es)?|lightning|core|desert|mountains?|caves?|tectonic|earthquakes?|glaciers?)\b",
+}
+_SUBJECT_STOPWORDS = {
+    "the", "a", "an", "of", "and", "in", "on", "to", "for", "your", "our", "its", "is", "are", "that", "this",
+    "facts", "fact", "about", "how", "why", "what", "secret", "secrets", "human", "body", "earth", "earths",
+    "creature", "creatures", "amazing", "incredible", "shocking", "science", "surprising",
+}
+
+
+def _registry_rows() -> list[dict[str, Any]]:
+    if not REGISTRY_PATH.exists():
+        return []
+    rows: list[dict[str, Any]] = []
+    for line in REGISTRY_PATH.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rows.append(json.loads(line))
+        except Exception:
+            continue
+    return rows
+
+
+def _theme_of(row: dict[str, Any]) -> str:
+    """The theme a registry row belongs to (stored since 2026-12; guessed for older rows)."""
+    if row.get("theme"):
+        return str(row["theme"])
+    text = f"{row.get('title', '')} {row.get('topic', '')}".lower()
+    for theme in getattr(config_facts, "PRIORITY_THEMES", []):
+        pattern = _THEME_KEYWORDS.get(theme)
+        if pattern and re.search(pattern, text):
+            return theme
+    return ""
+
+
+def _choose_theme(
+    rows: list[dict[str, Any]],
+    rand: Any = None,
+    choice: Any = None,
+    exclude: set[str] | None = None,
+) -> str:
+    """Mostly the least recently used priority theme; sometimes a secondary one."""
+    rand = rand or random.random
+    choice = choice or random.choice
+    exclude = exclude or set()
+    priority = [t for t in getattr(config_facts, "PRIORITY_THEMES", []) if t not in exclude]
+    secondary = [t for t in getattr(config_facts, "SECONDARY_THEMES", []) if t not in exclude]
+    if not priority or (secondary and rand() >= config_facts.PRIORITY_THEME_SHARE):
+        return choice(secondary or priority or ["science surprises"])
+    last_used: dict[str, int] = {}
+    for age, row in enumerate(reversed(rows)):  # age 0 = newest upload
+        theme = _theme_of(row)
+        if theme in priority and theme not in last_used:
+            last_used[theme] = age
+    oldest = max(last_used.get(t, len(rows) + 1) for t in priority)
+    return choice([t for t in priority if last_used.get(t, len(rows) + 1) == oldest])
+
+
+def _subject_words(text: str) -> set[str]:
+    words = re.findall(r"[a-z0-9]+", (text or "").lower())
+    return {w[:-1] if len(w) > 3 and w.endswith("s") else w for w in words if w not in _SUBJECT_STOPWORDS and len(w) > 2}
+
+
+def _same_subject(a: str, b: str) -> bool:
+    wa, wb = _subject_words(a), _subject_words(b)
+    if not wa or not wb:
+        return False
+    if wa <= wb or wb <= wa:
+        return True
+    return len(wa & wb) / len(wa | wb) >= 0.6
+
+
+def _recent_subjects(
+    rows: list[dict[str, Any]],
+    days: int | None = None,
+    now: datetime | None = None,
+) -> list[str]:
+    """Subjects (registry `topic`) uploaded within the last `days` days, newest first."""
+    days = config_facts.SUBJECT_REPEAT_BAN_DAYS if days is None else days
+    threshold = (now or datetime.now()) - timedelta(days=days)
+    subjects: list[str] = []
+    for row in reversed(rows):
+        try:
+            created = datetime.fromisoformat(str(row.get("created_at", "")))
+        except ValueError:
+            continue
+        if created.tzinfo is not None:
+            created = created.astimezone().replace(tzinfo=None)
+        if created < threshold:
+            continue
+        subject = _normalize_topic(str(row.get("topic", "")))
+        if subject and subject not in subjects:
+            subjects.append(subject)
+    return subjects
+
+
+def _repeats_recent_subject(subject: str, recent: list[str] | set[str]) -> str | None:
+    """The recent subject that `subject` repeats, if any."""
+    return next((r for r in recent if _same_subject(subject, r)), None)
+
+
+def _is_banned_title(title: str) -> bool:
+    text = (title or "").strip().lower()
+    return any(re.search(p, text) for p in getattr(config_facts, "BANNED_TITLE_PATTERNS", []))
+
+
+def _viewer_question(raw: str) -> str:
+    """A short question for the viewer, or the fallback when the model's is unusable."""
+    q = re.sub(r"\s+", " ", (raw or "")).strip().strip('"')
+    words = q.split()
+    if (
+        not q.endswith("?")
+        or not 2 <= len(words) <= FACTS_QUESTION_MAX_WORDS
+        or re.search(r"#|https?://|subscribe", q, re.IGNORECASE)
+    ):
+        return FACTS_QUESTION_FALLBACK
+    return q
+
+
+def _outro(question: str) -> str:
+    """What every script ends with: the CTA, then the question to the viewer."""
+    q = _viewer_question(question)
+    if re.search(r"\bcomment", q, re.IGNORECASE):
+        return f"{FACTS_CTA} {q}"
+    return f"{FACTS_CTA} {q} {FACTS_COMMENT_PROMPT}"
 
 
 async def _edge_tts_save(text: str, output_path: Path) -> list[dict]:
@@ -1109,30 +1277,40 @@ def _build_description() -> str:
     return hooks + "\n\n" + " ".join(_active_facts_hashtags())
 
 
-def _strip_cta(script_text: str) -> str:
+def _strip_cta(script_text: str, outro: str = FACTS_CTA) -> str:
+    """The script without its ending (the outro, or the bare CTA)."""
     text = script_text.strip()
-    if text.endswith(FACTS_CTA):
-        return text[: -len(FACTS_CTA)].rstrip(" .!?")
+    for ending in (outro, FACTS_CTA):
+        if ending and text.endswith(ending):
+            return text[: -len(ending)].rstrip(" .!?")
     return text
 
 
-def _ensure_cta(script_text: str) -> str:
-    base = _strip_cta(script_text)
+def _outro_extra_words(outro: str) -> int:
+    """Words the outro adds beyond the bare CTA (the body was always sized without the CTA)."""
+    return max(0, len(outro.split()) - len(FACTS_CTA.split()))
+
+
+def _ensure_cta(script_text: str, outro: str = FACTS_CTA) -> str:
+    base = _strip_cta(script_text, outro)
     if not base:
-        return FACTS_CTA
+        return outro
     end = base[-1]
     if end not in ".!?":
         base += "."
-    return f"{base} {FACTS_CTA}"
+    return f"{base} {outro}"
 
 
-def _extend_script_for_duration(script_text: str, min_duration_sec: float, words_per_sec: float = 2.8) -> str:
+def _extend_script_for_duration(
+    script_text: str, min_duration_sec: float, words_per_sec: float = 2.8, outro: str = FACTS_CTA
+) -> str:
     target_words = max(1, int(math.ceil(min_duration_sec * words_per_sec)))
-    body = _strip_cta(script_text)
+    body = _strip_cta(script_text, outro)
     words = body.split()
+    target_words = max(1, target_words - _outro_extra_words(outro))  # the question is spoken too
 
     if len(words) >= target_words:
-        return _ensure_cta(body)
+        return _ensure_cta(body, outro)
 
     filler_sentences = [
         "Your body also creates around twenty-five million new cells every second.",
@@ -1149,18 +1327,21 @@ def _extend_script_for_duration(script_text: str, min_duration_sec: float, words
         words = body.split()
         sentence_index += 1
 
-    return _ensure_cta(body)
+    return _ensure_cta(body, outro)
 
 
-def _shorten_script_for_duration(script_text: str, max_duration_sec: float, words_per_sec: float = 2.8) -> str:
+def _shorten_script_for_duration(
+    script_text: str, max_duration_sec: float, words_per_sec: float = 2.8, outro: str = FACTS_CTA
+) -> str:
     target_words = max(12, int(math.floor(max_duration_sec * max(1.5, words_per_sec))))
-    body = _strip_cta(script_text)
+    target_words = max(12, target_words - len(outro.split()))  # budget for the body; the outro is kept whole
+    body = _strip_cta(script_text, outro)
     sentences = _split_sentences(body)
 
     if not sentences:
         words = body.split()
         shortened = " ".join(words[:target_words]).strip()
-        return _ensure_cta(shortened)
+        return _ensure_cta(shortened, outro)
 
     kept = sentences[:]
     while len(" ".join(kept).split()) > target_words and len(kept) > 2:
@@ -1171,7 +1352,7 @@ def _shorten_script_for_duration(script_text: str, max_duration_sec: float, word
     if len(reduced_words) > target_words:
         reduced_body = " ".join(reduced_words[:target_words]).strip()
 
-    return _ensure_cta(reduced_body)
+    return _ensure_cta(reduced_body, outro)
 
 
 def _upload_to_youtube(
@@ -1394,23 +1575,37 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
     script_text = ""
     topic_used = ""
     duplicate_reason = ""
-    recent_topics = set(_recent_registry_topics()) if topic is None else set()
+    rows = _registry_rows()
+    # Subjects used in the last SUBJECT_REPEAT_BAN_DAYS days may not come back.
+    recent_topics = set(_recent_subjects(rows)) if topic is None else set()
+    theme = _choose_theme(rows) if topic is None else ""
+    tried_themes: set[str] = set()
 
     for attempt in range(1, FACTS_SCRIPT_ATTEMPTS + 1):
-        script_data = _build_script(topic=topic, excluded_topics=recent_topics)
+        script_data = _build_script(topic=topic, excluded_topics=recent_topics, theme=theme or None)
         title = str(script_data.get("title", "")).strip()
         script_text = str(script_data.get("script", "")).strip()
         topic_used = str(script_data.get("topic", "")).strip()
 
-        normalized_topic_used = _normalize_topic(topic_used)
-        if topic is None and normalized_topic_used and normalized_topic_used in recent_topics:
-            duplicate_reason = f"recent topic duplicate: {topic_used}"
+        repeated = _repeats_recent_subject(topic_used, recent_topics) if topic is None else None
+        if repeated:
+            duplicate_reason = f"subject used in the last {config_facts.SUBJECT_REPEAT_BAN_DAYS} days: {topic_used} (~ {repeated})"
             logger.warning(
-                "Duplicate FACTS topic candidate rejected (attempt %d/%d): %s",
+                "Repeated FACTS subject rejected (attempt %d/%d): %s ~ %s (theme %s)",
                 attempt,
                 FACTS_SCRIPT_ATTEMPTS,
                 topic_used,
+                repeated,
+                theme,
             )
+            # A theme can run short of fresh subjects: move on to another one.
+            tried_themes.add(theme)
+            theme = _choose_theme(rows, exclude=tried_themes)
+            continue
+
+        if _is_banned_title(title):
+            duplicate_reason = f"banned title shape: {title}"
+            logger.warning("Banned FACTS title shape rejected (attempt %d/%d): %s", attempt, FACTS_SCRIPT_ATTEMPTS, title)
             continue
 
         title = _optimize_title_for_growth(title)
@@ -1425,7 +1620,12 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
     if duplicate_reason:
         raise RuntimeError(f"Could not generate non-duplicate FACTS video title after {FACTS_SCRIPT_ATTEMPTS} attempts: {duplicate_reason}")
 
-    script_text = _extend_script_for_duration(script_text, config_facts.DURATION_MIN_SEC)
+    # The script ends with the CTA, then a question to the viewer (for comments).
+    question = _viewer_question(str((script_data or {}).get("question", "")))
+    outro = _outro(question)
+    theme_used = str((script_data or {}).get("theme") or theme or "")
+    script_text = _ensure_cta(script_text, outro)
+    script_text = _extend_script_for_duration(script_text, config_facts.DURATION_MIN_SEC, outro=outro)
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     safe = _safe_name(title)
@@ -1435,7 +1635,7 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
     audio_duration = _ffprobe_duration(audio_path)
 
     if audio_duration < (config_facts.DURATION_MIN_SEC - 0.5):
-        script_text = _extend_script_for_duration(script_text, config_facts.DURATION_MIN_SEC + 4)
+        script_text = _extend_script_for_duration(script_text, config_facts.DURATION_MIN_SEC + 4, outro=outro)
         captions = _generate_audio(script_text, audio_path)
         audio_duration = _ffprobe_duration(audio_path)
 
@@ -1443,11 +1643,12 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
     adjust_attempt = 0
     while audio_duration > (config_facts.DURATION_MAX_SEC - 0.1) and adjust_attempt < max_duration_adjustments:
         adjust_attempt += 1
-        estimated_words_per_sec = max(2.0, len(_strip_cta(script_text).split()) / max(1.0, audio_duration))
+        estimated_words_per_sec = max(2.0, len(script_text.split()) / max(1.0, audio_duration))
         script_text = _shorten_script_for_duration(
             script_text,
             max_duration_sec=max(1.0, config_facts.DURATION_MAX_SEC - 0.6),
             words_per_sec=estimated_words_per_sec,
+            outro=outro,
         )
         captions = _generate_audio(script_text, audio_path)
         audio_duration = _ffprobe_duration(audio_path)
@@ -1667,6 +1868,8 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
         "video_id": video_id,
         "title": title,
         "topic": topic_used,
+        "theme": theme_used,
+        "question": question,
         "duration": target_duration,
         "video_path": str(final_video),
         "scheduled_time": datetime.now().strftime("%H:%M"),

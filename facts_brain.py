@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import re
 from collections import Counter
 from dataclasses import dataclass
@@ -105,6 +106,102 @@ def _title_pattern(title: str) -> str:
     if any(ch.isdigit() for ch in title):
         return "numeric"
     return "statement"
+
+
+# ── Title learning: this channel's own top videos only ──────────────────────
+# Each own title is mapped to the template it follows. Banned shapes are checked
+# first; the rest go from specific to generic (first match wins).
+_TITLE_FAMILIES: list[tuple[str, str]] = [
+    (r"^your\s", "Your {body_part} {shocking_claim}! {emoji}"),
+    (r"^earth'?s\s", "Earth's {shocking_secret}! {emoji}"),
+    (r"^the\s(insane|shocking|incredible|crazy|wild|bizarre)\s", "The {adjective} {property} of {subject}! {emoji}"),
+    (r"^the\s.+\bthat\b", "The {creature} That {shocking_ability}! {emoji}"),
+    (r"\breal reason\b", "The real reason {topic} does this will shock you"),
+    (r"^did you know\b", "Did you know that {fact}?"),
+    (r"^only \d+(\.\d+)?%", "Only {number}% of people know this about {topic}"),
+    (r"^what happens\b", "What happens to your body when {scenario}?"),
+    (r"^scientists\b", "Scientists just discovered {topic} and it changes everything"),
+    (r"^\d+\s", "{number} {topic} facts that will blow your mind"),
+    (r"!", "{subject} {shocking_claim}! {emoji}"),
+]
+TITLE_SETTLE_DAYS = 3      # views of younger videos are still climbing
+TITLE_TOP_SHARE = 0.2      # learn from the top 20% of settled videos...
+TITLE_TOP_MIN = 10         # ...but at least this many
+MAX_TITLE_TEMPLATES = 8
+MAX_TOP_TITLES = 8
+
+
+def _is_banned_title(title: str) -> bool:
+    text = (title or "").strip().lower()
+    return any(re.search(p, text) for p in getattr(config_facts, "BANNED_TITLE_PATTERNS", []))
+
+
+def _title_template(title: str) -> str | None:
+    """The template an own title follows, or None (banned or no match)."""
+    if _is_banned_title(title):
+        return None
+    text = re.sub(r"#\w+", "", title or "").strip().lower()
+    for pattern, template in _TITLE_FAMILIES:
+        if re.search(pattern, text):
+            return template
+    return None
+
+
+def _settled_rows(rows: list[dict[str, Any]], now: datetime | None = None) -> list[dict[str, Any]]:
+    now = now or datetime.now()
+    settled = []
+    for row in rows:
+        if not row.get("title") or not isinstance(row.get("view_count"), (int, float)):
+            continue
+        try:
+            created = datetime.fromisoformat(str(row.get("created_at", "")))
+            if created.tzinfo is not None:
+                created = created.replace(tzinfo=None)
+            if now - created < timedelta(days=TITLE_SETTLE_DAYS):
+                continue
+        except ValueError:
+            pass  # no usable date: count it
+        settled.append(row)
+    return settled
+
+
+def _top_own_rows(rows: list[dict[str, Any]], now: datetime | None = None) -> list[dict[str, Any]]:
+    settled = sorted(_settled_rows(rows, now), key=lambda r: r["view_count"], reverse=True)
+    n = max(TITLE_TOP_MIN, math.ceil(len(settled) * TITLE_TOP_SHARE))
+    return settled[:n]
+
+
+def _learn_title_templates(rows: list[dict[str, Any]], now: datetime | None = None) -> list[str]:
+    """Templates ordered by the views they earned among this channel's top videos.
+
+    Other channels' titles are never used. Proven templates fill any gap, so the
+    prompt always has a few shapes to choose from. Banned shapes never appear.
+    """
+    score: Counter[str] = Counter()
+    for row in _top_own_rows(rows, now):
+        template = _title_template(row["title"])
+        if template:
+            score[template] += row["view_count"]
+    learned = [t for t, _ in score.most_common()]
+    for template in getattr(config_facts, "PROVEN_TITLE_TEMPLATES", []):
+        if template not in learned:
+            learned.append(template)
+    return [t for t in learned if not _is_banned_title(t)][:MAX_TITLE_TEMPLATES]
+
+
+def _top_titles(rows: list[dict[str, Any]], now: datetime | None = None) -> list[str]:
+    """This channel's best titles, cleaned, as style examples for the prompt."""
+    out: list[str] = []
+    for row in _top_own_rows(rows, now):
+        if _is_banned_title(row["title"]):
+            continue
+        clean = re.sub(r"\s*#\w+", "", row["title"])
+        clean = re.sub(r"\s*\(\d+ Facts\)", "", clean).strip()
+        if clean and clean not in out:
+            out.append(clean)
+        if len(out) >= MAX_TOP_TITLES:
+            break
+    return out
 
 
 def _mine_internal_patterns(rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -530,31 +627,12 @@ def _compose_changes(summary: dict[str, Any]) -> dict[str, Any]:
     all_topics = list(dict.fromkeys([*pytrends_topics, *popular, *seasonal]))
     merged_topics = ", ".join(all_topics[:8]) or config_facts.TOPIC_STYLE
 
-    # Title templates: use competitor-learned templates, validated, fall back to defaults.
-    # Must have a placeholder, be English, reasonable length, no duplicate {topic}.
-    _GOOD_TEMPLATES = [
-        "Did you know that {fact}? #Shorts",
-        "{number} {topic} facts that will blow your mind #Shorts",
-        "Scientists just discovered {topic} and it changes everything #Shorts",
-        "Why {topic} is more {adjective} than you think #Shorts",
-        "Only {number}% of people know this about {topic} #Shorts",
-        "The real reason {topic} does this will shock you #Shorts",
-        "What happens to your body when {scenario}? #Shorts",
-        "{number} facts in {seconds} seconds #Shorts",
-    ]
-    raw_templates = competitor.get("title_templates", [])
-    validated_templates = [
-        t for t in raw_templates
-        if t and t.isascii()
-        and "{" in t
-        and t.count("{topic}") <= 1
-        and 4 <= len(t.split()) <= 14
-    ]
-    title_templates = validated_templates if len(validated_templates) >= 3 else _GOOD_TEMPLATES
-    if internal.get("top5_patterns"):
-        title_templates = list(dict.fromkeys(
-            title_templates + ["{number} facts in {seconds} seconds #Shorts"]
-        ))
+    # Title templates: learned from this channel's own top videos only. Other
+    # channels' templates (competitor["title_templates"]) are not used: their
+    # shapes ("... is SO cool") got the lowest views here.
+    rows = summary.get("_rows", [])
+    title_templates = _learn_title_templates(rows)
+    top_titles = _top_titles(rows)
 
     # Hook phrases: competitor-learned, validated, fall back to hardcoded.
     # Must be short (≤ 6 words), English-only, no hashtags, not a complete sentence.
@@ -578,12 +656,12 @@ def _compose_changes(summary: dict[str, Any]) -> dict[str, Any]:
     ]
     hook_phrases = validated_hooks if len(validated_hooks) >= 3 else _GOOD_HOOKS
 
-    rows = summary.get("_rows", [])
     best_hours = _compute_top_post_hours(rows)
 
     return {
         "LEARNED_TOPIC_STYLE": merged_topics,
-        "LEARNED_TITLE_TEMPLATES": title_templates[:8],
+        "LEARNED_TITLE_TEMPLATES": title_templates[:MAX_TITLE_TEMPLATES],
+        "LEARNED_TOP_TITLES": top_titles,
         "LEARNED_HOOK_PHRASES": hook_phrases[:8],
         "LEARNED_HASHTAGS": competitor.get("hashtags", config_facts.SHORTS_HASHTAGS),
         "PREFERRED_POST_HOURS": best_hours,
@@ -595,6 +673,7 @@ def _replace_managed_block(content: str, updates: dict[str, Any]) -> str:
         "# FACTS_BRAIN_MANAGED_START",
         f"LEARNED_TOPIC_STYLE = {json.dumps(updates['LEARNED_TOPIC_STYLE'])}",
         f"LEARNED_TITLE_TEMPLATES = {json.dumps(updates['LEARNED_TITLE_TEMPLATES'], ensure_ascii=False, indent=2)}",
+        f"LEARNED_TOP_TITLES = {json.dumps(updates.get('LEARNED_TOP_TITLES', []), ensure_ascii=False, indent=2)}",
         f"LEARNED_HOOK_PHRASES = {json.dumps(updates['LEARNED_HOOK_PHRASES'], ensure_ascii=False, indent=2)}",
         f"LEARNED_HASHTAGS = {json.dumps(updates['LEARNED_HASHTAGS'], ensure_ascii=False, indent=2)}",
         f"PREFERRED_POST_HOURS = {json.dumps(updates['PREFERRED_POST_HOURS'])}",

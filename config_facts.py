@@ -58,17 +58,65 @@ ANTHROPIC_MODELS = [
     "claude-haiku-4-5",
 ]
 
+# ── Themes ────────────────────────────────────────────────────────────────
+# Each video picks a theme first, then one specific subject inside it.
+# Body, immortal-creature and Earth videos got the most views on this channel
+# (registry, 2026-12), so most videos come from these.
+PRIORITY_THEMES = [
+    "the human body",
+    "immortal and ageless creatures",
+    "secrets of the Earth",
+]
+# Share of videos taken from PRIORITY_THEMES (least recently used first);
+# the rest explore SECONDARY_THEMES.
+PRIORITY_THEME_SHARE = 0.8
+SECONDARY_THEMES = [
+    "space records",
+    "animal superpowers",
+    "ocean mysteries",
+    "weird physics",
+]
+# The same subject (e.g. "immortal jellyfish") is not used again within this many days.
+SUBJECT_REPEAT_BAN_DAYS = 30
+
+# ── Titles ────────────────────────────────────────────────────────────────
+# Title shapes that worked on this channel. facts_brain.py ranks them from this
+# channel's own top videos and writes the result to LEARNED_TITLE_TEMPLATES below.
+PROVEN_TITLE_TEMPLATES = [
+    "Your {body_part} {shocking_claim}! {emoji}",
+    "{subject} {shocking_claim}! {emoji}",
+    "The {creature} That {shocking_ability}! {emoji}",
+    "Earth's {shocking_secret}! {emoji}",
+    "The {adjective} {property} of {subject}! {emoji}",
+]
+# Never used: the two weakest title types on this channel (median 74 and 92 views,
+# 2026-11/12). Checked on every generated title (case-insensitive regex).
+BANNED_TITLE_PATTERNS = [
+    r"\bis so cool\b",
+    r"^why\b.*\bthan you think\b",
+]
+
 # FACTS_BRAIN_MANAGED_START
 LEARNED_TOPIC_STYLE = "science, experiment, physics, sciencefacts, ashusir, human, didn, cool"
 LEARNED_TITLE_TEMPLATES = [
-  "Did you know that {fact}? #Shorts",
-  "Only {number}% of people know this about {topic} #Shorts",
-  "Scientists just discovered {topic} and it changes everything #Shorts",
-  "The real reason {topic} does this will shock you #Shorts",
-  "What happens to your body when {scenario}? #Shorts",
-  "Why {topic} is more {adjective} than you think #Shorts",
-  "{number} {topic} facts that will blow your mind #Shorts",
-  "{topic} is SO cool #Shorts"
+  "{subject} {shocking_claim}! {emoji}",
+  "Your {body_part} {shocking_claim}! {emoji}",
+  "Did you know that {fact}?",
+  "Only {number}% of people know this about {topic}",
+  "The {creature} That {shocking_ability}! {emoji}",
+  "Earth's {shocking_secret}! {emoji}",
+  "The real reason {topic} does this will shock you",
+  "The {adjective} {property} of {subject}! {emoji}"
+]
+LEARNED_TOP_TITLES = [
+  "Your Stomach Grows A New Lining Every 3 Days! 🤯",
+  "Your Brain Eats Itself While You Sleep 🧠",
+  "Giant Sequoias Are IMMORTAL Trees! 🌲",
+  "Earth's Shocking Lightning Facts! ⚡🌍",
+  "Your Stomach Acid Can DISSOLVE Metal! 🤯",
+  "The Insane Speed of Voyager 1! 🚀",
+  "The real reason a hammer and feather fall together will shock you",
+  "Your Bones Are Stronger Than You Think!"
 ]
 LEARNED_HOOK_PHRASES = [
   "This is SO cool",
