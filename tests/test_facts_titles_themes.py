@@ -217,15 +217,16 @@ def test_run_rejects_repeats_and_banned_titles_and_ends_with_the_question(monkey
 
     spoken = {}
 
-    def fake_audio(text, path):
-        spoken["text"] = text
+    def fake_narrate(beats, outro, path, cache=None):
+        from src import facts_quality as fq
+        spoken["text"] = fq.assemble_script(beats, outro)
         raise _Stop
 
     monkeypatch.setattr(fs, "_authenticate_youtube", lambda: object())
     monkeypatch.setattr(fs, "_registry_rows", lambda: rows)
     monkeypatch.setattr(fs, "_build_script", fake_build)
     monkeypatch.setattr(fs, "_ensure_not_duplicate_title", lambda yt, title: (True, ""))
-    monkeypatch.setattr(fs, "_generate_audio", fake_audio)
+    monkeypatch.setattr(fs, "_narrate", fake_narrate)
     monkeypatch.setattr(fs.random, "random", lambda: 0.0)  # always a priority theme
     monkeypatch.setattr(fs, "FACTS_DIR", tmp_path)
 

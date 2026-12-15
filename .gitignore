@@ -14,6 +14,15 @@ output/error_logs/
 output/audio/
 output/locks/
 
+# ── Background music: licensed for use inside videos only (public repo) ──
+# Tracks live in the private repo <owner>/facts-bgm; the workflow fetches them.
+assets/bgm/library/
+assets/bgm/**/*.mp3
+assets/bgm/**/*.m4a
+assets/bgm/**/*.wav
+assets/bgm/**/*.ogg
+assets/bgm/**/*.flac
+
 # ── Logs ──────────────────────────────────────────────────────────
 logs/
 *.log

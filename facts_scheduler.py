@@ -29,6 +29,7 @@ from googleapiclient.http import MediaFileUpload
 
 import config_facts
 from src import facts_quality as fq
+from src import facts_voice as fv
 
 load_dotenv()
 
@@ -73,7 +74,8 @@ SCHEDULE_PATH = OUTPUT_DIR / "analytics" / "facts_daily_schedule.json"
 CYCLE_REPORT_PATH = OUTPUT_DIR / "analytics" / "facts_cycle_latest.json"
 
 MIN_SOURCE_HEIGHT = 720
-MAX_SOURCE_HEIGHT = 1280
+MAX_SOURCE_HEIGHT = 1920  # portrait: 1080x1920 renditions when there are (sharper than 720x1280)
+LANDSCAPE_SOURCE_HEIGHT = 1080  # landscape clips: 1920x1080, the middle is cropped to 9:16
 MAX_DOWNLOAD_BYTES = 30 * 1024 * 1024  # 30MB
 MAX_SOURCE_DURATION_SEC = 45.0
 SEARCH_TIMEOUT_SEC = 15
@@ -727,7 +729,48 @@ def _validate_video_quality(video_path: Path, expected_duration: float) -> tuple
     return len(issues) == 0, issues
 
 
-def _generate_bgm(duration: float, out_path: Path) -> None:
+BGM_EXTENSIONS = (".mp3", ".m4a", ".wav", ".ogg", ".flac")
+
+
+def _bgm_tracks() -> list[Path]:
+    """Music files under config_facts.BGM_DIR, subfolders included (the workflow puts the
+    private facts-bgm repo in assets/bgm/library); nothing inside hidden folders like .git."""
+    folder = Path(__file__).resolve().parent / config_facts.BGM_DIR
+    if not folder.is_dir():
+        return []
+    return sorted(
+        p for p in folder.rglob("*")
+        if p.is_file() and p.suffix.lower() in BGM_EXTENSIONS
+        and not any(part.startswith(".") for part in p.relative_to(folder).parts)
+    )
+
+
+def _generate_bgm(duration: float, out_path: Path, recent: list[str] | None = None) -> str:
+    """Background music for one video; returns what was used.
+
+    A track from config_facts.BGM_DIR (YouTube Audio Library, no attribution
+    needed), not one of the `recent` videos' tracks when there are others,
+    looped or cut to length, levelled and faded. Without tracks, a soft
+    generated chord as before.
+    """
+    tracks = _bgm_tracks()
+    if tracks:
+        fresh = [t for t in tracks if t.name not in set(recent or ())]
+        track = random.choice(fresh or tracks)
+        fade = min(1.5, duration / 4)
+        # atrim/apad instead of -t: with a looped MP3, -t comes out ~50 ms short.
+        _run([
+            _ffmpeg(), "-y", "-stream_loop", "-1", "-i", str(track),
+            "-af", f"loudnorm=I=-20:TP=-2:LRA=11,atrim=duration={duration:.3f},afade=t=in:st=0:d={fade:.2f},"
+                   f"afade=t=out:st={max(0.0, duration - fade):.2f}:d={fade:.2f},apad=whole_dur={duration:.3f}",
+            "-ac", "2", "-ar", "44100", str(out_path),
+        ])
+        return track.name
+    _generate_chord_bgm(duration, out_path)
+    return "generated chord"
+
+
+def _generate_chord_bgm(duration: float, out_path: Path) -> None:
     """Generate a soft ambient chord — copyright-free, always available.
     Rotates through 4 major/minor chords so each video sounds slightly different.
     """
@@ -882,7 +925,10 @@ def _apply_subtitles(video_path: Path, ass_path: Path, out_path: Path) -> None:
     _run(cmd)
 
 
-def _mix_audio(video_path: Path, narration_mp3: Path, bgm_mp3: Path, out_path: Path, duration: float) -> None:
+def _mix_audio(
+    video_path: Path, narration_mp3: Path, bgm_mp3: Path, out_path: Path, duration: float, bgm_volume: float = 0.2
+) -> None:
+    """Voice on top; the music ducks (gets quieter) while the voice speaks."""
     cmd = [
         _ffmpeg(),
         "-y",
@@ -895,7 +941,12 @@ def _mix_audio(video_path: Path, narration_mp3: Path, bgm_mp3: Path, out_path: P
         "-i",
         str(bgm_mp3),
         "-filter_complex",
-        "[1:a]volume=1.0[a1];[2:a]volume=0.2[a2];[a1][a2]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+        (
+            "[1:a]aformat=sample_rates=44100:channel_layouts=stereo,asplit=2[voice][key];"
+            f"[2:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={bgm_volume:.2f}[music];"
+            "[music][key]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[ducked];"
+            "[voice][ducked]amix=inputs=2:duration=first:dropout_transition=2:normalize=0[aout]"
+        ),
         "-map",
         "0:v:0",
         "-map",
@@ -915,8 +966,12 @@ def _mix_audio(video_path: Path, narration_mp3: Path, bgm_mp3: Path, out_path: P
     _run(cmd)
 
 
-def _ask_model(prompt: str, max_tokens: int = 4000) -> str:
-    """Text of the first model in ANTHROPIC_MODELS that answers."""
+_LAST_MODEL_USED = ""
+
+
+def _ask_model(prompt: str, max_tokens: int = 8000) -> str:
+    """Text of the first model in ANTHROPIC_MODELS that answers. Records which one did."""
+    global _LAST_MODEL_USED
     import anthropic
 
     key = os.getenv("ANTHROPIC_API_KEY", "").strip()
@@ -932,9 +987,13 @@ def _ask_model(prompt: str, max_tokens: int = 4000) -> str:
                 max_tokens=max_tokens,  # Sonnet 5.5 thinks by default; thinking tokens count toward max_tokens
                 messages=[{"role": "user", "content": prompt}],
             )
-            logger.info("Facts script generated with model: %s", model_name)
+            if getattr(message, "stop_reason", "") == "max_tokens":
+                logger.warning("Model output hit max_tokens (%d); the JSON may be cut off", max_tokens)
             # The response may start with a thinking block; take the first text block.
-            return next(b.text for b in message.content if b.type == "text").strip()
+            text = next(b.text for b in message.content if b.type == "text").strip()
+            logger.info("Facts script generated with model: %s", model_name)
+            _LAST_MODEL_USED = model_name
+            return text
         except Exception as model_exc:
             last_exc = model_exc
             logger.warning("Anthropic model failed (%s): %s", model_name, model_exc)
@@ -1210,6 +1269,30 @@ def _outro(question: str) -> str:
     return f"{FACTS_CTA} {q} {FACTS_COMMENT_PROMPT}"
 
 
+async def _edge_tts_words(text: str, output_path: Path) -> list[dict]:
+    """edge-tts narration; returns one timing per word (WordBoundary)."""
+    import edge_tts
+
+    communicator = edge_tts.Communicate(
+        text=text,
+        voice=config_facts.VOICE,
+        rate=config_facts.VOICE_RATE,
+        pitch=config_facts.VOICE_PITCH,
+    )
+    words: list[dict] = []
+    with open(output_path, "wb") as audio_file:
+        async for chunk in communicator.stream():
+            if chunk.get("type") == "audio":
+                audio_file.write(chunk["data"])
+            elif chunk.get("type") == "WordBoundary":
+                piece = str(chunk.get("text", "")).strip()
+                if piece:
+                    start = int(chunk.get("offset", 0)) / 10_000_000
+                    end = start + int(chunk.get("duration", 0)) / 10_000_000
+                    words.append({"text": piece, "start": start, "end": end})
+    return words
+
+
 async def _edge_tts_save(text: str, output_path: Path) -> list[dict]:
     import edge_tts
 
@@ -1267,6 +1350,117 @@ async def _edge_tts_save(text: str, output_path: Path) -> list[dict]:
 
 def _generate_audio(script_text: str, out_path: Path) -> list[dict]:
     return asyncio.run(_edge_tts_save(script_text, out_path))
+
+
+TTS_USAGE_PATH = OUTPUT_DIR / "analytics" / "facts_tts_usage.json"
+
+
+def _narrate(beats: list[dict[str, str]], outro: str, out_path: Path, cache: dict[str, Path] | None = None) -> fv.Narration:
+    """Narration with exact sentence spans and word timings.
+
+    Google Chirp 3 HD first (sentence by sentence; `cache` keeps sentences already
+    synthesized so lengthening or shortening only pays for new ones). If there is
+    no key, the monthly cap is reached or Google fails, edge-tts is used instead,
+    so the video still goes out.
+    """
+    sentences = [b["text"] for b in beats] + fv.split_sentences(outro)
+    if config_facts.TTS_ENGINE == "google":
+        try:
+            return fv.narrate_google(
+                sentences,
+                out_path,
+                api_key=os.getenv("GOOGLE_TTS_API_KEY", "").strip(),
+                voice=config_facts.GOOGLE_TTS_VOICE,
+                speaking_rate=config_facts.GOOGLE_TTS_SPEAKING_RATE,
+                guard=fv.UsageGuard(TTS_USAGE_PATH, config_facts.GOOGLE_TTS_MONTHLY_CHAR_LIMIT),
+                gap=config_facts.SENTENCE_GAP_SEC,
+                cache=cache,
+            )
+        except fv.VoiceUnavailable as exc:
+            logger.warning("Google TTS not used, falling back to edge-tts: %s", exc)
+            error_logger.error("Google TTS not used, falling back to edge-tts: %s", exc)
+
+    text = " ".join(sentences)
+    words = asyncio.run(_edge_tts_words(text, out_path))
+    duration = _ffprobe_duration(out_path)
+    return fv.Narration(
+        audio=out_path,
+        duration=duration,
+        engine=f"edge:{config_facts.VOICE}",
+        sentences=fv.spans_from_words(sentences, words, duration),
+        words=words,
+    )
+
+
+def _caption_groups(words: list[dict[str, Any]], max_words: int) -> list[list[dict[str, Any]]]:
+    """1..max_words words per caption; a new caption after punctuation or a pause."""
+    groups: list[list[dict[str, Any]]] = []
+    for i, w in enumerate(words):
+        if not groups or len(groups[-1]) >= max_words:
+            groups.append([w])
+        else:
+            prev = groups[-1][-1]
+            if re.search(r"[.!?,;:]$", prev["text"]) or float(w["start"]) - float(prev["end"]) > 0.35:
+                groups.append([w])
+            else:
+                groups[-1].append(w)
+    return groups
+
+
+def _build_karaoke_ass(words: list[dict[str, Any]], duration: float, out_path: Path) -> int:
+    """Word-by-word captions: 1-3 words on screen, the word being said in yellow and a
+    little bigger, numbers in light blue. Returns the number of caption events."""
+    duration = max(0.5, float(duration))
+    upper = bool(getattr(config_facts, "CAPTION_UPPERCASE", True))
+    header = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 1
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Karaoke,Arial,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,60,60,640,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+
+    def fmt(t: float) -> str:
+        cs = int(round(max(0.0, t) * 100))  # ASS times are h:mm:ss.cc
+        return f"{cs // 360000}:{cs // 6000 % 60:02d}:{cs // 100 % 60:02d}.{cs % 100:02d}"
+
+    def show(word: str) -> str:
+        word = word.replace("{", "").replace("}", "").replace("\\", "").rstrip(",.;:")
+        return word.upper() if upper else word
+
+    current = r"{\c&H00E5FF&\fscx114\fscy114}"   # yellow, slightly bigger (ASS colours are &HBBGGRR)
+    number = r"{\c&HFFD54F&}"                     # light blue
+    lines = [header]
+    groups = _caption_groups(words, int(getattr(config_facts, "CAPTION_MAX_WORDS", 3)))
+    events = 0
+    for gi, group in enumerate(groups):
+        nxt = groups[gi + 1][0]["start"] if gi + 1 < len(groups) else duration
+        group_end = nxt if nxt - group[-1]["end"] < 0.5 else group[-1]["end"] + 0.25
+        group_end = min(duration, group_end)
+        for wi, w in enumerate(group):
+            start = group[0]["start"] if wi == 0 else w["start"]
+            end = group[wi + 1]["start"] if wi + 1 < len(group) else group_end
+            if start >= duration or end <= start:
+                continue
+            parts = []
+            for k, other in enumerate(group):
+                text = show(other["text"])
+                if k == wi:
+                    parts.append(f"{current}{text}{{\\r}}")
+                elif re.search(r"\d", other["text"]):
+                    parts.append(f"{number}{text}{{\\r}}")
+                else:
+                    parts.append(text)
+            lines.append(f"Dialogue: 0,{fmt(start)},{fmt(min(end, duration))},Karaoke,,0,0,0,,{' '.join(parts)}")
+            events += 1
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return events
 
 
 def _keywords_from_topic(topic: str) -> list[str]:
@@ -1524,72 +1718,98 @@ def _is_bright_color(avg_color: str) -> bool:
         return True
 
 
-def _pick_portrait_file(files: list[dict[str, Any]], width_key: str = "width", height_key: str = "height",
-                        link_key: str = "link") -> str | None:
-    """Largest portrait rendition whose height is within MIN..MAX_SOURCE_HEIGHT."""
+def _pick_video_file(files: list[dict[str, Any]], orientation: str = "portrait", width_key: str = "width",
+                     height_key: str = "height", link_key: str = "link") -> str | None:
+    """Largest rendition of the right shape that is not too big to download.
+
+    portrait: height MIN_SOURCE_HEIGHT..MAX_SOURCE_HEIGHT. landscape: 1080p only; its
+    middle 9:16 is cropped and enlarged, so anything smaller looks soft (a photo with
+    a slow zoom looks better than that)."""
     best, best_h = None, -1
     for vf in files:
         w, h = int(vf.get(width_key, 0) or 0), int(vf.get(height_key, 0) or 0)
-        if w <= 0 or h < w or not (MIN_SOURCE_HEIGHT <= h <= MAX_SOURCE_HEIGHT):
+        if w <= 0 or h <= 0 or not vf.get(link_key):
             continue
-        if h > best_h and vf.get(link_key):
+        if orientation == "portrait":
+            ok = h >= w and MIN_SOURCE_HEIGHT <= h <= MAX_SOURCE_HEIGHT
+        else:
+            ok = w > h and h == LANDSCAPE_SOURCE_HEIGHT
+        if ok and h > best_h:
             best, best_h = vf[link_key], h
     return best
 
 
-def _search_footage(query: str, exclude: set[str] | None = None, per_page: int = 15) -> list[dict[str, Any]]:
-    """Stock clips for one sentence's visual query, best first (matching ones first).
+def _pick_portrait_file(files: list[dict[str, Any]], width_key: str = "width", height_key: str = "height",
+                        link_key: str = "link") -> str | None:
+    return _pick_video_file(files, "portrait", width_key, height_key, link_key)
 
-    Posed people / fashion are always dropped; other people only stay when the
-    sentence is about people. Dark clips are kept when the subject is dark
-    (lightning, space, night...): the old brightness filter threw those away.
-    """
-    exclude = exclude or set()
-    found: list[dict[str, Any]] = []
-    dark_ok = fq.is_dark_query(query)
 
+PEXELS_VIDEO_SEARCH = "https://api.pexels.com/v1/videos/search"   # /videos/ is being retired
+PEXELS_PHOTO_SEARCH = "https://api.pexels.com/v1/search"
+FOOTAGE_PER_PAGE = 40
+
+
+def _pexels_videos(query: str, orientation: str, dark_ok: bool) -> list[dict[str, Any]]:
     key = os.getenv("PEXELS_API_KEY", "").strip()
-    if key:
-        try:
-            resp = requests.get(
-                "https://api.pexels.com/videos/search",
-                headers={"Authorization": key},
-                params={"query": query, "orientation": "portrait", "per_page": per_page, "page": 1, "locale": "en-US"},
-                timeout=SEARCH_TIMEOUT_SEC,
-            )
-            if resp.status_code == 200:
-                for video in resp.json().get("videos", []):
-                    if not dark_ok and not _is_bright_color(video.get("avg_color", "")):
-                        continue
-                    link = _pick_portrait_file(video.get("video_files", []))
-                    if link:
-                        # The page URL slug describes the clip ("lightning-strike-at-night-856392").
-                        found.append({"url": link, "description": str(video.get("url", "")), "provider": "pexels"})
-        except requests.RequestException as exc:
-            logger.warning("Pexels query failed for '%s': %s", query, exc)
+    if not key:
+        return []
+    try:
+        resp = requests.get(
+            PEXELS_VIDEO_SEARCH,
+            headers={"Authorization": key},
+            params={"query": query, "orientation": orientation, "per_page": FOOTAGE_PER_PAGE, "page": 1,
+                    "locale": "en-US"},
+            timeout=SEARCH_TIMEOUT_SEC,
+        )
+        if resp.status_code != 200:
+            logger.warning("Pexels video search HTTP %s for '%s'", resp.status_code, query)
+            return []
+        out = []
+        for video in resp.json().get("videos", []):
+            if not dark_ok and not _is_bright_color(video.get("avg_color", "")):
+                continue
+            if float(video.get("duration") or 0) > MAX_SOURCE_DURATION_SEC:  # too long: not worth downloading
+                continue
+            link = _pick_video_file(video.get("video_files", []), orientation)
+            if link:
+                # The page URL slug describes the clip ("lightning-strike-at-night-856392").
+                out.append({"url": link, "description": str(video.get("url", "")), "provider": "pexels",
+                            "kind": "video"})
+        return out
+    except requests.RequestException as exc:
+        logger.warning("Pexels query failed for '%s': %s", query, exc)
+        return []
 
-    def _relevant_count() -> int:
-        return sum(1 for f in found if fq.judge_footage(f["description"], query)[1])
 
-    pix_key = os.getenv("PIXABAY_API_KEY", "").strip()
-    if pix_key and _relevant_count() < 3:
-        try:
-            resp = requests.get(
-                "https://pixabay.com/api/videos/",
-                params={"key": pix_key, "q": query, "video_type": "film", "orientation": "vertical", "per_page": per_page},
-                timeout=SEARCH_TIMEOUT_SEC,
-            )
-            resp.raise_for_status()
-            for hit in resp.json().get("hits", []):
-                link = _pick_portrait_file(list(hit.get("videos", {}).values()), link_key="url")
-                if link:
-                    desc = f"{hit.get('tags', '')} {hit.get('pageURL', '')}"
-                    found.append({"url": link, "description": desc, "provider": "pixabay"})
-        except Exception as exc:
-            logger.warning("Pixabay query failed for '%s': %s", query, exc)
+def _pixabay_videos(query: str, orientation: str) -> list[dict[str, Any]]:
+    key = os.getenv("PIXABAY_API_KEY", "").strip()
+    if not key:
+        return []
+    try:
+        resp = requests.get(
+            "https://pixabay.com/api/videos/",
+            params={"key": key, "q": query, "video_type": "film", "per_page": FOOTAGE_PER_PAGE,
+                    "orientation": "vertical" if orientation == "portrait" else "horizontal"},
+            timeout=SEARCH_TIMEOUT_SEC,
+        )
+        resp.raise_for_status()
+        out = []
+        for hit in resp.json().get("hits", []):
+            if float(hit.get("duration") or 0) > MAX_SOURCE_DURATION_SEC:
+                continue
+            link = _pick_video_file(list(hit.get("videos", {}).values()), orientation, link_key="url")
+            if link:
+                out.append({"url": link, "description": f"{hit.get('tags', '')} {hit.get('pageURL', '')}",
+                            "provider": "pixabay", "kind": "video"})
+        return out
+    except Exception as exc:
+        # Only the error type: the Pixabay key travels in the URL and must not reach a log.
+        logger.warning("Pixabay query failed (%s) for '%s'", type(exc).__name__, query)
+        return []
 
-    results: list[dict[str, Any]] = []
-    seen: set[str] = set()
+
+def _judge(found: list[dict[str, Any]], query: str, exclude: set[str]) -> list[dict[str, Any]]:
+    results, seen = [], set()
     for f in found:
         if f["url"] in exclude or f["url"] in seen:
             continue
@@ -1603,6 +1823,131 @@ def _search_footage(query: str, exclude: set[str] | None = None, per_page: int =
     return results
 
 
+def _search_footage(query: str, exclude: set[str] | None = None, per_page: int | None = None) -> list[dict[str, Any]]:
+    """Stock clips for one sentence's visual query, best first (matching ones first).
+
+    Portrait clips first; when fewer than 3 match, landscape clips too (the middle
+    is cropped to 9:16). Posed people / fashion are always dropped; other people
+    only stay when the sentence is about people. Dark clips are kept when the
+    subject is dark (lightning, space, night...).
+    """
+    exclude = exclude or set()
+    dark_ok = fq.is_dark_query(query)
+    found = _pexels_videos(query, "portrait", dark_ok)
+    for source in (lambda: _pixabay_videos(query, "portrait"),
+                   lambda: _pexels_videos(query, "landscape", dark_ok),
+                   lambda: _pixabay_videos(query, "landscape")):
+        if sum(1 for f in _judge(found, query, exclude) if f["relevant"]) >= 3:
+            break
+        found += source()
+    return _judge(found, query, exclude)
+
+
+def _pexels_photo_link(src: dict[str, str]) -> str | None:
+    """The portrait crop (800x1200) at double size: 1600x2400, enough for a 1080x1920 zoom."""
+    portrait = src.get("portrait") or ""
+    if portrait:
+        return portrait if "dpr=" in portrait else portrait + ("&" if "?" in portrait else "?") + "dpr=2"
+    return src.get("large2x") or src.get("large") or src.get("original")
+
+
+def _search_photos(query: str, exclude: set[str] | None = None) -> list[dict[str, Any]]:
+    """Stock photos for one sentence (shown with a slow zoom), matching ones first."""
+    exclude = exclude or set()
+    found: list[dict[str, Any]] = []
+    key = os.getenv("PEXELS_API_KEY", "").strip()
+    if key:
+        try:
+            resp = requests.get(PEXELS_PHOTO_SEARCH, headers={"Authorization": key},
+                                params={"query": query, "orientation": "portrait", "per_page": 15, "locale": "en-US"},
+                                timeout=SEARCH_TIMEOUT_SEC)
+            if resp.status_code == 200:
+                for photo in resp.json().get("photos", []):
+                    link = _pexels_photo_link(photo.get("src", {}))
+                    if link:
+                        found.append({"url": link, "description": f"{photo.get('alt', '')} {photo.get('url', '')}",
+                                      "provider": "pexels-photo", "kind": "photo"})
+        except requests.RequestException as exc:
+            logger.warning("Pexels photo query failed for '%s': %s", query, exc)
+    pix = os.getenv("PIXABAY_API_KEY", "").strip()
+    if pix and sum(1 for f in _judge(found, query, exclude) if f["relevant"]) < 3:
+        try:
+            resp = requests.get("https://pixabay.com/api/",
+                                params={"key": pix, "q": query, "image_type": "photo", "orientation": "vertical",
+                                        "per_page": 20, "safesearch": "true"},
+                                timeout=SEARCH_TIMEOUT_SEC)
+            resp.raise_for_status()
+            for hit in resp.json().get("hits", []):
+                link = hit.get("largeImageURL") or hit.get("webformatURL")
+                if link:
+                    found.append({"url": link, "description": f"{hit.get('tags', '')} {hit.get('pageURL', '')}",
+                                  "provider": "pixabay-photo", "kind": "photo"})
+        except Exception as exc:
+            logger.warning("Pixabay photo query failed (%s) for '%s'", type(exc).__name__, query)
+    return _judge(found, query, exclude)
+
+
+KEN_BURNS_MARGIN = 1.15  # the photo is prepared 15% bigger than the frame; every move stays inside it
+
+
+def _ken_burns_frame(base: Any, w: int, h: int, move: int, p: float) -> Any:
+    """One frame (PIL image, w x h) of a slow move over `base`; p goes from 0 to 1."""
+    from PIL import Image
+
+    s = KEN_BURNS_MARGIN
+    bw, bh = base.size
+    if move == 0:                       # zoom in
+        z, cx, cy = 1 + (s - 1) * p, bw / 2, bh / 2
+    elif move == 1:                     # zoom out
+        z, cx, cy = s - (s - 1) * p, bw / 2, bh / 2
+    else:                               # pan left to right (2) or top to bottom (3), slightly zoomed
+        z = 1.12
+        hx, hy = w / 2 * s / z, h / 2 * s / z   # half the visible window, in base pixels
+        cx = hx + (bw - 2 * hx) * p if move == 2 else bw / 2
+        cy = hy + (bh - 2 * hy) * p if move == 3 else bh / 2
+    k = s / z                           # base pixels per frame pixel
+    return base.transform((w, h), Image.Transform.AFFINE, (k, 0, cx - w / 2 * k, 0, k, cy - h / 2 * k),
+                          resample=Image.Resampling.BILINEAR)
+
+
+def _ken_burns_clip(image: Path, out_path: Path, seconds: float, index: int = 0) -> float:
+    """A still photo as a moving shot: slow zoom in, zoom out or pan (by index).
+
+    Frames are drawn with sub-pixel precision (ffmpeg's zoompan rounds every frame
+    to whole pixels, which makes slow moves shake), with the same size, frame rate
+    and time base as the other cuts so they join cleanly. Returns the length.
+    """
+    import tempfile
+
+    from PIL import Image, ImageOps
+
+    w, h = _target_size()
+    fps = int(config_facts.FPS)
+    frames = max(1, round(seconds * fps))
+    size = (round(w * KEN_BURNS_MARGIN), round(h * KEN_BURNS_MARGIN))
+    with Image.open(image) as im:
+        base = ImageOps.fit(ImageOps.exif_transpose(im).convert("RGB"), size, Image.Resampling.LANCZOS)
+    cmd = [
+        _ffmpeg(), "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps),
+        "-i", "-", "-frames:v", str(frames), "-r", str(fps), "-video_track_timescale", str(fps * 512),
+        "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", str(out_path),
+    ]
+    with tempfile.TemporaryFile() as err:
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=err)
+        try:
+            for i in range(frames):
+                proc.stdin.write(_ken_burns_frame(base, w, h, index % 4, i / max(1, frames - 1)).tobytes())
+            proc.stdin.close()
+            code = proc.wait(timeout=180)
+        except (BrokenPipeError, subprocess.TimeoutExpired):
+            proc.kill()
+            code = proc.wait()
+        if code != 0:
+            err.seek(0)
+            raise RuntimeError(f"Photo zoom clip failed: {err.read().decode(errors='ignore')[-400:]}")
+    return _ffprobe_duration(out_path)
+
+
 def _fill_cuts(
     cuts: list[dict[str, Any]],
     prefix: str,
@@ -1611,75 +1956,97 @@ def _fill_cuts(
 ) -> list[dict[str, Any]]:
     """Footage for every planned cut, cut to its exact length.
 
-    Each cut is searched with its own sentence's visual query; if that finds
-    nothing usable, with the video's subject; as a last resort a generated
-    background (which counts as not matching, so the gate sees it).
+    In order: a matching clip for the cut's sentence, a matching photo (slow zoom),
+    the same two for the video's subject, then any usable clip, and only as a last
+    resort a generated background (which counts as not matching, so the gate sees it).
     """
     avoid_urls = set(avoid_urls or ())
     fps = int(config_facts.FPS)
     frames = fq.cut_frames(cuts, fps, sum(c["seconds"] for c in cuts))
-    pools: dict[str, list[dict[str, Any]]] = {}
+    video_pools: dict[str, list[dict[str, Any]]] = {}
+    photo_pools: dict[str, list[dict[str, Any]]] = {}
     sources: dict[str, tuple[Path, float] | None] = {}
     uses: Counter[str] = Counter()
     prev_url = ""
 
-    def pool(query: str) -> list[dict[str, Any]]:
-        if query not in pools:
-            pools[query] = _search_footage(query, exclude=avoid_urls) if query else []
-        return pools[query]
+    def videos(query: str) -> list[dict[str, Any]]:
+        if query not in video_pools:
+            video_pools[query] = _search_footage(query, exclude=avoid_urls) if query else []
+        return video_pools[query]
+
+    def photos(query: str) -> list[dict[str, Any]]:
+        if query not in photo_pools:
+            photo_pools[query] = _search_photos(query, exclude=avoid_urls) if query else []
+        return photo_pools[query]
 
     def source(cand: dict[str, Any]) -> tuple[Path, float] | None:
         url = cand["url"]
         if url not in sources:
-            path = FACTS_DIR / f"{prefix}_src_{len(sources) + 1:02d}.mp4"
+            ext = ".jpg" if cand.get("kind") == "photo" else ".mp4"
+            path = FACTS_DIR / f"{prefix}_src_{len(sources) + 1:02d}{ext}"
             sources[url] = None
             try:
                 _download(url, path)
-                dur = _ffprobe_duration(path)
-                if 0 < dur <= MAX_SOURCE_DURATION_SEC and _has_motion(path):
-                    sources[url] = (path, dur)
+                if cand.get("kind") == "photo":
+                    if path.stat().st_size > 10_000:
+                        sources[url] = (path, 0.0)
+                    else:
+                        path.unlink(missing_ok=True)
                 else:
-                    path.unlink(missing_ok=True)
+                    dur = _ffprobe_duration(path)
+                    if 0 < dur <= MAX_SOURCE_DURATION_SEC and _has_motion(path):
+                        sources[url] = (path, dur)
+                    else:
+                        path.unlink(missing_ok=True)
             except Exception as exc:
-                logger.warning("Clip download failed, trying next source: %s", exc)
+                logger.warning("Footage download failed, trying next source: %s", exc)
                 path.unlink(missing_ok=True)
         return sources[url]
+
+    def pick(pool: list[dict[str, Any]], only_relevant: bool) -> tuple[dict[str, Any], tuple[Path, float]] | None:
+        cands = [c for c in pool if c["url"] != prev_url and (c["relevant"] or not only_relevant)]
+        for cand in sorted(cands, key=lambda c: (uses[c["url"]], not c["relevant"])):
+            src = source(cand)
+            if src:
+                return cand, src
+        return None
 
     for idx, (cut, n_frames) in enumerate(zip(cuts, frames), start=1):
         seconds = n_frames / fps
         seg = FACTS_DIR / f"{prefix}_cut_{idx:02d}.mp4"
         chosen = None
         for query in dict.fromkeys([cut["query"], subject]):
-            cands = sorted((c for c in pool(query) if c["url"] != prev_url),
-                           key=lambda c: (uses[c["url"]], not c["relevant"]))
-            for cand in cands:
-                src = source(cand)
-                if src:
-                    chosen = (cand, src, query)
-                    break
+            chosen = pick(videos(query), True) or pick(photos(query), True)
             if chosen:
                 break
+        if not chosen:
+            chosen = pick(videos(cut["query"]), False)
 
         if chosen:
-            cand, (path, dur), query = chosen
+            cand, (path, dur) = chosen
             relevant = fq.judge_footage(cand["description"], cut["query"])[1] or fq.judge_footage(cand["description"], subject)[1]
-            start = random.uniform(0.3, dur - seconds - 0.2) if dur >= seconds + 0.8 else 0.0
-            actual = _slice_clip(path, seg, seconds, start=start, loop=dur < seconds + 0.1)
-            cut.update(clip=seg, url=cand["url"], provider=cand["provider"], relevant=relevant, usable=True,
-                       actual_seconds=actual, used_query=query)
+            if cand.get("kind") == "photo":
+                actual = _ken_burns_clip(path, seg, seconds, index=idx)
+            else:
+                start = random.uniform(0.3, dur - seconds - 0.2) if dur >= seconds + 0.8 else 0.0
+                actual = _slice_clip(path, seg, seconds, start=start, loop=dur < seconds + 0.1)
+            cut.update(clip=seg, url=cand["url"], provider=cand["provider"], kind=cand.get("kind", "video"),
+                       relevant=relevant, usable=True, actual_seconds=actual)
             uses[cand["url"]] += 1
             prev_url = cand["url"]
         else:
             raw = FACTS_DIR / f"{prefix}_gen_{idx:02d}.mp4"
             _generate_lavfi_clip(raw, duration=seconds + 0.5, index=idx)
             actual = _slice_clip(raw, seg, seconds)
-            cut.update(clip=seg, url="", provider="generated", relevant=False, usable=True,
-                       actual_seconds=actual, used_query="")
+            cut.update(clip=seg, url="", provider="generated", kind="generated", relevant=False, usable=True,
+                       actual_seconds=actual)
             prev_url = ""
     return cuts
 
 
 def run_facts_short(topic: str | None = None, publish_after_hours: float | None = None) -> dict[str, Any]:
+    global _LAST_MODEL_USED
+    _LAST_MODEL_USED = ""  # set again by the model call for this video
     started = datetime.now()
     logger.info("Facts short generation started (topic=%s)", topic or "random")
 
@@ -1754,8 +2121,9 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
     safe = _safe_name(title)
 
     audio_path = FACTS_DIR / f"{timestamp}_{safe}_narration.mp3"
-    captions = _generate_audio(script_text, audio_path)
-    audio_duration = _ffprobe_duration(audio_path)
+    tts_cache: dict[str, Path] = {}  # sentences already synthesized (Google is billed per character)
+    narration = _narrate(beats, outro, audio_path, cache=tts_cache)
+    audio_duration = narration.duration
 
     # Too short: more beats about the same subject from the model (never fixed filler).
     for _ in range(2):
@@ -1767,9 +2135,8 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
             logger.warning("Could not lengthen the narration with on-topic beats; keeping %.1fs", audio_duration)
             break
         beats = longer
-        script_text = fq.assemble_script(beats, outro)
-        captions = _generate_audio(script_text, audio_path)
-        audio_duration = _ffprobe_duration(audio_path)
+        narration = _narrate(beats, outro, audio_path, cache=tts_cache)
+        audio_duration = narration.duration
         logger.info("Lengthened FACTS narration with %d more beats: %.2fs", len(extra), audio_duration)
 
     # Too long: drop reason beats from the middle. Hook, twist and question stay.
@@ -1780,10 +2147,10 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
         if not shorter:
             break
         beats = shorter
-        script_text = fq.assemble_script(beats, outro)
-        captions = _generate_audio(script_text, audio_path)
-        audio_duration = _ffprobe_duration(audio_path)
+        narration = _narrate(beats, outro, audio_path, cache=tts_cache)
+        audio_duration = narration.duration
         logger.info("Shortened FACTS narration by one beat: %.2fs", audio_duration)
+    script_text = fq.assemble_script(beats, outro)
 
     if audio_duration > config_facts.DURATION_MAX_SEC:
         raise RuntimeError(
@@ -1798,13 +2165,24 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
     target_duration = round(min(float(config_facts.DURATION_MAX_SEC), audio_duration + 0.3), 2)
     subtitle_duration = max(0.5, min(float(audio_duration), target_duration))
 
+    # Seconds each beat (and the outro) is on air, measured from the narration: cuts follow
+    # them. Each beat runs until the next sentence starts; the first one from 0.
+    n_beats = len(beats)
+    starts = [float(x["start"]) for x in narration.sentences]
+    spans: list[float] | None = None
+    if len(starts) > n_beats:
+        bounds = [0.0] + starts[1:n_beats + 1]
+        spans = [bounds[i + 1] - bounds[i] for i in range(n_beats)] + [target_duration - starts[n_beats]]
+
     ass_path = FACTS_DIR / f"{timestamp}_{safe}.ass"
-    if captions:
-        _build_ass_subtitles_from_captions(captions, duration=subtitle_duration, out_path=ass_path)
+    if narration.words:
+        _build_karaoke_ass(narration.words, duration=subtitle_duration, out_path=ass_path)
     else:
         _build_ass_subtitles(script_text, duration=subtitle_duration, out_path=ass_path)
     bgm_path = FACTS_DIR / f"{timestamp}_{safe}_bgm.wav"
-    _generate_bgm(duration=target_duration, out_path=bgm_path)
+    recent_bgm = [str(r.get("bgm", "")) for r in rows[-3:]]  # no track twice within 4 videos
+    bgm_used = _generate_bgm(duration=target_duration, out_path=bgm_path, recent=recent_bgm)
+    bgm_volume = config_facts.BGM_VOLUME if bgm_used != "generated chord" else 0.2
 
     def _render(attempt_tag: str, avoid_urls: set[str]) -> tuple[Path, list[dict[str, Any]], list[str]]:
         """Footage -> cuts -> joined track -> subtitles + audio; returns the video and the gate's findings."""
@@ -1813,6 +2191,7 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
             min_cuts=config_facts.CLIP_COUNT_MIN,
             min_s=config_facts.CLIP_DURATION_MIN,
             max_s=config_facts.CLIP_DURATION_MAX,
+            spans=spans,
         )
         _fill_cuts(cuts, f"{timestamp}_{safe}_{attempt_tag}", subject=topic_used, avoid_urls=avoid_urls)
         expected = sum(float(c["actual_seconds"]) for c in cuts)
@@ -1826,7 +2205,7 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
         captioned = FACTS_DIR / f"{timestamp}_{safe}_{attempt_tag}_captioned.mp4"
         _apply_subtitles(trimmed, ass_path, captioned)
         final = FACTS_DIR / f"{timestamp}_{safe}_{attempt_tag}_final.mp4"
-        _mix_audio(captioned, audio_path, bgm_path, final, duration=target_duration)
+        _mix_audio(captioned, audio_path, bgm_path, final, duration=target_duration, bgm_volume=bgm_volume)
 
         issues = fq.video_issues(
             cuts, joined, expected, _count_scene_changes(base),
@@ -1849,8 +2228,10 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
     gate_line = (
         f"[facts-quality] cuts={len(cuts)} "
         f"lengths={min(c['actual_seconds'] for c in cuts):.1f}-{max(c['actual_seconds'] for c in cuts):.1f}s "
-        f"matching={relevant_share:.0%} generated={sum(1 for c in cuts if c.get('provider') == 'generated')} "
-        f"narration={audio_duration:.1f}s issues={gate_issues or 'none'}"
+        f"matching={relevant_share:.0%} photos={sum(1 for c in cuts if c.get('kind') == 'photo')} "
+        f"generated={sum(1 for c in cuts if c.get('provider') == 'generated')} "
+        f"narration={audio_duration:.1f}s voice={narration.engine} model={_LAST_MODEL_USED or '?'} "
+        f"bgm={bgm_used} issues={gate_issues or 'none'}"
     )
     print(gate_line)
     logger.info(gate_line)
@@ -1896,8 +2277,12 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
             "cuts": len(cuts),
             "matching_share": round(relevant_share, 2),
             "queries": list(dict.fromkeys(c["query"] for c in cuts)),
+            "photos": sum(1 for c in cuts if c.get("kind") == "photo"),
         },
         "beats": [b["part"] for b in beats],
+        "model": _LAST_MODEL_USED,
+        "voice": narration.engine,
+        "bgm": bgm_used,
         "containsSyntheticMedia": True,
         "selfDeclaredMadeForKids": False,
     }

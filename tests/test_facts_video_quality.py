@@ -17,7 +17,9 @@ sys.path.insert(0, str(ROOT))
 
 import config_facts  # noqa: E402
 import facts_scheduler as fs  # noqa: E402
+from fakes import FakeGoogle  # noqa: E402
 from src import facts_quality as fq  # noqa: E402
+from src import facts_voice as fv  # noqa: E402
 
 HAVE_FFMPEG = bool(shutil.which("ffmpeg") and shutil.which("ffprobe"))
 needs_ffmpeg = pytest.mark.skipif(not HAVE_FFMPEG, reason="ffmpeg not installed")
@@ -199,8 +201,11 @@ def test_join_refuses_a_stretched_result(tmp_path):
 
 # ── The whole run, offline: footage, cuts, gate, upload decision ────────────
 
-def _fake_run_env(monkeypatch, tmp_path, footage):
-    """Run run_facts_short with no network: fake model, fake TTS (silence), local footage."""
+def _fake_run_env(monkeypatch, tmp_path, footage, voice="edge"):
+    """Run run_facts_short with no network: fake model, fake TTS, local footage.
+
+    voice="edge": no Google key, edge-tts (faked as silence) speaks.
+    voice="google": a key is set and a fake Google Chirp 3 HD speaks (a tone per sentence)."""
     srcs = _make_sources(tmp_path)
     uploads = []
     monkeypatch.setattr(config_facts, "RESOLUTION", "108x192")
@@ -213,14 +218,25 @@ def _fake_run_env(monkeypatch, tmp_path, footage):
         "title": "Lightning Is 5x Hotter Than The Sun! ⚡", "topic": "lightning", "theme": "secrets of the Earth",
         "beats": BEATS, "question": "Have you ever seen lightning up close?"})
 
-    def fake_audio(text, path):
-        seconds = len(text.split()) / 2.8
+    async def fake_edge_words(text, path):  # edge-tts: silence of the right length + word timings
+        words = text.split()
+        seconds = len(words) / 2.8
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
                         "-t", f"{seconds:.2f}", "-c:a", "libmp3lame", str(path)], check=True)
-        return []
+        step = seconds / len(words)
+        return [{"text": w.strip(".,!?"), "start": i * step, "end": (i + 1) * step} for i, w in enumerate(words)]
 
-    monkeypatch.setattr(fs, "_generate_audio", fake_audio)
+    monkeypatch.setattr(fs, "_edge_tts_words", fake_edge_words)
+    monkeypatch.setattr(fs, "TTS_USAGE_PATH", tmp_path / "tts_usage.json")
+    monkeypatch.setattr(config_facts, "TTS_ENGINE", "google")
+    if voice == "google":
+        monkeypatch.setenv("GOOGLE_TTS_API_KEY", "fake-test-key-123")
+        monkeypatch.setattr(fv.requests, "post", FakeGoogle(tmp_path, seconds_per_char=0.07))
+    else:
+        monkeypatch.delenv("GOOGLE_TTS_API_KEY", raising=False)
     monkeypatch.setattr(fs, "_search_footage", lambda query, exclude=None: footage(query, srcs, exclude or set()))
+    monkeypatch.setattr(fs, "_search_photos", lambda query, exclude=None: [])
+    monkeypatch.setattr(fs, "_bgm_tracks", lambda: [])
     monkeypatch.setattr(fs, "_download", lambda url, path: shutil.copy(url, path))
     monkeypatch.setattr(fs, "_has_motion", lambda path: True)
     monkeypatch.setattr(fs, "_upload_to_youtube", lambda **kw: uploads.append(kw) or "VIDEO123")
@@ -243,20 +259,27 @@ def _fake_run_env(monkeypatch, tmp_path, footage):
 
 
 @needs_ffmpeg
-def test_offline_run_cuts_and_uploads(monkeypatch, tmp_path, capsys):
+@pytest.mark.parametrize("voice", ["edge", "google"])
+def test_offline_run_cuts_and_uploads(monkeypatch, tmp_path, capsys, voice):
     def footage(query, srcs, exclude):  # every source matches the query
         return [{"url": str(s), "description": f"{query} {i}", "provider": "pexels", "relevant": True}
                 for i, s in enumerate(srcs) if str(s) not in exclude]
 
-    uploads = _fake_run_env(monkeypatch, tmp_path, footage)
+    uploads = _fake_run_env(monkeypatch, tmp_path, footage, voice=voice)
     entry = fs.run_facts_short()
     assert entry["video_id"] == "VIDEO123" and len(uploads) == 1
     cq = entry["clip_quality"]
     assert cq["cuts"] >= 15 and cq["matching_share"] >= 0.8 and cq["lavfi_clips"] == 0
     assert entry["beats"][0] == "hook" and entry["beats"][-1] == "twist"
-    assert "[facts-quality] cuts=" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "[facts-quality] cuts=" in out and f"voice={voice}:" in out and "bgm=generated chord" in out
     saved = json.loads((tmp_path / "registry.jsonl").read_text().splitlines()[-1])
     assert saved["question"] == "Have you ever seen lightning up close?"
+    assert saved["voice"].startswith(f"{voice}:") and saved["bgm"] == "generated chord" and "model" in saved
+    assert saved["clip_quality"]["photos"] == 0
+    # Word-by-word captions: one caption event per spoken word.
+    ass = next(tmp_path.glob("*.ass")).read_text(encoding="utf-8")
+    assert ass.count("Dialogue:") >= len(fv.spoken_words(" ".join(b["text"] for b in BEATS)))
 
 
 @needs_ffmpeg

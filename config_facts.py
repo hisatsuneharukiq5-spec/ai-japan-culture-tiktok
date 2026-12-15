@@ -8,9 +8,34 @@ CHANNEL_NAME = "Facts & Wonders"
 CHANNEL_ID = os.getenv("YOUTUBE_CHANNEL_ID_FACTS", "").strip()
 YOUTUBE_API_KEY = os.getenv("YOUTUBE_API_KEY_FACTS")
 LANGUAGE = "en"
+# ── Voice ─────────────────────────────────────────────────────────────────
+# Narration: Google Cloud TTS, Chirp 3 HD (key: GOOGLE_TTS_API_KEY secret).
+# edge-tts (below) is the fallback when the key is missing, the monthly cap is
+# reached or Google fails, so a video still goes out.
+TTS_ENGINE = os.getenv("FACTS_TTS_ENGINE", "google").strip().lower() or "google"   # "google" or "edge"
+# Voice list: https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd
+# Change it without code: GitHub repo > Settings > Secrets and variables > Actions > Variables > FACTS_GOOGLE_VOICE
+GOOGLE_TTS_VOICE = os.getenv("FACTS_GOOGLE_VOICE", "").strip() or "en-US-Chirp3-HD-Zephyr"
+GOOGLE_TTS_SPEAKING_RATE = float(os.getenv("FACTS_GOOGLE_RATE", "") or 1.1)
+# The free tier is 1,000,000 characters a month; stop well short of it (~90 videos use ~75,000).
+GOOGLE_TTS_MONTHLY_CHAR_LIMIT = 800_000
+SENTENCE_GAP_SEC = 0.12
+# edge-tts fallback voice
 VOICE = "en-US-AriaNeural"
 VOICE_RATE = "+20%"
 VOICE_PITCH = "+0Hz"
+
+# ── Captions: word-by-word karaoke ─────────────────────────────────────────
+CAPTION_MAX_WORDS = 3
+CAPTION_UPPERCASE = True
+
+# ── Background music ───────────────────────────────────────────────────────
+# YouTube Audio Library tracks ("Attribution not required"). They live in the
+# private repo <owner>/facts-bgm (never in this public repo); the workflow fetches
+# it into assets/bgm/library. One track per video, ducked under the voice.
+# With no tracks the old generated chord is used. See assets/bgm/README.md.
+BGM_DIR = "assets/bgm"
+BGM_VOLUME = 0.30
 TONE = "energetic, surprising, upbeat"
 TOPIC_STYLE = "amazing facts, science, nature, space, human body"
 
@@ -56,10 +81,11 @@ FACTS_SCHEDULER_START_TIME = "03:00"
 
 # Anthropic model order for script generation.
 # You can override the first one via FACTS_ANTHROPIC_MODEL in .env.
+# The model that answered is recorded per video (registry "model", [facts-quality] line).
 ANTHROPIC_MODELS = [
     os.getenv("FACTS_ANTHROPIC_MODEL", "claude-sonnet-5-5").strip() or "claude-sonnet-5-5",
     "claude-sonnet-5-5",
-    "claude-haiku-4-5",
+    "claude-haiku-5-5",
 ]
 
 # ── Themes ────────────────────────────────────────────────────────────────

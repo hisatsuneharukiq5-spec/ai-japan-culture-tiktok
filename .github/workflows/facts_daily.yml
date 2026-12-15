@@ -22,6 +22,18 @@ jobs:
         with:
           token: ${{ secrets.GH_PAT }}
 
+      # Background music comes from the private repo <owner>/facts-bgm. YouTube Audio
+      # Library tracks may only be used inside videos, so they never go in this public
+      # repo. Not set up yet, or no access: the generated chord is used instead.
+      - name: Fetch background music (private repo)
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/facts-bgm
+          token: ${{ secrets.BGM_REPO_TOKEN || secrets.GH_PAT }}
+          path: assets/bgm/library
+          persist-credentials: false
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -52,6 +64,9 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
           PYTHONUNBUFFERED: "1"
+          # Narration voice (Google Cloud TTS, Chirp 3 HD). Without the key, edge-tts is used.
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          FACTS_GOOGLE_VOICE: ${{ vars.FACTS_GOOGLE_VOICE }}
 
       # Auto-retry once on failure (handles transient network / Pexels errors)
       - name: Retry Facts short on failure
@@ -63,6 +78,8 @@ jobs:
         env:
           PYTHONIOENCODING: utf-8
           PYTHONUNBUFFERED: "1"
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          FACTS_GOOGLE_VOICE: ${{ vars.FACTS_GOOGLE_VOICE }}
 
       # Commit the registry entry created during this run so facts-analyze can read it
       - name: Commit registry update

@@ -158,18 +158,41 @@ def plan_cuts(
     min_s: float = 2.0,
     max_s: float = 4.0,
     target_s: float = 3.0,
+    spans: list[float] | None = None,
 ) -> list[dict[str, Any]]:
     """Cuts of min_s..max_s seconds covering total_seconds exactly.
 
-    Time is shared between beats by word count (the narration's pace is steady).
-    Each cut shows footage for its beat's visual query; the outro reuses the hook's.
+    `spans` are the measured seconds of each beat plus the outro (from the
+    narration), so cuts change with the sentences. Without them, time is shared
+    between beats by word count. Each cut shows footage for its beat's visual
+    query; the outro reuses the hook's.
     """
-    segments: list[tuple[int, str, int]] = []  # (beat index or -1, query, words)
+    segments: list[tuple[int, str, float]] = []  # (beat index or -1, query, weight)
     for i, b in enumerate(beats):
-        segments.append((i, b["visual"], max(1, len(b["text"].split()))))
+        segments.append((i, b["visual"], float(max(1, len(b["text"].split())))))
     hook_query = beats[0]["visual"] if beats else "science"
-    segments.append((-1, hook_query, max(1, len(outro.split()))))
+    segments.append((-1, hook_query, float(max(1, len(outro.split())))))
+    if spans and len(spans) == len(segments) and all(x > 0 for x in spans):
+        segments = [(beat, query, float(x)) for (beat, query, _), x in zip(segments, spans)]
     total_words = sum(w for _, _, w in segments)
+    # When each beat (and the outro) ends, in seconds.
+    timeline, t = [], 0.0
+    for beat, query, words in segments:
+        t += total_seconds * words / total_words
+        timeline.append((t, beat, query))
+
+    def label(cuts: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Each cut shows the footage of the sentence spoken at its midpoint; the first
+        cut always shows the hook's (the first seconds decide whether people stay)."""
+        start = 0.0
+        for k, c in enumerate(cuts):
+            mid = start + c["seconds"] / 2
+            _, beat, query = next((x for x in timeline if mid <= x[0] + 1e-9), timeline[-1])
+            if k == 0 and beats:
+                beat, query = 0, hook_query
+            c["beat"], c["query"] = beat, query
+            start += c["seconds"]
+        return cuts
 
     target = max(min_s, min(target_s, total_seconds / max(1, min_cuts)))
     cuts: list[dict[str, Any]] = []
@@ -182,16 +205,14 @@ def plan_cuts(
             n -= 1
         cuts.extend({"seconds": span / n, "beat": beat, "query": query} for _ in range(n))
 
-    # Merge cuts that are too short into the shorter neighbour (keeps the longer one's query).
+    # Merge cuts that are too short into the shorter neighbour (labelled again at the end).
     while len(cuts) > 1:
         i = min(range(len(cuts)), key=lambda k: cuts[k]["seconds"])
         if cuts[i]["seconds"] >= min_s:
             break
         j = i - 1 if i == len(cuts) - 1 else (i + 1 if i == 0 else min((i - 1, i + 1), key=lambda k: cuts[k]["seconds"]))
-        keep = cuts[i] if cuts[i]["seconds"] > cuts[j]["seconds"] else cuts[j]
-        merged = dict(keep, seconds=cuts[i]["seconds"] + cuts[j]["seconds"])
         lo = min(i, j)
-        cuts[lo:lo + 2] = [merged]
+        cuts[lo:lo + 2] = [dict(cuts[lo], seconds=cuts[i]["seconds"] + cuts[j]["seconds"])]
     # Split anything too long, then keep splitting the longest until there are enough cuts.
     out: list[dict[str, Any]] = []
     for c in cuts:
@@ -205,22 +226,10 @@ def plan_cuts(
         half = dict(cuts[i], seconds=cuts[i]["seconds"] / 2)
         cuts[i:i + 1] = [half, dict(half)]
     if len(cuts) >= min_cuts or total_seconds < min_cuts * min_s:
-        return cuts
+        return label(cuts)
 
-    # Short narration: sentence-aligned cuts can't reach min_cuts. Use equal cuts and
-    # show, in each, the footage of the sentence spoken at its midpoint.
-    n = min_cuts
-    bounds, t = [], 0.0
-    for beat, query, words in segments:
-        span = total_seconds * words / total_words
-        bounds.append((t + span, beat, query))
-        t += span
-    equal: list[dict[str, Any]] = []
-    for k in range(n):
-        mid = (k + 0.5) * total_seconds / n
-        _, beat, query = next((b for b in bounds if mid <= b[0] + 1e-9), bounds[-1])
-        equal.append({"seconds": total_seconds / n, "beat": beat, "query": query})
-    return equal
+    # Short narration: sentence-aligned cuts can't reach min_cuts. Use equal cuts.
+    return label([{"seconds": total_seconds / min_cuts} for _ in range(min_cuts)])
 
 
 def cut_frames(cuts: list[dict[str, Any]], fps: int, total_seconds: float) -> list[int]:
