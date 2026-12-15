@@ -617,7 +617,6 @@ def _analyze_video_quality(rows: list[dict[str, Any]]) -> dict[str, Any]:
 def _compose_changes(summary: dict[str, Any]) -> dict[str, Any]:
     competitor = summary.get("competitor", {})
     trends = summary.get("trends", {})
-    internal = summary.get("internal", {})
 
     popular = competitor.get("popular_topics", [])
     seasonal = trends.get("seasonal", [])

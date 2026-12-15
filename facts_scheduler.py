@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from collections import Counter
 import json
 import logging
 import math
@@ -27,6 +28,7 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 import config_facts
+from src import facts_quality as fq
 
 load_dotenv()
 
@@ -613,10 +615,11 @@ def _generate_lavfi_clip(out_path: Path, duration: float = 4.0, index: int = 0) 
     """
     # testsrc2 with hue-rotation: colorful motion, always available
     hue_speed = 15 + (index % 5) * 8  # vary rotation speed per clip
+    w, h = _target_size()
     attempts = [
         [
             _ffmpeg(), "-y", "-f", "lavfi",
-            "-i", f"testsrc2=s=1080x1920:r=30",
+            "-i", f"testsrc2=s={w}x{h}:r=30",
             "-vf", f"hue=H='t*{hue_speed}',eq=contrast=0.25:brightness=-0.15:saturation=0.6",
             "-t", f"{duration:.2f}",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-an",
@@ -625,8 +628,8 @@ def _generate_lavfi_clip(out_path: Path, duration: float = 4.0, index: int = 0) 
         # Fallback: life (Conway's Game of Life) scaled up
         [
             _ffmpeg(), "-y", "-f", "lavfi",
-            "-i", f"life=s=270x480:r=30",
-            "-vf", "scale=1080:1920:flags=neighbor,negate",
+            "-i", f"life=s={max(2, w // 4)}x{max(2, h // 4)}:r=30",
+            "-vf", f"scale={w}:{h}:flags=neighbor,negate",
             "-t", f"{duration:.2f}",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-an",
             str(out_path),
@@ -634,7 +637,7 @@ def _generate_lavfi_clip(out_path: Path, duration: float = 4.0, index: int = 0) 
         # Absolute fallback: solid dark color (no motion but always works)
         [
             _ffmpeg(), "-y", "-f", "lavfi",
-            "-i", "color=navy:s=1080x1920:r=30",
+            "-i", f"color=navy:s={w}x{h}:r=30",
             "-t", f"{duration:.2f}",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "23", "-an",
             str(out_path),
@@ -758,64 +761,65 @@ def _generate_bgm(duration: float, out_path: Path) -> None:
     _run(cmd)
 
 
-def _compose_vertical_track(clips: list[Path], clip_duration: int, out_path: Path) -> None:
+def _target_size() -> tuple[int, int]:
+    w, h = str(getattr(config_facts, "RESOLUTION", "1080x1920")).lower().split("x")
+    return int(w), int(h)
+
+
+def _compose_vertical_track(clips: list[Path], out_path: Path, expected_seconds: float | None = None) -> float:
+    """Join cuts made by _slice_clip, end to end, and check nothing was stretched.
+
+    The cuts already share size, frame rate and time base, so they are joined
+    without re-encoding. (Joining clips with different frame rates through the
+    concat demuxer used to stretch some of them to 16-20 s: 2026-12-15.)
+    Returns the joined length in seconds.
+    """
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as tf:
         concat_list = Path(tf.name)
         for clip in clips:
-            safe = str(clip.resolve()).replace("'", "''")
+            safe = str(clip.resolve()).replace("'", "'\\''")
             tf.write(f"file '{safe}'\n")
-
     try:
-        cmd = [
-            _ffmpeg(),
-            "-y",
-            "-f",
-            "concat",
-            "-safe",
-            "0",
-            "-i",
-            str(concat_list),
-            "-vf",
-            (
-                f"fps={config_facts.FPS},"
-                "scale=1080:1920:force_original_aspect_ratio=increase,"
-                "crop=1080:1920"
-            ),
-            "-an",
-            "-c:v",
-            "libx264",
-            "-preset",
-            "veryfast",
-            "-crf",
-            "22",
-            str(out_path),
-        ]
-        _run(cmd)
+        _run([_ffmpeg(), "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), "-an", "-c", "copy", str(out_path)])
     finally:
-        try:
-            concat_list.unlink()
-        except Exception:
-            pass
+        concat_list.unlink(missing_ok=True)
+
+    joined = _ffprobe_duration(out_path)
+    if expected_seconds is None:
+        expected_seconds = sum(_ffprobe_duration(c) for c in clips)
+    if abs(joined - expected_seconds) > max(0.3, 0.02 * len(clips)):
+        raise RuntimeError(
+            f"Joined track is {joined:.2f}s but the {len(clips)} cuts add up to {expected_seconds:.2f}s"
+        )
+    return joined
 
 
-def _slice_clip(input_path: Path, out_path: Path, seconds: float) -> None:
-    cmd = [
-        _ffmpeg(),
-        "-y",
-        "-i",
-        str(input_path),
-        "-t",
-        f"{seconds:.2f}",
-        "-an",
-        "-c:v",
-        "libx264",
-        "-preset",
-        "veryfast",
-        "-crf",
-        "23",
+def _slice_clip(
+    input_path: Path,
+    out_path: Path,
+    seconds: float,
+    start: float = 0.0,
+    size: tuple[int, int] | None = None,
+    fps: int | None = None,
+    loop: bool = False,
+) -> float:
+    """Cut `seconds` from `start`, as a vertical clip every cut shares: same size,
+    frame rate, pixel format and time base, so cuts join cleanly. Returns the length."""
+    w, h = size or _target_size()
+    fps = int(fps or config_facts.FPS)
+    frames = max(1, round(seconds * fps))
+    cmd = [_ffmpeg(), "-y"]
+    if loop:
+        cmd += ["-stream_loop", "-1"]
+    cmd += [
+        "-ss", f"{max(0.0, start):.3f}", "-i", str(input_path),
+        "-vf", f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},fps={fps},setsar=1,format=yuv420p",
+        "-frames:v", str(frames), "-r", str(fps), "-video_track_timescale", str(fps * 512),
+        "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
         str(out_path),
     ]
     _run(cmd)
+    return _ffprobe_duration(out_path)
 
 
 def _trim_to_duration(input_video: Path, out_path: Path, duration: float) -> None:
@@ -911,40 +915,76 @@ def _mix_audio(video_path: Path, narration_mp3: Path, bgm_mp3: Path, out_path: P
     _run(cmd)
 
 
+def _ask_model(prompt: str, max_tokens: int = 4000) -> str:
+    """Text of the first model in ANTHROPIC_MODELS that answers."""
+    import anthropic
+
+    key = os.getenv("ANTHROPIC_API_KEY", "").strip()
+    if not key:
+        raise ValueError("ANTHROPIC_API_KEY is not set")
+    client = anthropic.Anthropic(api_key=key)
+    model_candidates = list(dict.fromkeys(getattr(config_facts, "ANTHROPIC_MODELS", []))) or ["claude-sonnet-5-5"]
+    last_exc: Exception | None = None
+    for model_name in model_candidates:
+        try:
+            message = client.messages.create(
+                model=model_name,
+                max_tokens=max_tokens,  # Sonnet 5.5 thinks by default; thinking tokens count toward max_tokens
+                messages=[{"role": "user", "content": prompt}],
+            )
+            logger.info("Facts script generated with model: %s", model_name)
+            # The response may start with a thinking block; take the first text block.
+            return next(b.text for b in message.content if b.type == "text").strip()
+        except Exception as model_exc:
+            last_exc = model_exc
+            logger.warning("Anthropic model failed (%s): %s", model_name, model_exc)
+    raise RuntimeError(f"All configured Anthropic models failed: {last_exc}")
+
+
+def _json_from_model(text: str) -> Any:
+    if "```" in text:
+        text = re.sub(r"^```(?:json)?|```$", "", text.split("```", 1)[1].rsplit("```", 1)[0].strip()).strip()
+    start = min([i for i in (text.find("{"), text.find("[")) if i >= 0] or [0])
+    return json.loads(text[start:])
+
+
+_BEAT_RULES = f"""Structure (one sentence per beat; every beat adds something new):
+1. "hook" (exactly 1): the single most shocking fact about the subject, stated directly as a claim,
+   with the shocking part in the first 6 words (they are heard in the first 2 seconds). At most
+   {fq.HOOK_MAX_WORDS} words. No "This is so cool", no "Did you know", no greeting, not a question.
+2. "reason" (3 to 5): why or how it happens, with real, verifiable numbers.
+3. "twist" (exactly 1): an even more surprising related fact, kept for last as the payoff.
+Never repeat a number or a claim. No padding sentences that are not about the subject.
+For every beat give "visual": a 2-4 word stock-footage search query for what the viewer should SEE
+during that sentence: concrete things or scenes (e.g. "lightning strike night", "stomach anatomy 3d",
+"jellyfish underwater"). No people unless the sentence is about a person."""
+
+
 def _build_script(
     topic: str | None = None,
     excluded_topics: set[str] | None = None,
     theme: str | None = None,
 ) -> dict[str, Any]:
-    """Script, title, subject and closing question for one Short.
+    """Beats, script, title, subject and closing question for one Short.
 
     `topic` forces a subject. Otherwise `theme` (or the next one from the
     rotation) is narrowed to one specific subject that is not in
     `excluded_topics` (the subjects used in the last 30 days).
+    On failure the beats are empty, which the script gate rejects: no stock
+    fallback script is ever uploaded.
     """
     excluded_topics = excluded_topics or set()
     theme = theme or ("" if topic else _choose_theme(_registry_rows()))
     selected_topic = topic or theme
 
     try:
-        import anthropic
-
-        key = os.getenv("ANTHROPIC_API_KEY", "").strip()
-        if not key:
-            raise ValueError("ANTHROPIC_API_KEY is not set")
-        client = anthropic.Anthropic(api_key=key)
         avoided_topics = "; ".join(sorted(excluded_topics)) if excluded_topics else "N/A"
-
-        # Hooks still come from the brain's broader analysis. Title templates and
-        # example titles come only from this channel's own top videos (facts_brain).
-        # Randomise which templates are shown so Claude doesn't always pick the same one.
-        learned_hooks = getattr(config_facts, "LEARNED_HOOK_PHRASES", [])
-        learned_hooks = [h for h in learned_hooks if not _is_banned_title(h)]
+        # Title templates and example titles come only from this channel's own top
+        # videos (facts_brain). Randomise which are shown so Claude doesn't always pick the same one.
         learned_templates = [
             t for t in getattr(config_facts, "LEARNED_TITLE_TEMPLATES", []) if not _is_banned_title(t)
         ] or list(getattr(config_facts, "PROVEN_TITLE_TEMPLATES", [])) or ["Did you know that {fact}?"]
         top_titles = list(getattr(config_facts, "LEARNED_TOP_TITLES", []))
-        hook_examples = "\n".join(f"  - {h}" for h in learned_hooks[:5]) if learned_hooks else "  - Did you know that"
         shown = random.sample(learned_templates, min(4, len(learned_templates)))
         template_examples = "\n".join(f"  - {t}" for t in shown)
         top_examples = (
@@ -961,18 +1001,14 @@ def _build_script(
                 f"{config_facts.SUBJECT_REPEAT_BAN_DAYS} days): {avoided_topics}"
             )
 
-        prompt = f"""Write a YouTube Shorts narration for channel '{config_facts.CHANNEL_NAME}'.
+        prompt = f"""Write a YouTube Shorts narration for channel '{config_facts.CHANNEL_NAME}', as beats.
 
-Rules:
-- 100 to 130 words total
-- Open with one of these proven viral hook phrases (pick the most fitting):
-{hook_examples}
-- Include 3 to 5 related facts with REAL, verifiable numbers/statistics
-- End the script with exactly: {FACTS_CTA}
-- Keep sentences short and punchy (max 15 words each)
-- Use emotion/power words: shocking, incredible, never, secret, discovered
 {subject_rule}
-- Tone: {config_facts.TONE}
+- {config_facts.SCRIPT_MIN_WORDS} to {config_facts.SCRIPT_MAX_WORDS} words in total across all beats
+- Short, punchy sentences (max 18 words each); tone: {config_facts.TONE}
+- Do not add a call to action or a question; they are added after your beats
+
+{_BEAT_RULES}
 
 For the title, use one of these templates (they got the most views on this channel; fill in the blanks):
 {template_examples}
@@ -993,51 +1029,12 @@ Question for the viewer (said right after the script ends):
 - One short question about this subject that viewers can answer in a word or two
 - Max {FACTS_QUESTION_MAX_WORDS - 3} words, ends with "?"; do not mention comments or subscribing
 
-Return strict JSON with keys: title, script, topic, question
-(topic = the specific subject in 1 to 5 words)
+Return strict JSON:
+{{"title": "...", "topic": "the specific subject in 1 to 5 words", "question": "...",
+  "beats": [{{"part": "hook", "text": "...", "visual": "..."}}, {{"part": "reason", ...}}, ..., {{"part": "twist", ...}}]}}
 """
-        model_candidates = list(dict.fromkeys(getattr(config_facts, "ANTHROPIC_MODELS", [])))
-        if not model_candidates:
-            model_candidates = ["claude-3-5-sonnet-latest", "claude-3-haiku-20240307"]
-
-        last_exc: Exception | None = None
-        message = None
-        for model_name in model_candidates:
-            try:
-                message = client.messages.create(
-                    model=model_name,
-                    max_tokens=4000,  # Sonnet 5.5 thinks by default; thinking tokens count toward max_tokens
-                    messages=[{"role": "user", "content": prompt}],
-                )
-                logger.info("Facts script generated with model: %s", model_name)
-                break
-            except Exception as model_exc:
-                last_exc = model_exc
-                logger.warning("Anthropic model failed (%s): %s", model_name, model_exc)
-
-        if message is None:
-            raise RuntimeError(f"All configured Anthropic models failed: {last_exc}")
-
-        # The response may start with a thinking block; take the first text block.
-        text = next(b.text for b in message.content if b.type == "text").strip()
-        if "```json" in text:
-            text = text.split("```json", 1)[1].split("```", 1)[0].strip()
-        data = json.loads(text)
-        script = data.get("script", "")
-        # Accept any learned hook; only enforce fallback if script is bare/empty
-        if not script or len(script.split()) < 5:
-            script = "Did you know that " + script[0].lower() + script[1:] if script else "Did you know that"
-        if FACTS_CTA not in script:
-            script = script.rstrip() + f" {FACTS_CTA}"
-        words = script.split()
-        if len(words) < config_facts.SCRIPT_MIN_WORDS:
-            extra = " Earth's core is about 5,200 C, hotter than some stars."
-            while len(words) < config_facts.SCRIPT_MIN_WORDS:
-                script += extra
-                words = script.split()
-        if len(words) > config_facts.SCRIPT_MAX_WORDS:
-            script = " ".join(words[: config_facts.SCRIPT_MAX_WORDS - 5]) + f" {FACTS_CTA}"
-
+        data = _json_from_model(_ask_model(prompt))
+        beats = fq.parse_beats(data.get("beats"))
         title = data.get("title", f"Did You Know: {selected_topic.title()} Facts")
         # Reject titles that still contain unfilled template placeholders.
         if re.search(r"\{[a-z_]+\}", title):
@@ -1045,29 +1042,40 @@ Return strict JSON with keys: title, script, topic, question
             title = f"Did You Know: {selected_topic.title()} Facts #Shorts"
         return {
             "title": title,
-            "script": script,
+            "beats": beats,
+            "script": fq.assemble_script(beats, FACTS_CTA),
             "topic": data.get("topic", selected_topic),
             "theme": theme,
             "question": _viewer_question(str(data.get("question", ""))),
         }
     except Exception as exc:
-        logger.warning("Falling back to template script: %s", exc)
+        logger.warning("Script generation failed: %s", exc)
 
-    script = (
-        "Did you know that your brain uses about 20% of your oxygen? "
-        "Your heart beats around 100,000 times every day. "
-        "A single lightning bolt can heat air to 30,000 C, five times hotter than the Sun surface. "
-        "Octopuses have three hearts and around 500 million neurons. "
-        "Only 8 minutes and 20 seconds after leaving the Sun, light reaches Earth. "
-        f"{FACTS_CTA}"
-    )
     return {
-        "title": f"Did You Know: {selected_topic.title()} In 59 Seconds #Shorts",
-        "script": script,
+        "title": "",
+        "beats": [],
+        "script": "",
         "topic": selected_topic,
         "theme": theme,
         "question": FACTS_QUESTION_FALLBACK,
     }
+
+
+def _extra_reason_beats(subject: str, beats: list[dict[str, str]], n: int = 2) -> list[dict[str, str]]:
+    """More on-topic beats when the narration is too short (instead of fixed filler)."""
+    current = "\n".join(f"- [{b['part']}] {b['text']}" for b in beats)
+    prompt = f"""This YouTube Shorts narration about "{subject}" is a little too short:
+{current}
+
+Write {n} more "reason" beats that go deeper into the same subject: new facts with real,
+verifiable numbers. Never repeat a number or a claim above. One sentence each, max 18 words.
+For every beat give "visual": a 2-4 word stock-footage search query for what the viewer should see.
+Return strict JSON: [{{"part": "reason", "text": "...", "visual": "..."}}]"""
+    try:
+        return fq.parse_beats(_json_from_model(_ask_model(prompt, max_tokens=2000)))[:n]
+    except Exception as exc:
+        logger.warning("Could not get extra beats: %s", exc)
+        return []
 
 
 # ── Themes, subjects and the closing question ─────────────────────────────
@@ -1286,11 +1294,6 @@ def _strip_cta(script_text: str, outro: str = FACTS_CTA) -> str:
     return text
 
 
-def _outro_extra_words(outro: str) -> int:
-    """Words the outro adds beyond the bare CTA (the body was always sized without the CTA)."""
-    return max(0, len(outro.split()) - len(FACTS_CTA.split()))
-
-
 def _ensure_cta(script_text: str, outro: str = FACTS_CTA) -> str:
     base = _strip_cta(script_text, outro)
     if not base:
@@ -1299,60 +1302,6 @@ def _ensure_cta(script_text: str, outro: str = FACTS_CTA) -> str:
     if end not in ".!?":
         base += "."
     return f"{base} {outro}"
-
-
-def _extend_script_for_duration(
-    script_text: str, min_duration_sec: float, words_per_sec: float = 2.8, outro: str = FACTS_CTA
-) -> str:
-    target_words = max(1, int(math.ceil(min_duration_sec * words_per_sec)))
-    body = _strip_cta(script_text, outro)
-    words = body.split()
-    target_words = max(1, target_words - _outro_extra_words(outro))  # the question is spoken too
-
-    if len(words) >= target_words:
-        return _ensure_cta(body, outro)
-
-    filler_sentences = [
-        "Your body also creates around twenty-five million new cells every second.",
-        "Scientists estimate that a single teaspoon of neutron-star matter would weigh billions of tons on Earth.",
-        "Lightning can superheat air to nearly thirty thousand degrees Celsius in a fraction of a second.",
-        "Some deep-sea creatures survive under pressure hundreds of times stronger than at sea level.",
-        "Even tiny changes in temperature can affect how fast chemical reactions happen inside living cells.",
-    ]
-
-    sentence_index = 0
-    while len(words) < target_words and sentence_index < 12:
-        sentence = filler_sentences[sentence_index % len(filler_sentences)]
-        body = f"{body} {sentence}".strip()
-        words = body.split()
-        sentence_index += 1
-
-    return _ensure_cta(body, outro)
-
-
-def _shorten_script_for_duration(
-    script_text: str, max_duration_sec: float, words_per_sec: float = 2.8, outro: str = FACTS_CTA
-) -> str:
-    target_words = max(12, int(math.floor(max_duration_sec * max(1.5, words_per_sec))))
-    target_words = max(12, target_words - len(outro.split()))  # budget for the body; the outro is kept whole
-    body = _strip_cta(script_text, outro)
-    sentences = _split_sentences(body)
-
-    if not sentences:
-        words = body.split()
-        shortened = " ".join(words[:target_words]).strip()
-        return _ensure_cta(shortened, outro)
-
-    kept = sentences[:]
-    while len(" ".join(kept).split()) > target_words and len(kept) > 2:
-        kept.pop()
-
-    reduced_body = " ".join(kept).strip()
-    reduced_words = reduced_body.split()
-    if len(reduced_words) > target_words:
-        reduced_body = " ".join(reduced_words[:target_words]).strip()
-
-    return _ensure_cta(reduced_body, outro)
 
 
 def _upload_to_youtube(
@@ -1565,6 +1514,171 @@ def _load_today_posts() -> list[dict[str, Any]]:
     return rows
 
 
+def _is_bright_color(avg_color: str) -> bool:
+    if not avg_color or not avg_color.startswith("#") or len(avg_color) != 7:
+        return True
+    try:
+        r, g, b = (int(avg_color[i:i + 2], 16) for i in (1, 3, 5))
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b >= 90  # perceived luminance
+    except ValueError:
+        return True
+
+
+def _pick_portrait_file(files: list[dict[str, Any]], width_key: str = "width", height_key: str = "height",
+                        link_key: str = "link") -> str | None:
+    """Largest portrait rendition whose height is within MIN..MAX_SOURCE_HEIGHT."""
+    best, best_h = None, -1
+    for vf in files:
+        w, h = int(vf.get(width_key, 0) or 0), int(vf.get(height_key, 0) or 0)
+        if w <= 0 or h < w or not (MIN_SOURCE_HEIGHT <= h <= MAX_SOURCE_HEIGHT):
+            continue
+        if h > best_h and vf.get(link_key):
+            best, best_h = vf[link_key], h
+    return best
+
+
+def _search_footage(query: str, exclude: set[str] | None = None, per_page: int = 15) -> list[dict[str, Any]]:
+    """Stock clips for one sentence's visual query, best first (matching ones first).
+
+    Posed people / fashion are always dropped; other people only stay when the
+    sentence is about people. Dark clips are kept when the subject is dark
+    (lightning, space, night...): the old brightness filter threw those away.
+    """
+    exclude = exclude or set()
+    found: list[dict[str, Any]] = []
+    dark_ok = fq.is_dark_query(query)
+
+    key = os.getenv("PEXELS_API_KEY", "").strip()
+    if key:
+        try:
+            resp = requests.get(
+                "https://api.pexels.com/videos/search",
+                headers={"Authorization": key},
+                params={"query": query, "orientation": "portrait", "per_page": per_page, "page": 1, "locale": "en-US"},
+                timeout=SEARCH_TIMEOUT_SEC,
+            )
+            if resp.status_code == 200:
+                for video in resp.json().get("videos", []):
+                    if not dark_ok and not _is_bright_color(video.get("avg_color", "")):
+                        continue
+                    link = _pick_portrait_file(video.get("video_files", []))
+                    if link:
+                        # The page URL slug describes the clip ("lightning-strike-at-night-856392").
+                        found.append({"url": link, "description": str(video.get("url", "")), "provider": "pexels"})
+        except requests.RequestException as exc:
+            logger.warning("Pexels query failed for '%s': %s", query, exc)
+
+    def _relevant_count() -> int:
+        return sum(1 for f in found if fq.judge_footage(f["description"], query)[1])
+
+    pix_key = os.getenv("PIXABAY_API_KEY", "").strip()
+    if pix_key and _relevant_count() < 3:
+        try:
+            resp = requests.get(
+                "https://pixabay.com/api/videos/",
+                params={"key": pix_key, "q": query, "video_type": "film", "orientation": "vertical", "per_page": per_page},
+                timeout=SEARCH_TIMEOUT_SEC,
+            )
+            resp.raise_for_status()
+            for hit in resp.json().get("hits", []):
+                link = _pick_portrait_file(list(hit.get("videos", {}).values()), link_key="url")
+                if link:
+                    desc = f"{hit.get('tags', '')} {hit.get('pageURL', '')}"
+                    found.append({"url": link, "description": desc, "provider": "pixabay"})
+        except Exception as exc:
+            logger.warning("Pixabay query failed for '%s': %s", query, exc)
+
+    results: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for f in found:
+        if f["url"] in exclude or f["url"] in seen:
+            continue
+        seen.add(f["url"])
+        usable, relevant, reason = fq.judge_footage(f["description"], query)
+        if not usable:
+            logger.info("Footage dropped for '%s' (%s): %s", query, reason, f["description"][:80])
+            continue
+        results.append(dict(f, relevant=relevant))
+    results.sort(key=lambda f: not f["relevant"])  # stable: matching first, search order kept
+    return results
+
+
+def _fill_cuts(
+    cuts: list[dict[str, Any]],
+    prefix: str,
+    subject: str,
+    avoid_urls: set[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Footage for every planned cut, cut to its exact length.
+
+    Each cut is searched with its own sentence's visual query; if that finds
+    nothing usable, with the video's subject; as a last resort a generated
+    background (which counts as not matching, so the gate sees it).
+    """
+    avoid_urls = set(avoid_urls or ())
+    fps = int(config_facts.FPS)
+    frames = fq.cut_frames(cuts, fps, sum(c["seconds"] for c in cuts))
+    pools: dict[str, list[dict[str, Any]]] = {}
+    sources: dict[str, tuple[Path, float] | None] = {}
+    uses: Counter[str] = Counter()
+    prev_url = ""
+
+    def pool(query: str) -> list[dict[str, Any]]:
+        if query not in pools:
+            pools[query] = _search_footage(query, exclude=avoid_urls) if query else []
+        return pools[query]
+
+    def source(cand: dict[str, Any]) -> tuple[Path, float] | None:
+        url = cand["url"]
+        if url not in sources:
+            path = FACTS_DIR / f"{prefix}_src_{len(sources) + 1:02d}.mp4"
+            sources[url] = None
+            try:
+                _download(url, path)
+                dur = _ffprobe_duration(path)
+                if 0 < dur <= MAX_SOURCE_DURATION_SEC and _has_motion(path):
+                    sources[url] = (path, dur)
+                else:
+                    path.unlink(missing_ok=True)
+            except Exception as exc:
+                logger.warning("Clip download failed, trying next source: %s", exc)
+                path.unlink(missing_ok=True)
+        return sources[url]
+
+    for idx, (cut, n_frames) in enumerate(zip(cuts, frames), start=1):
+        seconds = n_frames / fps
+        seg = FACTS_DIR / f"{prefix}_cut_{idx:02d}.mp4"
+        chosen = None
+        for query in dict.fromkeys([cut["query"], subject]):
+            cands = sorted((c for c in pool(query) if c["url"] != prev_url),
+                           key=lambda c: (uses[c["url"]], not c["relevant"]))
+            for cand in cands:
+                src = source(cand)
+                if src:
+                    chosen = (cand, src, query)
+                    break
+            if chosen:
+                break
+
+        if chosen:
+            cand, (path, dur), query = chosen
+            relevant = fq.judge_footage(cand["description"], cut["query"])[1] or fq.judge_footage(cand["description"], subject)[1]
+            start = random.uniform(0.3, dur - seconds - 0.2) if dur >= seconds + 0.8 else 0.0
+            actual = _slice_clip(path, seg, seconds, start=start, loop=dur < seconds + 0.1)
+            cut.update(clip=seg, url=cand["url"], provider=cand["provider"], relevant=relevant, usable=True,
+                       actual_seconds=actual, used_query=query)
+            uses[cand["url"]] += 1
+            prev_url = cand["url"]
+        else:
+            raw = FACTS_DIR / f"{prefix}_gen_{idx:02d}.mp4"
+            _generate_lavfi_clip(raw, duration=seconds + 0.5, index=idx)
+            actual = _slice_clip(raw, seg, seconds)
+            cut.update(clip=seg, url="", provider="generated", relevant=False, usable=True,
+                       actual_seconds=actual, used_query="")
+            prev_url = ""
+    return cuts
+
+
 def run_facts_short(topic: str | None = None, publish_after_hours: float | None = None) -> dict[str, Any]:
     started = datetime.now()
     logger.info("Facts short generation started (topic=%s)", topic or "random")
@@ -1608,6 +1722,15 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
             logger.warning("Banned FACTS title shape rejected (attempt %d/%d): %s", attempt, FACTS_SCRIPT_ATTEMPTS, title)
             continue
 
+        # Script gate: hook first (no stock opener), reasons, twist last; no filler, no repeats.
+        problems = fq.script_issues(  # word count: +-10 slack; the narration length is fixed later with real beats
+            list(script_data.get("beats") or []), config_facts.SCRIPT_MIN_WORDS - 10, config_facts.SCRIPT_MAX_WORDS + 10
+        )
+        if problems:
+            duplicate_reason = "script gate: " + "; ".join(problems)
+            logger.warning("Script rejected by the quality gate (attempt %d/%d): %s", attempt, FACTS_SCRIPT_ATTEMPTS, problems)
+            continue
+
         title = _optimize_title_for_growth(title)
         ok, reason = _ensure_not_duplicate_title(youtube, title)
         if ok:
@@ -1620,12 +1743,12 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
     if duplicate_reason:
         raise RuntimeError(f"Could not generate non-duplicate FACTS video title after {FACTS_SCRIPT_ATTEMPTS} attempts: {duplicate_reason}")
 
-    # The script ends with the CTA, then a question to the viewer (for comments).
+    # The script: beats (hook -> reasons -> twist), then the CTA and a question to the viewer.
+    beats: list[dict[str, str]] = list((script_data or {}).get("beats") or [])
     question = _viewer_question(str((script_data or {}).get("question", "")))
     outro = _outro(question)
     theme_used = str((script_data or {}).get("theme") or theme or "")
-    script_text = _ensure_cta(script_text, outro)
-    script_text = _extend_script_for_duration(script_text, config_facts.DURATION_MIN_SEC, outro=outro)
+    script_text = fq.assemble_script(beats, outro)
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     safe = _safe_name(title)
@@ -1634,214 +1757,105 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
     captions = _generate_audio(script_text, audio_path)
     audio_duration = _ffprobe_duration(audio_path)
 
-    if audio_duration < (config_facts.DURATION_MIN_SEC - 0.5):
-        script_text = _extend_script_for_duration(script_text, config_facts.DURATION_MIN_SEC + 4, outro=outro)
+    # Too short: more beats about the same subject from the model (never fixed filler).
+    for _ in range(2):
+        if audio_duration >= config_facts.DURATION_MIN_SEC - 0.5:
+            break
+        extra = _extra_reason_beats(topic_used, beats, n=2)
+        longer = fq.insert_reasons(beats, extra) if extra else None
+        if not longer or fq.script_issues(longer, config_facts.SCRIPT_MIN_WORDS, config_facts.SCRIPT_MAX_WORDS + 40):
+            logger.warning("Could not lengthen the narration with on-topic beats; keeping %.1fs", audio_duration)
+            break
+        beats = longer
+        script_text = fq.assemble_script(beats, outro)
         captions = _generate_audio(script_text, audio_path)
         audio_duration = _ffprobe_duration(audio_path)
+        logger.info("Lengthened FACTS narration with %d more beats: %.2fs", len(extra), audio_duration)
 
-    max_duration_adjustments = 4
-    adjust_attempt = 0
-    while audio_duration > (config_facts.DURATION_MAX_SEC - 0.1) and adjust_attempt < max_duration_adjustments:
-        adjust_attempt += 1
-        estimated_words_per_sec = max(2.0, len(script_text.split()) / max(1.0, audio_duration))
-        script_text = _shorten_script_for_duration(
-            script_text,
-            max_duration_sec=max(1.0, config_facts.DURATION_MAX_SEC - 0.6),
-            words_per_sec=estimated_words_per_sec,
-            outro=outro,
-        )
+    # Too long: drop reason beats from the middle. Hook, twist and question stay.
+    for _ in range(4):
+        if audio_duration <= config_facts.DURATION_MAX_SEC - 0.1:
+            break
+        shorter = fq.drop_one_reason(beats)
+        if not shorter:
+            break
+        beats = shorter
+        script_text = fq.assemble_script(beats, outro)
         captions = _generate_audio(script_text, audio_path)
         audio_duration = _ffprobe_duration(audio_path)
-        logger.info(
-            "Shortened FACTS narration to fit duration (attempt %d/%d): %.2fs",
-            adjust_attempt,
-            max_duration_adjustments,
-            audio_duration,
-        )
-
-    if audio_duration < (config_facts.DURATION_MIN_SEC - 0.5):
-        logger.warning(
-            "Narration remains short (%.2fs); using narration duration for final render to keep sync",
-            audio_duration,
-        )
-        target_duration = max(1.0, min(config_facts.DURATION_MAX_SEC, float(audio_duration)))
-    else:
-        target_duration = max(config_facts.DURATION_MIN_SEC, min(config_facts.DURATION_MAX_SEC, float(audio_duration)))
+        logger.info("Shortened FACTS narration by one beat: %.2fs", audio_duration)
 
     if audio_duration > config_facts.DURATION_MAX_SEC:
         raise RuntimeError(
             f"Facts narration still exceeds max duration after shortening ({audio_duration:.2f}s > {config_facts.DURATION_MAX_SEC}s)"
         )
+    min_seconds_for_cuts = config_facts.CLIP_COUNT_MIN * config_facts.CLIP_DURATION_MIN
+    if audio_duration + 0.3 < min_seconds_for_cuts:
+        raise RuntimeError(
+            f"Facts narration too short for {config_facts.CLIP_COUNT_MIN} cuts ({audio_duration:.2f}s < {min_seconds_for_cuts}s)"
+        )
 
-    target_duration = round(target_duration, 2)
+    target_duration = round(min(float(config_facts.DURATION_MAX_SEC), audio_duration + 0.3), 2)
     subtitle_duration = max(0.5, min(float(audio_duration), target_duration))
-
-    keywords = _keywords_from_topic(topic_used)
-    try:
-        clip_urls = _search_pexels_videos(keywords, max_urls=MAX_SEARCH_URLS)
-    except Exception as exc:
-        error_logger.error("Pexels search failed: %s — falling back to Pixabay", exc)
-        logger.warning("Pexels search failed (%s); falling back to Pixabay", exc)
-        clip_urls = []
-
-    if len(clip_urls) < config_facts.CLIP_COUNT_MIN:
-        logger.info("Not enough Pexels clips (%d); trying Pixabay fallback", len(clip_urls))
-        pixabay_urls = _search_pixabay_videos(keywords, max_urls=MAX_SEARCH_URLS)
-        clip_urls = list(dict.fromkeys(clip_urls + pixabay_urls))[:MAX_SEARCH_URLS]
-
-    if len(clip_urls) < config_facts.CLIP_COUNT_MIN:
-        error_logger.error(
-            "Insufficient clips after Pexels+Pixabay: %d found, %d required",
-            len(clip_urls), config_facts.CLIP_COUNT_MIN,
-        )
-        raise RuntimeError(
-            f"Not enough clips found from Pexels or Pixabay ({len(clip_urls)} < {config_facts.CLIP_COUNT_MIN})"
-        )
-
-    # Use /2.0 so the base track is ~2× the target duration — avoids any loop
-    clip_count = min(config_facts.CLIP_COUNT_MAX, max(config_facts.CLIP_COUNT_MIN, math.ceil(target_duration / 2.0)))
-    candidate_urls = clip_urls[:]
-    random.shuffle(candidate_urls)
-
-    downloaded: list[Path] = []
-    static_skipped = 0
-    while candidate_urls and len(downloaded) < clip_count:
-        url = candidate_urls.pop()
-        path = FACTS_DIR / f"{timestamp}_{safe}_clip_{len(downloaded) + 1:02d}.mp4"
-        try:
-            _download(url, path)
-        except ValueError:
-            # Oversized assets are intentionally skipped.
-            continue
-        except Exception as exc:
-            logger.warning("Clip download failed, trying next source: %s", exc)
-            if path.exists():
-                path.unlink(missing_ok=True)
-            continue
-
-        src_duration = _ffprobe_duration(path)
-        if src_duration <= 0 or src_duration > MAX_SOURCE_DURATION_SEC:
-            logger.info("Skipping long/invalid clip (%.1fs): %s", src_duration, path.name)
-            path.unlink(missing_ok=True)
-            continue
-
-        # Skip static/frozen clips (no real motion)
-        if not _has_motion(path):
-            logger.info("Skipping static/frozen clip (low bitrate): %s", path.name)
-            path.unlink(missing_ok=True)
-            static_skipped += 1
-            continue
-
-        downloaded.append(path)
-
-    if static_skipped > 0:
-        logger.info("Discarded %d static clips without motion", static_skipped)
-
-    # If still not enough real clips, pad with lavfi-generated animated clips
-    if len(downloaded) < config_facts.CLIP_COUNT_MIN:
-        needed = config_facts.CLIP_COUNT_MIN - len(downloaded)
-        logger.warning(
-            "Only %d real clips downloaded (%d needed); generating %d lavfi animated clips as padding",
-            len(downloaded), config_facts.CLIP_COUNT_MIN, needed,
-        )
-        for lavfi_idx in range(needed):
-            lavfi_path = FACTS_DIR / f"{timestamp}_{safe}_lavfi_{lavfi_idx + 1:02d}.mp4"
-            try:
-                clip_seconds = random.uniform(config_facts.CLIP_DURATION_MIN, config_facts.CLIP_DURATION_MAX)
-                _generate_lavfi_clip(lavfi_path, duration=clip_seconds, index=lavfi_idx)
-                downloaded.append(lavfi_path)
-                logger.info("Generated lavfi clip %d/%d: %s", lavfi_idx + 1, needed, lavfi_path.name)
-            except Exception as exc:
-                logger.warning("lavfi clip generation failed (idx=%d): %s", lavfi_idx, exc)
-
-    if len(downloaded) < config_facts.CLIP_COUNT_MIN:
-        error_logger.error(
-            "Insufficient valid clips after size/duration filtering: %d found, %d required",
-            len(downloaded),
-            config_facts.CLIP_COUNT_MIN,
-        )
-        raise RuntimeError(
-            f"Not enough usable clips after filtering ({len(downloaded)} < {config_facts.CLIP_COUNT_MIN})"
-        )
-
-    # Enforce per-clip duration of 3-5 seconds before composition.
-    sliced: list[Path] = []
-    for idx, src in enumerate(downloaded, start=1):
-        segment = FACTS_DIR / f"{timestamp}_{safe}_seg_{idx:02d}.mp4"
-        clip_seconds = random.uniform(config_facts.CLIP_DURATION_MIN, config_facts.CLIP_DURATION_MAX)
-        _slice_clip(src, segment, clip_seconds)
-        sliced.append(segment)
-
-    base_track = FACTS_DIR / f"{timestamp}_{safe}_base.mp4"
-    _compose_vertical_track(sliced, clip_duration=4, out_path=base_track)
-
-    trimmed_track = FACTS_DIR / f"{timestamp}_{safe}_trim.mp4"
-    _trim_to_duration(base_track, trimmed_track, duration=target_duration)
 
     ass_path = FACTS_DIR / f"{timestamp}_{safe}.ass"
     if captions:
         _build_ass_subtitles_from_captions(captions, duration=subtitle_duration, out_path=ass_path)
     else:
         _build_ass_subtitles(script_text, duration=subtitle_duration, out_path=ass_path)
-
-    captioned = FACTS_DIR / f"{timestamp}_{safe}_captioned.mp4"
-    _apply_subtitles(trimmed_track, ass_path, captioned)
-
     bgm_path = FACTS_DIR / f"{timestamp}_{safe}_bgm.wav"
     _generate_bgm(duration=target_duration, out_path=bgm_path)
 
-    final_video = FACTS_DIR / f"{timestamp}_{safe}_final.mp4"
-    _mix_audio(captioned, audio_path, bgm_path, final_video, duration=target_duration)
-
-    # ── Pre-upload quality check ───────────────────────────────────────
-    video_ok, quality_issues = _validate_video_quality(final_video, target_duration)
-    if not video_ok:
-        error_logger.error("Quality check FAILED before upload: %s", quality_issues)
-        logger.warning("Quality issues detected — rebuilding video with fresh clips: %s", quality_issues)
-        # Force a fresh clip search and rebuild
+    def _render(attempt_tag: str, avoid_urls: set[str]) -> tuple[Path, list[dict[str, Any]], list[str]]:
+        """Footage -> cuts -> joined track -> subtitles + audio; returns the video and the gate's findings."""
+        cuts = fq.plan_cuts(
+            beats, outro, target_duration,
+            min_cuts=config_facts.CLIP_COUNT_MIN,
+            min_s=config_facts.CLIP_DURATION_MIN,
+            max_s=config_facts.CLIP_DURATION_MAX,
+        )
+        _fill_cuts(cuts, f"{timestamp}_{safe}_{attempt_tag}", subject=topic_used, avoid_urls=avoid_urls)
+        expected = sum(float(c["actual_seconds"]) for c in cuts)
+        base = FACTS_DIR / f"{timestamp}_{safe}_{attempt_tag}_base.mp4"
         try:
-            fresh_urls = _search_pexels_videos(keywords, max_urls=MAX_SEARCH_URLS)
-            if len(fresh_urls) < config_facts.CLIP_COUNT_MIN:
-                fresh_urls += _search_pixabay_videos(keywords, max_urls=MAX_SEARCH_URLS)
-            random.shuffle(fresh_urls)
-            fresh_downloaded: list[Path] = []
-            for fi, furl in enumerate(fresh_urls[:clip_count]):
-                fpath = FACTS_DIR / f"{timestamp}_{safe}_fresh_{fi:02d}.mp4"
-                try:
-                    _download(furl, fpath)
-                    if _ffprobe_duration(fpath) <= 0 or not _has_motion(fpath):
-                        fpath.unlink(missing_ok=True)
-                        continue
-                    fresh_downloaded.append(fpath)
-                except Exception:
-                    fpath.unlink(missing_ok=True)
-            if len(fresh_downloaded) >= config_facts.CLIP_COUNT_MIN:
-                fresh_sliced = []
-                for fi2, fsrc in enumerate(fresh_downloaded, start=1):
-                    fseg = FACTS_DIR / f"{timestamp}_{safe}_fseg_{fi2:02d}.mp4"
-                    _slice_clip(fsrc, fseg, random.uniform(config_facts.CLIP_DURATION_MIN, config_facts.CLIP_DURATION_MAX))
-                    fresh_sliced.append(fseg)
-                fresh_base = FACTS_DIR / f"{timestamp}_{safe}_fbase.mp4"
-                _compose_vertical_track(fresh_sliced, clip_duration=4, out_path=fresh_base)
-                fresh_trim = FACTS_DIR / f"{timestamp}_{safe}_ftrim.mp4"
-                _trim_to_duration(fresh_base, fresh_trim, duration=target_duration)
-                fresh_captioned = FACTS_DIR / f"{timestamp}_{safe}_fcap.mp4"
-                _apply_subtitles(fresh_trim, ass_path, fresh_captioned)
-                fresh_final = FACTS_DIR / f"{timestamp}_{safe}_ffinal.mp4"
-                _mix_audio(fresh_captioned, audio_path, bgm_path, fresh_final, duration=target_duration)
-                recheck_ok, recheck_issues = _validate_video_quality(fresh_final, target_duration)
-                if recheck_ok:
-                    final_video = fresh_final
-                    logger.info("Rebuilt video passed quality check")
-                else:
-                    error_logger.error("Rebuilt video still has issues: %s — uploading anyway", recheck_issues)
-                    final_video = fresh_final
-            else:
-                logger.warning("Not enough fresh clips for rebuild (%d) — uploading original", len(fresh_downloaded))
-        except Exception as rebuild_exc:
-            logger.warning("Video rebuild failed: %s — uploading original", rebuild_exc)
-    else:
-        logger.info("Quality check passed (%d scene changes detected)", _count_scene_changes(final_video))
+            joined = _compose_vertical_track([c["clip"] for c in cuts], base, expected_seconds=expected)
+        except RuntimeError as join_exc:
+            return base, cuts, [str(join_exc)]
+        trimmed = FACTS_DIR / f"{timestamp}_{safe}_{attempt_tag}_trim.mp4"
+        _trim_to_duration(base, trimmed, duration=target_duration)
+        captioned = FACTS_DIR / f"{timestamp}_{safe}_{attempt_tag}_captioned.mp4"
+        _apply_subtitles(trimmed, ass_path, captioned)
+        final = FACTS_DIR / f"{timestamp}_{safe}_{attempt_tag}_final.mp4"
+        _mix_audio(captioned, audio_path, bgm_path, final, duration=target_duration)
+
+        issues = fq.video_issues(
+            cuts, joined, expected, _count_scene_changes(base),
+            min_cuts=config_facts.CLIP_COUNT_MIN,
+            min_s=config_facts.CLIP_DURATION_MIN,
+            max_s=config_facts.CLIP_DURATION_MAX,
+            min_relevant_share=config_facts.MIN_RELEVANT_CUT_SHARE,
+        )
+        _, basic_issues = _validate_video_quality(final, target_duration)
+        return final, cuts, issues + basic_issues
+
+    # ── Pre-upload quality gate: cuts, footage that matches, nothing stretched ──
+    final_video, cuts, gate_issues = _render("a", set())
+    if gate_issues:
+        logger.warning("Quality gate failed — rebuilding with different footage: %s", gate_issues)
+        error_logger.error("Quality gate failed before upload: %s", gate_issues)
+        used = {c.get("url", "") for c in cuts if c.get("url")}
+        final_video, cuts, gate_issues = _render("b", used)
+    relevant_share = sum(1 for c in cuts if c.get("relevant")) / max(1, len(cuts))
+    gate_line = (
+        f"[facts-quality] cuts={len(cuts)} "
+        f"lengths={min(c['actual_seconds'] for c in cuts):.1f}-{max(c['actual_seconds'] for c in cuts):.1f}s "
+        f"matching={relevant_share:.0%} generated={sum(1 for c in cuts if c.get('provider') == 'generated')} "
+        f"narration={audio_duration:.1f}s issues={gate_issues or 'none'}"
+    )
+    print(gate_line)
+    logger.info(gate_line)
+    if gate_issues:
+        raise RuntimeError(f"Quality gate failed twice; not uploading: {gate_issues}")
 
     description = _build_description()
     ok_final, reason_final = _ensure_not_duplicate_title(youtube, title)
@@ -1861,8 +1875,8 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
         youtube=youtube,
     )
 
-    real_clip_count = sum(1 for p in downloaded if "_lavfi_" not in p.name)
-    lavfi_clip_count = len(downloaded) - real_clip_count
+    real_clip_count = sum(1 for c in cuts if c.get("provider") != "generated")
+    lavfi_clip_count = len(cuts) - real_clip_count
     entry = {
         "created_at": started.isoformat(timespec="seconds"),
         "video_id": video_id,
@@ -1878,9 +1892,12 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
         "clip_quality": {
             "real_clips": real_clip_count,
             "lavfi_clips": lavfi_clip_count,
-            "static_skipped": static_skipped,
-            "total_used": len(downloaded),
+            "total_used": len(cuts),
+            "cuts": len(cuts),
+            "matching_share": round(relevant_share, 2),
+            "queries": list(dict.fromkeys(c["query"] for c in cuts)),
         },
+        "beats": [b["part"] for b in beats],
         "containsSyntheticMedia": True,
         "selfDeclaredMadeForKids": False,
     }

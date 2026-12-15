@@ -14,16 +14,20 @@ VOICE_PITCH = "+0Hz"
 TONE = "energetic, surprising, upbeat"
 TOPIC_STYLE = "amazing facts, science, nature, space, human body"
 
-SCRIPT_MIN_WORDS = 100
-SCRIPT_MAX_WORDS = 130
-DURATION_MIN_SEC = 55
+# Words in the story beats (hook + reasons + twist); the CTA and the question come on top.
+# No fixed padding: a short script gets more on-topic beats from the model instead.
+SCRIPT_MIN_WORDS = 80
+SCRIPT_MAX_WORDS = 120
+DURATION_MIN_SEC = 38   # aim ~45 s; padding to 55-59 s with filler is gone
 DURATION_MAX_SEC = 59
 FPS = 30
 RESOLUTION = "1080x1920"
-CLIP_DURATION_MIN = 3
-CLIP_DURATION_MAX = 5
+# Cuts: a new shot every 2-4 s, at least 15 per video, each showing its sentence.
+CLIP_DURATION_MIN = 2
+CLIP_DURATION_MAX = 4
 CLIP_COUNT_MIN = 15
 CLIP_COUNT_MAX = 30
+MIN_RELEVANT_CUT_SHARE = 0.8   # share of cuts whose footage matches the sentence
 
 SHORTS_DESCRIPTION = "Amazing facts you never knew!\nNew facts every day."
 SHORTS_HASHTAGS = [

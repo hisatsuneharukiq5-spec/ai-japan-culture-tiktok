@@ -19,6 +19,16 @@ import facts_scheduler as fs  # noqa: E402
 
 NOW = datetime(2026, 12, 15, 12, 0, 0)
 
+GOOD_BEATS = [
+    {"part": "hook", "text": "Tardigrades can survive ten days in the vacuum of space.", "visual": "tardigrade microscope"},
+    {"part": "reason", "text": "They dry out and pull their legs in, becoming a tiny barrel called a tun.", "visual": "tardigrade microscope"},
+    {"part": "reason", "text": "In that state their metabolism drops to almost zero, below one hundredth of normal.", "visual": "microscope cells"},
+    {"part": "reason", "text": "A special protein wraps their DNA and shields it from radiation damage.", "visual": "dna strand"},
+    {"part": "reason", "text": "Add a drop of water and they wake up within hours, as if nothing happened.", "visual": "water drop macro"},
+    {"part": "reason", "text": "Scientists have revived them after decades frozen in Antarctic moss samples.", "visual": "antarctica ice"},
+    {"part": "twist", "text": "In 2019 thousands of them crash-landed on the Moon aboard an Israeli lander, and they may still be there.", "visual": "moon surface"},
+]
+
 
 def row(title, views, days_ago=10, topic="", theme=None):
     r = {
@@ -175,17 +185,6 @@ def test_bad_questions_fall_back(raw):
     assert fs._viewer_question(raw) == fs.FACTS_QUESTION_FALLBACK
 
 
-def test_extending_and_shortening_keep_the_question_last():
-    outro = fs._outro("Which organ would you upgrade first?")
-    body = "Your stomach lining renews every few days. Stomach acid is very strong."
-    script = fs._ensure_cta(f"{body} {fs.FACTS_CTA}", outro)  # a script from the model ends with the CTA
-    assert script.endswith(outro)
-    longer = fs._extend_script_for_duration(script, 55, outro=outro)
-    assert longer.endswith(outro) and longer.count(fs.FACTS_CTA) == 1
-    shorter = fs._shorten_script_for_duration(longer, 20, words_per_sec=2.8, outro=outro)
-    assert shorter.endswith(outro) and len(shorter.split()) < len(longer.split())
-
-
 def test_old_cta_only_scripts_still_work():
     script = fs._ensure_cta("Lightning is hot.")
     assert script == f"Lightning is hot. {fs.FACTS_CTA}"
@@ -203,12 +202,11 @@ def test_run_rejects_repeats_and_banned_titles_and_ends_with_the_question(monkey
     rows = [row("x", 1, days_ago=3, topic="Immortal jellyfish", theme=immortal)]
     replies = iter([
         {"title": "The Immortal Jellyfish That Never Dies! 🌊", "topic": "Turritopsis immortal jellyfish",
-         "script": f"Jellyfish facts. {fs.FACTS_CTA}", "question": "Would you live forever?"},
+         "beats": GOOD_BEATS, "question": "Would you live forever?"},
         {"title": "Why tardigrades are tougher than you think", "topic": "Tardigrades",
-         "script": f"Tardigrade facts. {fs.FACTS_CTA}", "question": "Could you survive space?"},
+         "beats": GOOD_BEATS, "question": "Could you survive space?"},
         {"title": "Tardigrades Survive In Space! 🐻", "topic": "Tardigrades",
-         "script": f"Tardigrades survive the vacuum of space. {fs.FACTS_CTA}",
-         "question": "Which tardigrade power would you want?"},
+         "beats": GOOD_BEATS, "question": "Which tardigrade power would you want?"},
     ])
     themes_asked = []
 
@@ -236,6 +234,7 @@ def test_run_rejects_repeats_and_banned_titles_and_ends_with_the_question(monkey
 
     assert len(themes_asked) == 3
     assert themes_asked[1] != themes_asked[0]  # moved on after the repeated subject
+    assert spoken["text"].startswith(GOOD_BEATS[0]["text"])  # the hook is the first thing said
     assert spoken["text"].endswith(
         f"{fs.FACTS_CTA} Which tardigrade power would you want? {fs.FACTS_COMMENT_PROMPT}"
     )
