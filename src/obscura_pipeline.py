@@ -116,6 +116,28 @@ OBSCURA_TOPICS = [
     "The Lisbon Ripper Unsolved Case",
     "The Body in Room 1046",
     "The Torso Murders of Cleveland",
+    # Extended topic pool — added 2026-12-16 (6 were left). Well-documented, still unexplained
+    # cases; each checked against every past long-form and Short title with _history_matches_topic.
+    "The Disappearance of Amelia Earhart",
+    "The Vanishing of Flight 19 in the Bermuda Triangle",
+    "The Louis Le Prince Train Disappearance",
+    "The Disappearance of Jimmy Hoffa",
+    "The Vanishing of Frederick Valentich",
+    "The Disappearance of Glenn Miller",
+    "The Jim Thompson Disappearance in Malaysia",
+    "The Bennington Triangle Disappearances",
+    "The Chicago Tylenol Murders",
+    "The Mad Gasser of Mattoon",
+    "The Servant Girl Annihilator of Austin",
+    "The Murder of Kaspar Hauser",
+    "The Gatton Murders",
+    "The Murder of William Desmond Taylor",
+    "The Carroll A. Deering Ghost Ship",
+    "The Vanishing of the SS Waratah",
+    "The Mysterious Death of Edgar Allan Poe",
+    "The Dancing Plague of 1518",
+    "The Beast of Gevaudan",
+    "The Man in the Iron Mask",
 ]
 
 STOPWORDS = {
