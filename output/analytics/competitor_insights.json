@@ -2,8 +2,8 @@
   "source": "youtube_api",
   "videos_analyzed": 45,
   "pattern_counts": {
-    "statement": 23,
-    "number-lead": 8,
+    "statement": 24,
+    "number-lead": 7,
     "wh-question": 6,
     "statistic": 4,
     "did-you-know": 4
@@ -26,9 +26,8 @@
     "physics",
     "sciencefacts",
     "human",
-    "ashusir",
-    "youtubeshorts",
     "amazing",
+    "ashusir",
     "unbelievable",
     "never",
     "fastest"
@@ -38,17 +37,17 @@
     "#facts",
     "#science",
     "#viral",
-    "#experiment",
-    "#youtubeshorts",
+    "#knowledge",
     "#didyouknow",
+    "#experiment",
+    "#animation",
+    "#youtubeshorts",
+    "#funny",
     "#physics",
     "#education",
     "#sciencefacts",
-    "#knowledge",
     "#history",
-    "#memes",
-    "#science experiments",
-    "#youtube shorts"
+    "#short"
   ],
   "top_topics": [
     "science",
@@ -56,21 +55,21 @@
     "physics",
     "sciencefacts",
     "ashusir",
+    "amazing",
     "human",
     "didn",
-    "youtubeshorts",
     "cool",
     "gravity",
     "gifts",
     "scienceandfun",
     "ocean",
     "earth",
-    "could",
     "without",
-    "amazing",
     "want",
     "have",
-    "inside"
+    "inside",
+    "really",
+    "body"
   ],
   "title_templates": [
     "Did you know that {fact}? #Shorts",
@@ -83,7 +82,7 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 41.8,
+  "avg_duration_secs": 42.5,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
@@ -94,5 +93,5 @@
     "How wound stitches really work",
     "Did you know this about"
   ],
-  "timestamp": "2026-12-16T07:27:46"
+  "timestamp": "2026-12-16T22:45:06"
 }

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-16T07:27:47",
+  "timestamp": "2026-12-16T22:45:07",
   "internal": {
     "top5_patterns": [
       {
@@ -37,26 +37,26 @@
       "physics",
       "sciencefacts",
       "ashusir",
+      "amazing",
       "human",
-      "didn",
-      "youtubeshorts"
+      "didn"
     ],
     "hashtags": [
       "#shorts",
       "#facts",
       "#science",
       "#viral",
-      "#experiment",
-      "#youtubeshorts",
+      "#knowledge",
       "#didyouknow",
+      "#experiment",
+      "#animation",
+      "#youtubeshorts",
+      "#funny",
       "#physics",
       "#education",
       "#sciencefacts",
-      "#knowledge",
       "#history",
-      "#memes",
-      "#science experiments",
-      "#youtube shorts"
+      "#short"
     ],
     "hook_phrases": [
       "This is SO cool",
@@ -85,16 +85,15 @@
       "physics",
       "sciencefacts",
       "human",
-      "ashusir",
-      "youtubeshorts",
       "amazing",
+      "ashusir",
       "unbelievable",
       "never",
       "fastest"
     ],
     "pattern_counts": {
-      "statement": 23,
-      "number-lead": 8,
+      "statement": 24,
+      "number-lead": 7,
       "wh-question": 6,
       "statistic": 4,
       "did-you-know": 4
@@ -108,31 +107,31 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "matheesha pathirana",
-        "covid test",
-        "kristen stewart",
-        "xqc",
-        "yoy",
-        "car accident attorney",
-        "复仇者联盟5",
-        "wired",
-        "alexa musser",
-        "sidy cissoko"
+        "spurs injury report",
+        "bowl games today",
+        "adamari lópez",
+        "shiloh jolie",
+        "nasdaq composite",
+        "charlie sheen new comedy series",
+        "laney choboy",
+        "kara swisher",
+        "doordash",
+        "mark carney trump trade dispute"
       ]
     },
     "youtube_trending": {
       "status": "ok",
       "topics": [
-        "World Most Dangerous Jobs #shortvideo",
         "China&#39;s Futuristic School 😱",
         "How Much Is Too Much 😱",
         "Walking On Water Trick Revealed! #facts #shorts",
         "This Video Can Save Your Life 😱",
+        "Animal Fact Time! 🪲 #shorts #kids #learn #animals",
+        "गहरी नदी के ५० फुट बहते पानी के बीच Bridge का पिलर कैसे बनाते हैं? 😱 #shorts #shortsfeed",
         "क्या आपको BLACK रंग पसंद है? | Top 3 AMAZING facts | Vanta Black | #shorts #factsmine",
         "10 Facts You Didn’t Know That Could Save Your Life #Shorts",
         "Slicing A Bullet In Half?  #3danimationfact #facts #science",
         "Inside A Camel Hump 😱",
-        "He Forgot His Rolls Royce For 25 Years #shorts",
         "Strongest Glass in The World",
         "IPL Shocking Facts that will blow your mind 🤯🏏 | Kuldeep Singhaniaa #shorts #ipl",
         "How Many Hours Do You Sleep 😱",
@@ -151,7 +150,7 @@
   },
   "video_quality": {
     "status": "ok",
-    "avg_real_clips": 27.7,
+    "avg_real_clips": 26.4,
     "avg_lavfi_clips": 0,
     "avg_static_skipped": 0.0,
     "lavfi_rate_pct": 0.0,
@@ -165,7 +164,7 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 248,
+    "total_tests": 249,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,
