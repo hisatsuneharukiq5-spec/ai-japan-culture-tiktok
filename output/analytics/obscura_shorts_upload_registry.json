@@ -733,6 +733,21 @@
       "file_sha256": "3f70cc697815ad90e2e6c13efa225f42403b75d1cca9dbe0af0c5abf184e9db1",
       "script_sha256": "3e7e6678b509c818b0e1e5236a1a848e63ac0cc4884972f97e4a18a77751483a",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-16T08:36:23.531449+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "EX7d_7Q_bxo",
+      "video_url": "https://www.youtube.com/shorts/EX7d_7Q_bxo",
+      "title": "Four Kids Vanished Near Detroit #Shorts #DarkHistory #Mystery",
+      "topic": "The Oakland County Child Killer",
+      "title_pattern_type": "emotion_word_present",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261216_083527.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_EX7d_7Q_bxo_Four_Kids_Vanished_Near_Detroit_Shorts_DarkHistory_Mystery.jpg",
+      "file_sha256": "860d85dd1568b7bd693916b97d41197aeec56481cd48ed0dcb3ee1e8f1956371",
+      "script_sha256": "07a101e02e57cb00b4c88b3abbbf742af83f22a169842f7252b3d160fa662c3e",
+      "status": "uploaded"
     }
   ]
 }
