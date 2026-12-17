@@ -1,12 +1,12 @@
 {
   "source": "youtube_api",
-  "videos_analyzed": 45,
+  "videos_analyzed": 46,
   "pattern_counts": {
-    "statement": 24,
+    "statement": 25,
     "number-lead": 7,
-    "wh-question": 6,
+    "wh-question": 7,
     "statistic": 4,
-    "did-you-know": 4
+    "did-you-know": 3
   },
   "top_hooks": [
     "This is SO cool",
@@ -16,7 +16,7 @@
     "How Deep Do Humans Have",
     "Did You Know That In",
     "How wound stitches really work",
-    "Did you know this about",
+    "How to Remove Ear Wax",
     "Did You Know This Fact",
     "Did You Know: Titanic Fun"
   ],
@@ -26,8 +26,8 @@
     "physics",
     "sciencefacts",
     "human",
-    "amazing",
     "ashusir",
+    "amazing",
     "unbelievable",
     "never",
     "fastest"
@@ -38,16 +38,16 @@
     "#science",
     "#viral",
     "#knowledge",
-    "#didyouknow",
     "#experiment",
-    "#animation",
     "#youtubeshorts",
-    "#funny",
     "#physics",
     "#education",
     "#sciencefacts",
-    "#history",
-    "#short"
+    "#didyouknow",
+    "#memes",
+    "#science experiments",
+    "#youtube shorts",
+    "#funny"
   ],
   "top_topics": [
     "science",
@@ -55,7 +55,6 @@
     "physics",
     "sciencefacts",
     "ashusir",
-    "amazing",
     "human",
     "didn",
     "cool",
@@ -63,13 +62,14 @@
     "gifts",
     "scienceandfun",
     "ocean",
+    "real",
     "earth",
+    "could",
     "without",
+    "amazing",
     "want",
     "have",
-    "inside",
-    "really",
-    "body"
+    "inside"
   ],
   "title_templates": [
     "Did you know that {fact}? #Shorts",
@@ -82,7 +82,7 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 42.5,
+  "avg_duration_secs": 41.7,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
@@ -91,7 +91,7 @@
     "How Deep Do Humans Have",
     "Did You Know That In",
     "How wound stitches really work",
-    "Did you know this about"
+    "How to Remove Ear Wax"
   ],
-  "timestamp": "2026-12-16T22:45:06"
+  "timestamp": "2026-12-17T19:55:35"
 }
