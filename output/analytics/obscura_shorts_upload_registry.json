@@ -748,6 +748,21 @@
       "file_sha256": "860d85dd1568b7bd693916b97d41197aeec56481cd48ed0dcb3ee1e8f1956371",
       "script_sha256": "07a101e02e57cb00b4c88b3abbbf742af83f22a169842f7252b3d160fa662c3e",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-17T00:29:15.176626+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "KktnXePNO-M",
+      "video_url": "https://www.youtube.com/shorts/KktnXePNO-M",
+      "title": "Classified: 100 People Torn Apart by Som #Shorts #DarkHistory #Mystery",
+      "topic": "The Beast of Gevaudan",
+      "title_pattern_type": "prefix_label",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261217_002806.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_KktnXePNO-M_Classified_100_People_Torn_Apart_by_Som_Shorts_DarkHistory_M.jpg",
+      "file_sha256": "e5a3466d003654dcd88dbbb96fd4733825cf49d07ca489a6553a0e96c3aa4f94",
+      "script_sha256": "e19a032181d354ffcc1dcfe9bba3f2ce1c384bfc5503019c3679d7c91e27159c",
+      "status": "uploaded"
     }
   ]
 }
