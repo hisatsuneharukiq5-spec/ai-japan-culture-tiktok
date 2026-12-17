@@ -763,6 +763,21 @@
       "file_sha256": "e5a3466d003654dcd88dbbb96fd4733825cf49d07ca489a6553a0e96c3aa4f94",
       "script_sha256": "e19a032181d354ffcc1dcfe9bba3f2ce1c384bfc5503019c3679d7c91e27159c",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-17T21:56:03.914810+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "bsMl5ZhlbLQ",
+      "video_url": "https://www.youtube.com/shorts/bsMl5ZhlbLQ",
+      "title": "Three Siblings Never Came Home #Shorts #DarkHistory #Mystery",
+      "topic": "The Gatton Murders",
+      "title_pattern_type": "emotion_word_present",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261217_215447.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_bsMl5ZhlbLQ_Three_Siblings_Never_Came_Home_Shorts_DarkHistory_Mystery.jpg",
+      "file_sha256": "9b353d3e260ccd1e9e7721d780322f7f4d69c52634d53c0a8a4d79dbd32cdf98",
+      "script_sha256": "af1795c135d10eeeac3793d6ac9f1f5b7e226053daf6f0f6515f75ae353f4e5d",
+      "status": "uploaded"
     }
   ]
 }
