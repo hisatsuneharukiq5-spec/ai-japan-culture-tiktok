@@ -778,6 +778,21 @@
       "file_sha256": "9b353d3e260ccd1e9e7721d780322f7f4d69c52634d53c0a8a4d79dbd32cdf98",
       "script_sha256": "af1795c135d10eeeac3793d6ac9f1f5b7e226053daf6f0f6515f75ae353f4e5d",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-18T21:29:47.576070+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "jxX89NPeV90",
+      "video_url": "https://www.youtube.com/shorts/jxX89NPeV90",
+      "title": "Two Maids Snapped After 7 Years — Zero W #Shorts #DarkHistory #Mystery",
+      "topic": "The Papin Sisters Crime",
+      "title_pattern_type": "number_hook",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261218_212840.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_jxX89NPeV90_Two_Maids_Snapped_After_7_Years_Zero_W_Shorts_DarkHistory_My.jpg",
+      "file_sha256": "7ec6891eded0262cb3101af56688077e77ebf839fb065bea8c810827b6207978",
+      "script_sha256": "5d1e8148abc79d6c7e723846a313af882c540a4f07ed57956ebcc6153f8ea852",
+      "status": "uploaded"
     }
   ]
 }
