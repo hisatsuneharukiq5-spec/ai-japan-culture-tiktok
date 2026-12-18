@@ -2968,7 +2968,12 @@
     "title_a": "Did you know that a 1952 lightning experiment made amino acids? #Shorts",
     "title_b": "This Jellyfish Ages Backwards Into a Baby! 🪼 (3 Facts) #Shorts",
     "compare_after_hours": 48,
-    "status": "pending"
+    "status": "learned",
+    "winner": "title_a",
+    "loser": "title_b",
+    "views_a": 8263,
+    "views_b": 5,
+    "reason": "Compared 48h view counts from facts upload registry"
   },
   {
     "created_at": "2026-12-16T22:45:07",
@@ -2981,6 +2986,13 @@
     "created_at": "2026-12-17T19:55:37",
     "title_a": "Did you know that 8% of your DNA came from ancient viruses? #Shorts",
     "title_b": "A neutron star is SO cool (3 Facts) #Shorts",
+    "compare_after_hours": 48,
+    "status": "pending"
+  },
+  {
+    "created_at": "2026-12-18T19:59:43",
+    "title_a": "Did you know that 65 billion neutrinos pass through every cm² of you? #Shorts",
+    "title_b": "5 Jupiter facts that will blow your mind #Shorts",
     "compare_after_hours": 48,
     "status": "pending"
   }

@@ -129,8 +129,8 @@ BANNED_TITLE_PATTERNS = [
 # FACTS_BRAIN_MANAGED_START
 LEARNED_TOPIC_STYLE = "science, experiment, physics, sciencefacts, ashusir, human, didn, cool"
 LEARNED_TITLE_TEMPLATES = [
-  "{subject} {shocking_claim}! {emoji}",
   "Your {body_part} {shocking_claim}! {emoji}",
+  "{subject} {shocking_claim}! {emoji}",
   "Only {number}% of people know this about {topic}",
   "Did you know that {fact}?",
   "The {creature} That {shocking_ability}! {emoji}",

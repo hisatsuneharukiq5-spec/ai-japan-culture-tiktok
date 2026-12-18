@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-17T19:55:36",
+  "timestamp": "2026-12-18T19:59:43",
   "internal": {
     "top5_patterns": [
       {
@@ -30,7 +30,7 @@
   },
   "competitor": {
     "status": "youtube_api",
-    "videos_analyzed": 46,
+    "videos_analyzed": 45,
     "popular_topics": [
       "science",
       "experiment",
@@ -92,7 +92,7 @@
       "fastest"
     ],
     "pattern_counts": {
-      "statement": 25,
+      "statement": 24,
       "number-lead": 7,
       "wh-question": 7,
       "statistic": 4,
@@ -107,36 +107,36 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "vox machina fifth season preview",
-        "khloé kardashian",
-        "atalanta vs mjällby",
-        "npr",
-        "panathinaikos vs brighton",
-        "kawhi leonard",
-        "chris murphy",
-        "real ávila vs real madrid",
-        "real ávila - real madrid",
-        "fleetwood vs everton"
+        "fau basketball",
+        "cfb playoffs",
+        "jon scheyer",
+        "lecce vs inter",
+        "lecce - inter",
+        "astartes 2",
+        "bayern vs werder",
+        "bear alexander",
+        "trey hendrickson",
+        "cincinnati vs alabama"
       ]
     },
     "youtube_trending": {
       "status": "ok",
       "topics": [
+        "World Most Dangerous Jobs #shortvideo",
         "China&#39;s Futuristic School 😱",
         "How Much Is Too Much 😱",
         "Walking On Water Trick Revealed! #facts #shorts",
+        "This Video Can Save Your Life 😱",
         "क्या आपको BLACK रंग पसंद है? | Top 3 AMAZING facts | Vanta Black | #shorts #factsmine",
-        "Animal Fact Time! 🪲 #shorts #kids #learn #animals",
-        "The Lobster 😱",
-        "How Rare Are You 😱",
         "10 Facts You Didn’t Know That Could Save Your Life #Shorts",
         "Slicing A Bullet In Half?  #3danimationfact #facts #science",
         "Inside A Camel Hump 😱",
+        "He Forgot His Rolls Royce For 25 Years #shorts",
         "Strongest Glass in The World",
-        "IPL Shocking Facts that will blow your mind 🤯🏏 | Kuldeep Singhaniaa #shorts #ipl",
         "How Many Hours Do You Sleep 😱",
         "Fun Facts That Are Not Funny",
-        "Sharpest Knife In The World"
+        "Sharpest Knife In The World",
+        "गहरी नदी के ५० फुट बहते पानी के बीच Bridge का पिलर कैसे बनाते हैं? 😱 #shorts #shortsfeed"
       ]
     },
     "pytrends": {
@@ -150,7 +150,7 @@
   },
   "video_quality": {
     "status": "ok",
-    "avg_real_clips": 25.2,
+    "avg_real_clips": 24.0,
     "avg_lavfi_clips": 0,
     "avg_static_skipped": 0,
     "lavfi_rate_pct": 0.0,
@@ -164,7 +164,7 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 250,
+    "total_tests": 251,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,
