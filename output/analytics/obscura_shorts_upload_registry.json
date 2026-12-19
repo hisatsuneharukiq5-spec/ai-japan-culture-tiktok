@@ -793,6 +793,21 @@
       "file_sha256": "7ec6891eded0262cb3101af56688077e77ebf839fb065bea8c810827b6207978",
       "script_sha256": "5d1e8148abc79d6c7e723846a313af882c540a4f07ed57956ebcc6153f8ea852",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-19T21:31:38.957780+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "qGpZtmBUYN0",
+      "video_url": "https://www.youtube.com/shorts/qGpZtmBUYN0",
+      "title": "He Radioed About a UFO. Then Silence. — #Shorts #DarkHistory #Mystery",
+      "topic": "The Vanishing of Frederick Valentich",
+      "title_pattern_type": "number_hook",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261219_213026.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_qGpZtmBUYN0_He_Radioed_About_a_UFO_Then_Silence_Shorts_DarkHistory_Myste.jpg",
+      "file_sha256": "e488d080483faecc5d743337a3c89ab8ac620c7fecd206631432dbb509b99653",
+      "script_sha256": "e6ca37899940d545db7282350074c0f8fa268adcaa68d3794f20446b0757f123",
+      "status": "uploaded"
     }
   ]
 }
