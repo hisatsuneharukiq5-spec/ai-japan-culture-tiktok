@@ -24214,5 +24214,113 @@
       "status": "pending",
       "note": "Will be updated after next publish cycle"
     }
+  },
+  {
+    "date": "2026-12-19",
+    "analysis_summary": {
+      "internal": {
+        "top5_patterns": [
+          {
+            "avg_title_length": 44.8,
+            "title_pattern_counts": {
+              "numeric": 2,
+              "statement": 3
+            },
+            "topic_counts": {
+              "your stomach grows": 1,
+              "your brain eats": 1,
+              "giant sequoias are": 1,
+              "earth shocking lightning": 1,
+              "your stomach acid": 1
+            },
+            "post_hour_counts": {
+              "22": 1,
+              "00": 2,
+              "18": 1,
+              "16": 1
+            }
+          }
+        ],
+        "bottom5_issues": [
+          "Collect more data to identify weak patterns"
+        ]
+      },
+      "competitor_topics": [
+        "science",
+        "experiment",
+        "physics",
+        "sciencefacts",
+        "ashusir",
+        "human",
+        "didn",
+        "cool"
+      ],
+      "trends": [
+        "winter space phenomena",
+        "holiday science myths"
+      ]
+    },
+    "changed_settings": {
+      "LEARNED_TOPIC_STYLE": "science, experiment, physics, sciencefacts, ashusir, human, didn, cool",
+      "LEARNED_TITLE_TEMPLATES": [
+        "Your {body_part} {shocking_claim}! {emoji}",
+        "{subject} {shocking_claim}! {emoji}",
+        "Only {number}% of people know this about {topic}",
+        "Did you know that {fact}?",
+        "The {creature} That {shocking_ability}! {emoji}",
+        "Earth's {shocking_secret}! {emoji}",
+        "The real reason {topic} does this will shock you",
+        "The {adjective} {property} of {subject}! {emoji}"
+      ],
+      "LEARNED_TOP_TITLES": [
+        "Your Stomach Grows A New Lining Every 3 Days! 🤯",
+        "Your Brain Eats Itself While You Sleep 🧠",
+        "Giant Sequoias Are IMMORTAL Trees! 🌲",
+        "Earth's Shocking Lightning Facts! ⚡🌍",
+        "Your Stomach Acid Can DISSOLVE Metal! 🤯",
+        "The Insane Speed of Voyager 1! 🚀",
+        "The real reason a hammer and feather fall together will shock you",
+        "Your Bones Are Stronger Than You Think!"
+      ],
+      "LEARNED_HOOK_PHRASES": [
+        "This is SO cool",
+        "What Is The Real Shape",
+        "Never Do This | Science",
+        "This can help make Artificial",
+        "How Deep Do Humans Have",
+        "Did You Know That In",
+        "How wound stitches really work",
+        "How to Remove Ear Wax"
+      ],
+      "LEARNED_HASHTAGS": [
+        "#shorts",
+        "#science",
+        "#facts",
+        "#viral",
+        "#experiment",
+        "#knowledge",
+        "#youtubeshorts",
+        "#physics",
+        "#education",
+        "#sciencefacts",
+        "#didyouknow",
+        "#memes",
+        "#science experiments",
+        "#youtube shorts",
+        "#funny"
+      ],
+      "PREFERRED_POST_HOURS": [
+        4,
+        10,
+        12,
+        14,
+        17
+      ]
+    },
+    "change_reason": "Adopt top performing topics, hashtags, and posting windows from latest analysis",
+    "post_change_performance": {
+      "status": "pending",
+      "note": "Will be updated after next publish cycle"
+    }
   }
 ]

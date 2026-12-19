@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-18T19:59:43",
+  "timestamp": "2026-12-19T19:16:22",
   "internal": {
     "top5_patterns": [
       {
@@ -24,7 +24,7 @@
       }
     ],
     "bottom5_issues": [
-      "Titles miss concrete numbers"
+      "Collect more data to identify weak patterns"
     ],
     "retention_script_pattern": "Hook with 'Did you know that', 3-5 short numbered facts, CTA at the end"
   },
@@ -43,11 +43,11 @@
     ],
     "hashtags": [
       "#shorts",
-      "#facts",
       "#science",
+      "#facts",
       "#viral",
-      "#knowledge",
       "#experiment",
+      "#knowledge",
       "#youtubeshorts",
       "#physics",
       "#education",
@@ -83,17 +83,19 @@
       "science",
       "experiment",
       "physics",
+      "viral",
       "sciencefacts",
       "human",
       "ashusir",
+      "video",
       "amazing",
       "unbelievable",
       "never",
       "fastest"
     ],
     "pattern_counts": {
-      "statement": 24,
-      "number-lead": 7,
+      "statement": 25,
+      "number-lead": 6,
       "wh-question": 7,
       "statistic": 4,
       "did-you-know": 3
@@ -107,16 +109,16 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "fau basketball",
-        "cfb playoffs",
-        "jon scheyer",
-        "lecce vs inter",
-        "lecce - inter",
-        "astartes 2",
-        "bayern vs werder",
-        "bear alexander",
-        "trey hendrickson",
-        "cincinnati vs alabama"
+        "ryan seacrest",
+        "roma - juventus",
+        "luke hughes",
+        "roma vs juventus",
+        "tell me about the recent earthquakes near simi valley and rancho palos verdes in southern california.",
+        "st bonaventure basketball",
+        "weather forecast",
+        "barcelona vs real sociedad",
+        "malik willis",
+        "strait of hormuz"
       ]
     },
     "youtube_trending": {
@@ -126,17 +128,17 @@
         "China&#39;s Futuristic School 😱",
         "How Much Is Too Much 😱",
         "Walking On Water Trick Revealed! #facts #shorts",
+        "गहरी नदी के ५० फुट बहते पानी के बीच Bridge का पिलर कैसे बनाते हैं? 😱 #shorts #shortsfeed",
+        "Animal Fact Time! 🪲 #shorts #kids #learn #animals",
+        "The Lobster 😱",
+        "How Rare Are You 😱",
         "This Video Can Save Your Life 😱",
         "क्या आपको BLACK रंग पसंद है? | Top 3 AMAZING facts | Vanta Black | #shorts #factsmine",
         "10 Facts You Didn’t Know That Could Save Your Life #Shorts",
         "Slicing A Bullet In Half?  #3danimationfact #facts #science",
         "Inside A Camel Hump 😱",
-        "He Forgot His Rolls Royce For 25 Years #shorts",
         "Strongest Glass in The World",
-        "How Many Hours Do You Sleep 😱",
-        "Fun Facts That Are Not Funny",
-        "Sharpest Knife In The World",
-        "गहरी नदी के ५० फुट बहते पानी के बीच Bridge का पिलर कैसे बनाते हैं? 😱 #shorts #shortsfeed"
+        "How Many Hours Do You Sleep 😱"
       ]
     },
     "pytrends": {
@@ -150,7 +152,7 @@
   },
   "video_quality": {
     "status": "ok",
-    "avg_real_clips": 24.0,
+    "avg_real_clips": 22.6,
     "avg_lavfi_clips": 0,
     "avg_static_skipped": 0,
     "lavfi_rate_pct": 0.0,
@@ -164,7 +166,7 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 251,
+    "total_tests": 252,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,

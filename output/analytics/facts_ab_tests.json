@@ -2980,7 +2980,12 @@
     "title_a": "Did you know that tardigrades survived 10 days in outer space? #Shorts",
     "title_b": "Why the Sun is more incredible than you think (3 Facts) #Shorts",
     "compare_after_hours": 48,
-    "status": "pending"
+    "status": "learned",
+    "winner": "title_a",
+    "loser": "title_b",
+    "views_a": 8263,
+    "views_b": 45,
+    "reason": "Compared 48h view counts from facts upload registry"
   },
   {
     "created_at": "2026-12-17T19:55:37",
@@ -2993,6 +2998,13 @@
     "created_at": "2026-12-18T19:59:43",
     "title_a": "Did you know that 65 billion neutrinos pass through every cm² of you? #Shorts",
     "title_b": "5 Jupiter facts that will blow your mind #Shorts",
+    "compare_after_hours": 48,
+    "status": "pending"
+  },
+  {
+    "created_at": "2026-12-19T19:16:22",
+    "title_a": "Did you know Cleopatra lived closer to the Moon landing than pyramids? (3 Facts) #Shorts",
+    "title_b": "The Clam That Lived 507 Years Before Scientists Killed It! 🐚 #Shorts",
     "compare_after_hours": 48,
     "status": "pending"
   }

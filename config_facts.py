@@ -160,11 +160,11 @@ LEARNED_HOOK_PHRASES = [
 ]
 LEARNED_HASHTAGS = [
   "#shorts",
-  "#facts",
   "#science",
+  "#facts",
   "#viral",
-  "#knowledge",
   "#experiment",
+  "#knowledge",
   "#youtubeshorts",
   "#physics",
   "#education",
