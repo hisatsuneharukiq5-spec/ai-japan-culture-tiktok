@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-19T19:16:22",
+  "timestamp": "2026-12-20T19:30:44",
   "internal": {
     "top5_patterns": [
       {
@@ -30,7 +30,7 @@
   },
   "competitor": {
     "status": "youtube_api",
-    "videos_analyzed": 45,
+    "videos_analyzed": 44,
     "popular_topics": [
       "science",
       "experiment",
@@ -94,7 +94,7 @@
       "fastest"
     ],
     "pattern_counts": {
-      "statement": 25,
+      "statement": 24,
       "number-lead": 6,
       "wh-question": 7,
       "statistic": 4,
@@ -109,16 +109,16 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "ryan seacrest",
-        "roma - juventus",
-        "luke hughes",
-        "roma vs juventus",
-        "tell me about the recent earthquakes near simi valley and rancho palos verdes in southern california.",
-        "st bonaventure basketball",
-        "weather forecast",
-        "barcelona vs real sociedad",
-        "malik willis",
-        "strait of hormuz"
+        "colts",
+        "stefon diggs",
+        "atalanta - napoli",
+        "jalen coker",
+        "shilo sanders",
+        "deportivo - real madrid",
+        "deportivo vs real madrid",
+        "wizards vs nets",
+        "atalanta vs napoli",
+        "jacksonville jaguars vs texans match player stats"
       ]
     },
     "youtube_trending": {
@@ -128,17 +128,17 @@
         "China&#39;s Futuristic School 😱",
         "How Much Is Too Much 😱",
         "Walking On Water Trick Revealed! #facts #shorts",
-        "गहरी नदी के ५० फुट बहते पानी के बीच Bridge का पिलर कैसे बनाते हैं? 😱 #shorts #shortsfeed",
         "Animal Fact Time! 🪲 #shorts #kids #learn #animals",
         "The Lobster 😱",
         "How Rare Are You 😱",
-        "This Video Can Save Your Life 😱",
+        "What Really Happens Inside Your Body After You Take Antibiotics? 💊🦠#YouTubeShorts #halo #shorts",
         "क्या आपको BLACK रंग पसंद है? | Top 3 AMAZING facts | Vanta Black | #shorts #factsmine",
         "10 Facts You Didn’t Know That Could Save Your Life #Shorts",
         "Slicing A Bullet In Half?  #3danimationfact #facts #science",
         "Inside A Camel Hump 😱",
         "Strongest Glass in The World",
-        "How Many Hours Do You Sleep 😱"
+        "How Many Hours Do You Sleep 😱",
+        "Fun Facts That Are Not Funny"
       ]
     },
     "pytrends": {
@@ -152,7 +152,7 @@
   },
   "video_quality": {
     "status": "ok",
-    "avg_real_clips": 22.6,
+    "avg_real_clips": 21.4,
     "avg_lavfi_clips": 0,
     "avg_static_skipped": 0,
     "lavfi_rate_pct": 0.0,
@@ -166,9 +166,18 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 252,
+    "total_tests": 253,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,
-  "description_refreshed": 3
+  "playlist_sync": {
+    "Amazing Facts #Shorts": 76,
+    "Animal Facts #Shorts": 8,
+    "Human Body Facts #Shorts": 33,
+    "Space Facts #Shorts": 12,
+    "Earth Science Facts #Shorts": 13,
+    "Ocean Facts #Shorts": 4,
+    "History Facts #Shorts": 3
+  },
+  "description_refreshed": 0
 }

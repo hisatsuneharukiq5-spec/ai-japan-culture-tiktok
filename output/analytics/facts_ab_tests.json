@@ -2992,7 +2992,12 @@
     "title_a": "Did you know that 8% of your DNA came from ancient viruses? #Shorts",
     "title_b": "A neutron star is SO cool (3 Facts) #Shorts",
     "compare_after_hours": 48,
-    "status": "pending"
+    "status": "learned",
+    "winner": "title_a",
+    "loser": "title_b",
+    "views_a": 8263,
+    "views_b": 11,
+    "reason": "Compared 48h view counts from facts upload registry"
   },
   {
     "created_at": "2026-12-18T19:59:43",
@@ -3005,6 +3010,13 @@
     "created_at": "2026-12-19T19:16:22",
     "title_a": "Did you know Cleopatra lived closer to the Moon landing than pyramids? (3 Facts) #Shorts",
     "title_b": "The Clam That Lived 507 Years Before Scientists Killed It! 🐚 #Shorts",
+    "compare_after_hours": 48,
+    "status": "pending"
+  },
+  {
+    "created_at": "2026-12-20T19:30:50",
+    "title_a": "Did you know that honey can last 3,000 years without spoiling? #Shorts",
+    "title_b": "Pando Is One Tree With 47,000 Trunks! 🌳 #Shorts",
     "compare_after_hours": 48,
     "status": "pending"
   }

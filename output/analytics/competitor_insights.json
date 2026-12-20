@@ -1,8 +1,8 @@
 {
   "source": "youtube_api",
-  "videos_analyzed": 45,
+  "videos_analyzed": 44,
   "pattern_counts": {
-    "statement": 25,
+    "statement": 24,
     "number-lead": 6,
     "wh-question": 7,
     "statistic": 4,
@@ -64,14 +64,14 @@
     "gifts",
     "scienceandfun",
     "ocean",
-    "real",
     "earth",
     "without",
     "amazing",
     "really",
     "inside",
     "body",
-    "youtubeshorts"
+    "youtubeshorts",
+    "want"
   ],
   "title_templates": [
     "Did you know that {fact}? #Shorts",
@@ -84,7 +84,7 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 40.8,
+  "avg_duration_secs": 40.7,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
@@ -95,5 +95,5 @@
     "How wound stitches really work",
     "How to Remove Ear Wax"
   ],
-  "timestamp": "2026-12-19T19:16:21"
+  "timestamp": "2026-12-20T19:30:44"
 }
