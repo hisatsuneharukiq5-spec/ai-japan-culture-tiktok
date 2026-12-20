@@ -808,6 +808,21 @@
       "file_sha256": "e488d080483faecc5d743337a3c89ab8ac620c7fecd206631432dbb509b99653",
       "script_sha256": "e6ca37899940d545db7282350074c0f8fa268adcaa68d3794f20446b0757f123",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-20T21:17:40.125586+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "NV54jDHl7IA",
+      "video_url": "https://www.youtube.com/shorts/NV54jDHl7IA",
+      "title": "His Plane Vanished Over the Channel #Shorts #DarkHistory #Mystery",
+      "topic": "The Disappearance of Glenn Miller",
+      "title_pattern_type": "emotion_word_present",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261220_211654.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_NV54jDHl7IA_His_Plane_Vanished_Over_the_Channel_Shorts_DarkHistory_Myste.jpg",
+      "file_sha256": "34f221600e2c28cab254f5ac83ca65c29daab558533b3c2b39bc3d3a6302bb5c",
+      "script_sha256": "e15de0b08982f1f6c243dbcb2e66865a7473525f3784b85a38629408c1498a95",
+      "status": "uploaded"
     }
   ]
 }
