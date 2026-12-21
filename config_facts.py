@@ -152,23 +152,23 @@ LEARNED_HOOK_PHRASES = [
   "This is SO cool",
   "What Is The Real Shape",
   "Never Do This | Science",
+  "The Last Country Norway",
   "This can help make Artificial",
   "How Deep Do Humans Have",
   "Did You Know That In",
-  "How wound stitches really work",
-  "How to Remove Ear Wax"
+  "How wound stitches really work"
 ]
 LEARNED_HASHTAGS = [
   "#shorts",
-  "#science",
   "#facts",
+  "#science",
   "#viral",
-  "#experiment",
+  "#sciencefacts",
   "#knowledge",
+  "#experiment",
   "#youtubeshorts",
   "#physics",
   "#education",
-  "#sciencefacts",
   "#didyouknow",
   "#memes",
   "#science experiments",
