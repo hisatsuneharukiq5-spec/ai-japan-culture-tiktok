@@ -838,6 +838,21 @@
       "file_sha256": "f0941f396e4d8ac94d1bdbb98de380bdef1609afc564d1eeb720e95de15cf808",
       "script_sha256": "31400ae70c60ba04fe98ac70372331b633c3e00d54f8198e02721d623d5429b4",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-22T22:35:18.951212+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "pgtxqzQTJeQ",
+      "video_url": "https://www.youtube.com/shorts/pgtxqzQTJeQ",
+      "title": "What Happened to He Appeared From Nowher #Shorts #DarkHistory #Mystery",
+      "topic": "The Murder of Kaspar Hauser",
+      "title_pattern_type": "question",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261222_223425.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_pgtxqzQTJeQ_What_Happened_to_He_Appeared_From_Nowher_Shorts_DarkHistory_.jpg",
+      "file_sha256": "4722b52564a4e9bd0ee13add1a4b1ed7c56965b131ff7a6b7e6a54a67dceb7c0",
+      "script_sha256": "5d8a2ccfcbe8222d61c886f6e82fb10e231a87d8eaef1f001526db1befe25126",
+      "status": "uploaded"
     }
   ]
 }
