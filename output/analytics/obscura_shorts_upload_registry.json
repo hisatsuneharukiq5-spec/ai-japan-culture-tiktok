@@ -823,6 +823,21 @@
       "file_sha256": "34f221600e2c28cab254f5ac83ca65c29daab558533b3c2b39bc3d3a6302bb5c",
       "script_sha256": "e15de0b08982f1f6c243dbcb2e66865a7473525f3784b85a38629408c1498a95",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-22T00:25:27.904695+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "hlyN2CC4P7A",
+      "video_url": "https://www.youtube.com/shorts/hlyN2CC4P7A",
+      "title": "A Gas Nobody Could Explain — Chilling Ca #Shorts #DarkHistory #Mystery",
+      "topic": "The Mad Gasser of Mattoon",
+      "title_pattern_type": "dramatic_statement",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261222_002411.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_hlyN2CC4P7A_A_Gas_Nobody_Could_Explain_Chilling_Ca_Shorts_DarkHistory_My.jpg",
+      "file_sha256": "f0941f396e4d8ac94d1bdbb98de380bdef1609afc564d1eeb720e95de15cf808",
+      "script_sha256": "31400ae70c60ba04fe98ac70372331b633c3e00d54f8198e02721d623d5429b4",
+      "status": "uploaded"
     }
   ]
 }
