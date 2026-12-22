@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-21T22:44:36",
+  "timestamp": "2026-12-22T21:01:14",
   "internal": {
     "top5_patterns": [
       {
@@ -89,12 +89,13 @@
       "amazing",
       "unbelievable",
       "never",
+      "only",
       "fastest"
     ],
     "pattern_counts": {
-      "statement": 25,
+      "statement": 26,
       "number-lead": 7,
-      "wh-question": 7,
+      "wh-question": 6,
       "statistic": 4,
       "did-you-know": 3
     },
@@ -107,16 +108,16 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "court",
-        "phil mickelson",
-        "richard portnow",
-        "boise state basketball",
-        "athletic bilbao vs real betis standings",
-        "vanderbilt basketball",
-        "omarion miller",
-        "chalamet",
-        "nascar",
-        "meg ryan"
+        "sheridan refunded jennifer lawrence lessons",
+        "blizzard warning",
+        "bank",
+        "chris johnson",
+        "morgan freeman",
+        "annabel bowlen",
+        "cedar park",
+        "sporting vs estoril",
+        "supercopa de italia",
+        "robinhood"
       ]
     },
     "youtube_trending": {
@@ -150,7 +151,7 @@
   },
   "video_quality": {
     "status": "ok",
-    "avg_real_clips": 20.0,
+    "avg_real_clips": 19.3,
     "avg_lavfi_clips": 0,
     "avg_static_skipped": 0,
     "lavfi_rate_pct": 0.0,
@@ -164,7 +165,7 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 254,
+    "total_tests": 255,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,
