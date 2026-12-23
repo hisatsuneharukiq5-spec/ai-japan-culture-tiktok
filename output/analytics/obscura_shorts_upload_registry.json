@@ -853,6 +853,21 @@
       "file_sha256": "4722b52564a4e9bd0ee13add1a4b1ed7c56965b131ff7a6b7e6a54a67dceb7c0",
       "script_sha256": "5d8a2ccfcbe8222d61c886f6e82fb10e231a87d8eaef1f001526db1befe25126",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-23T22:23:35.918475+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "uL2dr3xWcok",
+      "video_url": "https://www.youtube.com/shorts/uL2dr3xWcok",
+      "title": "Who Killed They Danced Until They Died? #Shorts #DarkHistory #Mystery",
+      "topic": "The Dancing Plague of 1518",
+      "title_pattern_type": "question",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261223_222239.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_uL2dr3xWcok_Who_Killed_They_Danced_Until_They_Died_Shorts_DarkHistory_My.jpg",
+      "file_sha256": "931533d76612461257af24b6e315704715f5be66485022874a80575c60fe1613",
+      "script_sha256": "b5d2a681c24b16e17d4b55f8221f09a3e7e5920928f3c1b3b4fa272cb128b2e9",
+      "status": "uploaded"
     }
   ]
 }
