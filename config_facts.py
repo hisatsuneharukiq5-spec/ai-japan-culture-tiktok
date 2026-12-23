@@ -127,7 +127,7 @@ BANNED_TITLE_PATTERNS = [
 ]
 
 # FACTS_BRAIN_MANAGED_START
-LEARNED_TOPIC_STYLE = "science, experiment, physics, sciencefacts, ashusir, human, didn, cool"
+LEARNED_TOPIC_STYLE = "science, experiment, physics, sciencefacts, ashusir, youtubeshorts, human, have"
 LEARNED_TITLE_TEMPLATES = [
   "Your {body_part} {shocking_claim}! {emoji}",
   "{subject} {shocking_claim}! {emoji}",
@@ -152,23 +152,23 @@ LEARNED_HOOK_PHRASES = [
   "This is SO cool",
   "What Is The Real Shape",
   "Never Do This | Science",
-  "The Last Country Norway",
   "This can help make Artificial",
   "How Deep Do Humans Have",
   "Did You Know That In",
-  "How wound stitches really work"
+  "How wound stitches really work",
+  "How to Remove Ear Wax"
 ]
 LEARNED_HASHTAGS = [
   "#shorts",
-  "#facts",
   "#science",
+  "#facts",
   "#viral",
-  "#sciencefacts",
-  "#knowledge",
   "#experiment",
+  "#knowledge",
   "#youtubeshorts",
   "#physics",
   "#education",
+  "#sciencefacts",
   "#didyouknow",
   "#memes",
   "#science experiments",

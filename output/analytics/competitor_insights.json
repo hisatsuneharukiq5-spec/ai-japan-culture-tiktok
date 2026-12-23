@@ -1,8 +1,8 @@
 {
   "source": "youtube_api",
-  "videos_analyzed": 46,
+  "videos_analyzed": 47,
   "pattern_counts": {
-    "statement": 26,
+    "statement": 27,
     "number-lead": 7,
     "wh-question": 6,
     "statistic": 4,
@@ -12,21 +12,24 @@
     "This is SO cool",
     "What Is The Real Shape",
     "Never Do This | Science",
-    "The Last Country Norway",
     "This can help make Artificial",
     "How Deep Do Humans Have",
     "Did You Know That In",
     "How wound stitches really work",
     "How to Remove Ear Wax",
-    "Did You Know This Fact"
+    "Did You Know This Fact",
+    "Did You Know: Titanic Fun"
   ],
   "power_words": [
     "science",
     "experiment",
     "physics",
+    "viral",
     "sciencefacts",
     "human",
     "ashusir",
+    "youtubeshorts",
+    "video",
     "amazing",
     "unbelievable",
     "never",
@@ -35,15 +38,15 @@
   ],
   "top_hashtags": [
     "#shorts",
-    "#facts",
     "#science",
+    "#facts",
     "#viral",
-    "#sciencefacts",
-    "#knowledge",
     "#experiment",
+    "#knowledge",
     "#youtubeshorts",
     "#physics",
     "#education",
+    "#sciencefacts",
     "#didyouknow",
     "#memes",
     "#science experiments",
@@ -56,7 +59,9 @@
     "physics",
     "sciencefacts",
     "ashusir",
+    "youtubeshorts",
     "human",
+    "have",
     "didn",
     "cool",
     "gravity",
@@ -68,9 +73,7 @@
     "without",
     "amazing",
     "really",
-    "inside",
-    "body",
-    "youtubeshorts"
+    "inside"
   ],
   "title_templates": [
     "Did you know that {fact}? #Shorts",
@@ -83,16 +86,16 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 41.6,
+  "avg_duration_secs": 41.3,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
     "Never Do This | Science",
-    "The Last Country Norway",
     "This can help make Artificial",
     "How Deep Do Humans Have",
     "Did You Know That In",
-    "How wound stitches really work"
+    "How wound stitches really work",
+    "How to Remove Ear Wax"
   ],
-  "timestamp": "2026-12-22T21:01:13"
+  "timestamp": "2026-12-23T20:53:04"
 }
