@@ -3040,7 +3040,12 @@
     "title_a": "Did you know that 8% of your DNA came from ancient viruses? #Shorts",
     "title_b": "The Glass Drop That Explodes From One Tiny Snip! 💥 (3 Facts) #Shorts",
     "compare_after_hours": 48,
-    "status": "pending"
+    "status": "learned",
+    "winner": "title_a",
+    "loser": "title_b",
+    "views_a": 8263,
+    "views_b": 0,
+    "reason": "Compared 48h view counts from facts upload registry"
   },
   {
     "created_at": "2026-12-22T21:01:14",
@@ -3053,6 +3058,13 @@
     "created_at": "2026-12-23T20:53:05",
     "title_a": "Did you know the Boomerang Nebula is colder than space itself? (3 Facts) #Shorts",
     "title_b": "The Clam That Lived 507 Years Before Scientists Killed It! 🐚 #Shorts",
+    "compare_after_hours": 48,
+    "status": "pending"
+  },
+  {
+    "created_at": "2026-12-24T20:49:28",
+    "title_a": "Did you know that honey can last 3,000 years without spoiling? #Shorts",
+    "title_b": "You Get Brand-New Skin Every 28 Days! 🧬 #Shorts",
     "compare_after_hours": 48,
     "status": "pending"
   }

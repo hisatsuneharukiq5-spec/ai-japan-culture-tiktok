@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "used": 1869,
+  "used": 2074,
   "log": [
     {
       "op": "channels.list",
@@ -126,6 +126,51 @@
       "op": "commentThreads.insert",
       "units": 50,
       "ts": "2026-12-24T17:30:08"
+    },
+    {
+      "op": "channels.list",
+      "units": 1,
+      "ts": "2026-12-24T20:49:28"
+    },
+    {
+      "op": "channels.list",
+      "units": 1,
+      "ts": "2026-12-24T20:49:28"
+    },
+    {
+      "op": "channels.update",
+      "units": 50,
+      "ts": "2026-12-24T20:49:33"
+    },
+    {
+      "op": "videos.list",
+      "units": 1,
+      "ts": "2026-12-24T20:49:37"
+    },
+    {
+      "op": "videos.update",
+      "units": 50,
+      "ts": "2026-12-24T20:49:37"
+    },
+    {
+      "op": "videos.list",
+      "units": 1,
+      "ts": "2026-12-24T20:49:38"
+    },
+    {
+      "op": "videos.update",
+      "units": 50,
+      "ts": "2026-12-24T20:49:38"
+    },
+    {
+      "op": "videos.list",
+      "units": 1,
+      "ts": "2026-12-24T20:49:39"
+    },
+    {
+      "op": "videos.update",
+      "units": 50,
+      "ts": "2026-12-24T20:49:39"
     }
   ]
 }

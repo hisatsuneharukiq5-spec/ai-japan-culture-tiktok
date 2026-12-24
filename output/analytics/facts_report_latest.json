@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-23T20:53:04",
+  "timestamp": "2026-12-24T20:49:28",
   "internal": {
     "top5_patterns": [
       {
@@ -37,18 +37,18 @@
       "physics",
       "sciencefacts",
       "ashusir",
-      "youtubeshorts",
-      "human",
-      "have"
+      "amazing",
+      "have",
+      "didn"
     ],
     "hashtags": [
       "#shorts",
       "#science",
       "#facts",
       "#viral",
-      "#experiment",
       "#knowledge",
-      "#youtubeshorts",
+      "#experiment",
+      "#trending",
       "#physics",
       "#education",
       "#sciencefacts",
@@ -85,11 +85,10 @@
       "physics",
       "viral",
       "sciencefacts",
-      "human",
-      "ashusir",
-      "youtubeshorts",
-      "video",
       "amazing",
+      "ashusir",
+      "human",
+      "video",
       "unbelievable",
       "never",
       "only",
@@ -111,21 +110,22 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "judge halts somali refugee removal",
-        "boise state basketball",
-        "uconn men's basketball",
-        "georgetown vs uconn",
-        "faizon brandon",
-        "russo brothers avengers doomsday interview",
-        "news leak",
-        "cooper rush",
-        "bears injury report",
-        "country music groups breaking up 2026"
+        "caitlin clark",
+        "nick saban",
+        "dijon lee jr",
+        "delta plane off runway",
+        "brent moss",
+        "packers injury report",
+        "netflix r-rated thriller views",
+        "tom hiddleston apple tv series",
+        "albuquerque weather",
+        "bill murray"
       ]
     },
     "youtube_trending": {
       "status": "ok",
       "topics": [
+        "🥦🍚 Why Is a Healthy Breakfast Important? 🍳 Fun Food Facts for Kids #shorts",
         "World Most Dangerous Jobs #shortvideo",
         "China&#39;s Futuristic School 😱",
         "How Much Is Too Much 😱",
@@ -139,8 +139,7 @@
         "Inside A Camel Hump 😱",
         "He Forgot His Rolls Royce For 25 Years #shorts",
         "Strongest Glass in The World",
-        "How Many Hours Do You Sleep 😱",
-        "Fun Facts That Are Not Funny"
+        "How Many Hours Do You Sleep 😱"
       ]
     },
     "pytrends": {
@@ -154,7 +153,7 @@
   },
   "video_quality": {
     "status": "ok",
-    "avg_real_clips": 17.9,
+    "avg_real_clips": 16.7,
     "avg_lavfi_clips": 0,
     "avg_static_skipped": 0,
     "lavfi_rate_pct": 0.0,
@@ -168,7 +167,7 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 256,
+    "total_tests": 257,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,

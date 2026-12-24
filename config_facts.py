@@ -127,7 +127,7 @@ BANNED_TITLE_PATTERNS = [
 ]
 
 # FACTS_BRAIN_MANAGED_START
-LEARNED_TOPIC_STYLE = "science, experiment, physics, sciencefacts, ashusir, youtubeshorts, human, have"
+LEARNED_TOPIC_STYLE = "science, experiment, physics, sciencefacts, ashusir, amazing, have, didn"
 LEARNED_TITLE_TEMPLATES = [
   "Your {body_part} {shocking_claim}! {emoji}",
   "{subject} {shocking_claim}! {emoji}",
@@ -163,9 +163,9 @@ LEARNED_HASHTAGS = [
   "#science",
   "#facts",
   "#viral",
-  "#experiment",
   "#knowledge",
-  "#youtubeshorts",
+  "#experiment",
+  "#trending",
   "#physics",
   "#education",
   "#sciencefacts",
@@ -175,5 +175,5 @@ LEARNED_HASHTAGS = [
   "#youtube shorts",
   "#funny"
 ]
-PREFERRED_POST_HOURS = [4, 10, 12, 14, 17]
+PREFERRED_POST_HOURS = [3, 4, 10, 12, 14]
 # FACTS_BRAIN_MANAGED_END
