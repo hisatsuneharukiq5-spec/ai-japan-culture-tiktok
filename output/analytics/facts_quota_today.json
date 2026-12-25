@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "used": 52,
+  "used": 1818,
   "log": [
     {
       "op": "channels.list",
@@ -16,6 +16,106 @@
       "op": "channels.list",
       "units": 1,
       "ts": "2026-12-25T14:18:25"
+    },
+    {
+      "op": "channels.list",
+      "units": 1,
+      "ts": "2026-12-25T17:14:12"
+    },
+    {
+      "op": "channels.list",
+      "units": 1,
+      "ts": "2026-12-25T17:14:29"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-25T17:14:29"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-25T17:14:30"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-25T17:14:30"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-25T17:14:31"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-25T17:14:31"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-25T17:14:31"
+    },
+    {
+      "op": "channels.list",
+      "units": 1,
+      "ts": "2026-12-25T17:15:48"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-25T17:15:48"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-25T17:15:49"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-25T17:15:49"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-25T17:15:49"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-25T17:15:50"
+    },
+    {
+      "op": "playlistItems.list",
+      "units": 1,
+      "ts": "2026-12-25T17:15:50"
+    },
+    {
+      "op": "videos.insert",
+      "units": 1600,
+      "ts": "2026-12-25T17:15:53"
+    },
+    {
+      "op": "thumbnails.set",
+      "units": 50,
+      "ts": "2026-12-25T17:15:55"
+    },
+    {
+      "op": "playlistItems.insert",
+      "units": 50,
+      "ts": "2026-12-25T17:16:10"
+    },
+    {
+      "op": "videos.list",
+      "units": 1,
+      "ts": "2026-12-25T17:16:33"
+    },
+    {
+      "op": "videos.update",
+      "units": 50,
+      "ts": "2026-12-25T17:16:33"
     }
   ]
 }
