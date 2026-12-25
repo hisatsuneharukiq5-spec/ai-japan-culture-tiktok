@@ -883,6 +883,21 @@
       "file_sha256": "17c6e59bdd46daa1b9f8ba102b57e625d4dea99fb56240361bd8fded33ae11bc",
       "script_sha256": "6698204331535abe3b44993b7c49f4ac20b5e1f4b7e07363dd0d1abad71a6105",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-25T22:10:03.294035+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "ie5RfSCYHqM",
+      "video_url": "https://www.youtube.com/shorts/ie5RfSCYHqM",
+      "title": "Belgium's Deadliest Gang Vanished #Shorts #DarkHistory #Mystery",
+      "topic": "The Brabant Killers Mystery",
+      "title_pattern_type": "emotion_word_present",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261225_220902.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_ie5RfSCYHqM_Belgium_s_Deadliest_Gang_Vanished_Shorts_DarkHistory_Mystery.jpg",
+      "file_sha256": "85bdc2f91151cb728a6340ce71ecf90b428e6e2e81685f42a3d1232727c1c3b4",
+      "script_sha256": "8574ea9faa7eb740c60fb7ad7cf469e80ecee4b4574daa4767e333984d1592f0",
+      "status": "uploaded"
     }
   ]
 }
