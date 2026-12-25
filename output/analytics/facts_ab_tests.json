@@ -3052,7 +3052,12 @@
     "title_a": "Did you know that tardigrades survived 10 days in outer space? #Shorts",
     "title_b": "Your Stomach Acid Dissolves Zinc, Yet Never Eats You! 🧪 (3 Facts) #Shorts",
     "compare_after_hours": 48,
-    "status": "pending"
+    "status": "learned",
+    "winner": "title_a",
+    "loser": "title_b",
+    "views_a": 8263,
+    "views_b": 1253,
+    "reason": "Compared 48h view counts from facts upload registry"
   },
   {
     "created_at": "2026-12-23T20:53:05",
@@ -3065,6 +3070,13 @@
     "created_at": "2026-12-24T20:49:28",
     "title_a": "Did you know that honey can last 3,000 years without spoiling? #Shorts",
     "title_b": "You Get Brand-New Skin Every 28 Days! 🧬 #Shorts",
+    "compare_after_hours": 48,
+    "status": "pending"
+  },
+  {
+    "created_at": "2026-12-25T20:48:24",
+    "title_a": "Did you know that tardigrades survived 10 days in outer space? #Shorts",
+    "title_b": "The Immortal Cells of the Hydra! 🧬 (3 Facts) #Shorts",
     "compare_after_hours": 48,
     "status": "pending"
   }

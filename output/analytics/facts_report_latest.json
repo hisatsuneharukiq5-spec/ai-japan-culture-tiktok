@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-24T20:49:28",
+  "timestamp": "2026-12-25T20:48:23",
   "internal": {
     "top5_patterns": [
       {
@@ -30,33 +30,33 @@
   },
   "competitor": {
     "status": "youtube_api",
-    "videos_analyzed": 47,
+    "videos_analyzed": 46,
     "popular_topics": [
       "science",
       "experiment",
-      "physics",
       "sciencefacts",
       "ashusir",
-      "amazing",
-      "have",
-      "didn"
+      "physics",
+      "youtubeshorts",
+      "human",
+      "have"
     ],
     "hashtags": [
       "#shorts",
-      "#science",
       "#facts",
+      "#science",
       "#viral",
       "#knowledge",
-      "#experiment",
       "#trending",
+      "#experiment",
+      "#youtubeshorts",
       "#physics",
       "#education",
       "#sciencefacts",
       "#didyouknow",
       "#memes",
       "#science experiments",
-      "#youtube shorts",
-      "#funny"
+      "#youtube shorts"
     ],
     "hook_phrases": [
       "This is SO cool",
@@ -83,21 +83,19 @@
       "science",
       "experiment",
       "physics",
-      "viral",
       "sciencefacts",
-      "amazing",
-      "ashusir",
       "human",
-      "video",
+      "ashusir",
+      "youtubeshorts",
       "unbelievable",
+      "amazing",
       "never",
-      "only",
       "fastest"
     ],
     "pattern_counts": {
-      "statement": 27,
-      "number-lead": 7,
-      "wh-question": 6,
+      "statement": 24,
+      "number-lead": 8,
+      "wh-question": 7,
       "statistic": 4,
       "did-you-know": 3
     },
@@ -110,16 +108,16 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "caitlin clark",
-        "nick saban",
-        "dijon lee jr",
-        "delta plane off runway",
-        "brent moss",
-        "packers injury report",
-        "netflix r-rated thriller views",
-        "tom hiddleston apple tv series",
-        "albuquerque weather",
-        "bill murray"
+        "kevin zeitler",
+        "celtics score",
+        "falcons depth chart",
+        "trent mcduffie",
+        "rockefeller center",
+        "walter payton",
+        "payton pritchard",
+        "jonah jackson",
+        "derrick white",
+        "greg rousseau"
       ]
     },
     "youtube_trending": {
@@ -131,15 +129,15 @@
         "How Much Is Too Much 😱",
         "Walking On Water Trick Revealed! #facts #shorts",
         "Animal Fact Time! 🪲 #shorts #kids #learn #animals",
-        "The Lobster 😱",
         "How Rare Are You 😱",
+        "The Lobster 😱",
         "क्या आपको BLACK रंग पसंद है? | Top 3 AMAZING facts | Vanta Black | #shorts #factsmine",
         "10 Facts You Didn’t Know That Could Save Your Life #Shorts",
         "Slicing A Bullet In Half?  #3danimationfact #facts #science",
         "Inside A Camel Hump 😱",
-        "He Forgot His Rolls Royce For 25 Years #shorts",
         "Strongest Glass in The World",
-        "How Many Hours Do You Sleep 😱"
+        "How Many Hours Do You Sleep 😱",
+        "Fun Facts That Are Not Funny"
       ]
     },
     "pytrends": {
@@ -153,7 +151,7 @@
   },
   "video_quality": {
     "status": "ok",
-    "avg_real_clips": 16.7,
+    "avg_real_clips": 15.7,
     "avg_lavfi_clips": 0,
     "avg_static_skipped": 0,
     "lavfi_rate_pct": 0.0,
@@ -167,7 +165,7 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 257,
+    "total_tests": 258,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,
