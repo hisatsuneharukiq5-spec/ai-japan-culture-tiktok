@@ -3064,7 +3064,12 @@
     "title_a": "Did you know the Boomerang Nebula is colder than space itself? (3 Facts) #Shorts",
     "title_b": "The Clam That Lived 507 Years Before Scientists Killed It! 🐚 #Shorts",
     "compare_after_hours": 48,
-    "status": "pending"
+    "status": "learned",
+    "winner": "title_b",
+    "loser": "title_a",
+    "views_a": 3,
+    "views_b": 4,
+    "reason": "Compared 48h view counts from facts upload registry"
   },
   {
     "created_at": "2026-12-24T20:49:28",
@@ -3077,6 +3082,13 @@
     "created_at": "2026-12-25T20:48:24",
     "title_a": "Did you know that tardigrades survived 10 days in outer space? #Shorts",
     "title_b": "The Immortal Cells of the Hydra! 🧬 (3 Facts) #Shorts",
+    "compare_after_hours": 48,
+    "status": "pending"
+  },
+  {
+    "created_at": "2026-12-26T19:37:49",
+    "title_a": "Did you know that tardigrades survived 10 days in outer space? #Shorts",
+    "title_b": "Water Drops Can HOVER on Hot Pans! 💧 (3 Facts) #Shorts",
     "compare_after_hours": 48,
     "status": "pending"
   }

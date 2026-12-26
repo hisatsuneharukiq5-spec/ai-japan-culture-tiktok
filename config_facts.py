@@ -132,8 +132,8 @@ LEARNED_TITLE_TEMPLATES = [
   "Your {body_part} {shocking_claim}! {emoji}",
   "{subject} {shocking_claim}! {emoji}",
   "Only {number}% of people know this about {topic}",
-  "Did you know that {fact}?",
   "Earth's {shocking_secret}! {emoji}",
+  "Did you know that {fact}?",
   "The {creature} That {shocking_ability}! {emoji}",
   "The real reason {topic} does this will shock you",
   "The {adjective} {property} of {subject}! {emoji}"

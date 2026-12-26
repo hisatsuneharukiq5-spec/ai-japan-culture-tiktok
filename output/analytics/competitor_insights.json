@@ -1,8 +1,8 @@
 {
   "source": "youtube_api",
-  "videos_analyzed": 46,
+  "videos_analyzed": 47,
   "pattern_counts": {
-    "statement": 24,
+    "statement": 25,
     "number-lead": 8,
     "wh-question": 7,
     "statistic": 4,
@@ -83,7 +83,7 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 42.5,
+  "avg_duration_secs": 42.8,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
@@ -94,5 +94,5 @@
     "How wound stitches really work",
     "How to Remove Ear Wax"
   ],
-  "timestamp": "2026-12-25T20:48:23"
+  "timestamp": "2026-12-26T19:37:48"
 }

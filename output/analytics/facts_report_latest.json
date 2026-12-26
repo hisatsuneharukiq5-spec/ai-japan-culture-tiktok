@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-25T20:48:23",
+  "timestamp": "2026-12-26T19:37:48",
   "internal": {
     "top5_patterns": [
       {
@@ -30,7 +30,7 @@
   },
   "competitor": {
     "status": "youtube_api",
-    "videos_analyzed": 46,
+    "videos_analyzed": 47,
     "popular_topics": [
       "science",
       "experiment",
@@ -93,7 +93,7 @@
       "fastest"
     ],
     "pattern_counts": {
-      "statement": 24,
+      "statement": 25,
       "number-lead": 8,
       "wh-question": 7,
       "statistic": 4,
@@ -108,22 +108,21 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "kevin zeitler",
-        "celtics score",
-        "falcons depth chart",
-        "trent mcduffie",
-        "rockefeller center",
-        "walter payton",
-        "payton pritchard",
-        "jonah jackson",
-        "derrick white",
-        "greg rousseau"
+        "newcastle vs man city",
+        "trae young",
+        "wasabi fenway bowl",
+        "jevon kearse",
+        "chiquita canyon landfill state emergency",
+        "anthropic claude biological hypotheses flaws",
+        "walter payton man of the year",
+        "retirement benefits social security",
+        "submarine",
+        "jessica biel"
       ]
     },
     "youtube_trending": {
       "status": "ok",
       "topics": [
-        "🥦🍚 Why Is a Healthy Breakfast Important? 🍳 Fun Food Facts for Kids #shorts",
         "World Most Dangerous Jobs #shortvideo",
         "China&#39;s Futuristic School 😱",
         "How Much Is Too Much 😱",
@@ -131,6 +130,7 @@
         "Animal Fact Time! 🪲 #shorts #kids #learn #animals",
         "How Rare Are You 😱",
         "The Lobster 😱",
+        "What Really Happens Inside Your Body After You Take Antibiotics? 💊🦠#YouTubeShorts #halo #shorts",
         "क्या आपको BLACK रंग पसंद है? | Top 3 AMAZING facts | Vanta Black | #shorts #factsmine",
         "10 Facts You Didn’t Know That Could Save Your Life #Shorts",
         "Slicing A Bullet In Half?  #3danimationfact #facts #science",
@@ -151,7 +151,7 @@
   },
   "video_quality": {
     "status": "ok",
-    "avg_real_clips": 15.7,
+    "avg_real_clips": 15.8,
     "avg_lavfi_clips": 0,
     "avg_static_skipped": 0,
     "lavfi_rate_pct": 0.0,
@@ -165,7 +165,7 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 258,
+    "total_tests": 259,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,
