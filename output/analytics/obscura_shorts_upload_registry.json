@@ -898,6 +898,21 @@
       "file_sha256": "85bdc2f91151cb728a6340ce71ecf90b428e6e2e81685f42a3d1232727c1c3b4",
       "script_sha256": "8574ea9faa7eb740c60fb7ad7cf469e80ecee4b4574daa4767e333984d1592f0",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-26T21:16:34.523903+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "YRyPe6XeW7M",
+      "video_url": "https://www.youtube.com/shorts/YRyPe6XeW7M",
+      "title": "The Crew Vanished. Dinner Was Ready. #Shorts #DarkHistory #Mystery",
+      "topic": "The Carroll A. Deering Ghost Ship",
+      "title_pattern_type": "emotion_word_present",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261226_211540.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_YRyPe6XeW7M_The_Crew_Vanished_Dinner_Was_Ready_Shorts_DarkHistory_Myster.jpg",
+      "file_sha256": "58204688fb20dc43afd9cd5a3c92a39f1849ebf3f3a6aad058f5cffd489b4bca",
+      "script_sha256": "2c3c8d96e258e3a0ee84846af78ef54cfabcf41ef13aff623f251015d8873156",
+      "status": "uploaded"
     }
   ]
 }
