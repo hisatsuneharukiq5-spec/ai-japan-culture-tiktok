@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-26T19:37:48",
+  "timestamp": "2026-12-27T19:59:05",
   "internal": {
     "top5_patterns": [
       {
@@ -34,12 +34,12 @@
     "popular_topics": [
       "science",
       "experiment",
-      "sciencefacts",
       "ashusir",
       "physics",
+      "sciencefacts",
+      "earth",
       "youtubeshorts",
-      "human",
-      "have"
+      "human"
     ],
     "hashtags": [
       "#shorts",
@@ -48,15 +48,15 @@
       "#viral",
       "#knowledge",
       "#trending",
+      "#physics",
       "#experiment",
       "#youtubeshorts",
-      "#physics",
       "#education",
-      "#sciencefacts",
+      "#new",
       "#didyouknow",
+      "#amazing",
       "#memes",
-      "#science experiments",
-      "#youtube shorts"
+      "#science experiments"
     ],
     "hook_phrases": [
       "This is SO cool",
@@ -83,9 +83,10 @@
       "science",
       "experiment",
       "physics",
-      "sciencefacts",
       "human",
       "ashusir",
+      "sciencefacts",
+      "earth",
       "youtubeshorts",
       "unbelievable",
       "amazing",
@@ -93,9 +94,9 @@
       "fastest"
     ],
     "pattern_counts": {
-      "statement": 25,
+      "statement": 24,
       "number-lead": 8,
-      "wh-question": 7,
+      "wh-question": 8,
       "statistic": 4,
       "did-you-know": 3
     },
@@ -108,16 +109,16 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "newcastle vs man city",
-        "trae young",
-        "wasabi fenway bowl",
-        "jevon kearse",
-        "chiquita canyon landfill state emergency",
-        "anthropic claude biological hypotheses flaws",
-        "walter payton man of the year",
-        "retirement benefits social security",
-        "submarine",
-        "jessica biel"
+        "if the patriots lose today are they out of the playoffs",
+        "kyle pitts",
+        "thunder vs rockets",
+        "will howard",
+        "darío osorio",
+        "david howard thornton",
+        "patriots",
+        "russia ukraine war",
+        "jake moody",
+        "germie bernard"
       ]
     },
     "youtube_trending": {
@@ -130,10 +131,10 @@
         "Animal Fact Time! 🪲 #shorts #kids #learn #animals",
         "How Rare Are You 😱",
         "The Lobster 😱",
-        "What Really Happens Inside Your Body After You Take Antibiotics? 💊🦠#YouTubeShorts #halo #shorts",
         "क्या आपको BLACK रंग पसंद है? | Top 3 AMAZING facts | Vanta Black | #shorts #factsmine",
         "10 Facts You Didn’t Know That Could Save Your Life #Shorts",
         "Slicing A Bullet In Half?  #3danimationfact #facts #science",
+        "Indonesia village Beauty 😍😲 #nature #travel #java #villagelife #rain #mountain #facts #shorts",
         "Inside A Camel Hump 😱",
         "Strongest Glass in The World",
         "How Many Hours Do You Sleep 😱",
@@ -151,7 +152,7 @@
   },
   "video_quality": {
     "status": "ok",
-    "avg_real_clips": 15.8,
+    "avg_real_clips": 15.7,
     "avg_lavfi_clips": 0,
     "avg_static_skipped": 0,
     "lavfi_rate_pct": 0.0,
@@ -165,9 +166,18 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 259,
+    "total_tests": 260,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,
-  "description_refreshed": 3
+  "playlist_sync": {
+    "Amazing Facts #Shorts": 75,
+    "Animal Facts #Shorts": 8,
+    "Human Body Facts #Shorts": 33,
+    "Space Facts #Shorts": 12,
+    "Earth Science Facts #Shorts": 13,
+    "Ocean Facts #Shorts": 4,
+    "History Facts #Shorts": 3
+  },
+  "description_refreshed": 0
 }
