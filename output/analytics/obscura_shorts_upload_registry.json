@@ -913,6 +913,21 @@
       "file_sha256": "58204688fb20dc43afd9cd5a3c92a39f1849ebf3f3a6aad058f5cffd489b4bca",
       "script_sha256": "2c3c8d96e258e3a0ee84846af78ef54cfabcf41ef13aff623f251015d8873156",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-27T21:29:12.964241+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "fJ-VLlJkzGg",
+      "video_url": "https://www.youtube.com/shorts/fJ-VLlJkzGg",
+      "title": "11 Bodies Buried in the Desert — Twisted #Shorts #DarkHistory #Mystery",
+      "topic": "The West Mesa Bone Collector",
+      "title_pattern_type": "dramatic_statement",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261227_212806.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_fJ-VLlJkzGg_11_Bodies_Buried_in_the_Desert_Twisted_Shorts_DarkHistory_My.jpg",
+      "file_sha256": "daca706658e6d054f861d88b11187d774aba84a2312c9112cbe910cd6e7d2110",
+      "script_sha256": "a076293197b8ce137a5cf1ce2b69a8ccaca348f3c9000feec9335a536999214b",
+      "status": "uploaded"
     }
   ]
 }
