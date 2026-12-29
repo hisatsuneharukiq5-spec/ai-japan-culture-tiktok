@@ -943,6 +943,21 @@
       "file_sha256": "8575569789ccc1de4fed87eb8e3989cb4c7e14735f3e8562718961eefdd946d0",
       "script_sha256": "a4c76ecaa0373d7b1134b23ae22eec3913e7cb167de2bdf396d63a3cf36297ce",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-29T23:47:51.102616+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "4m-X9E-fjaY",
+      "video_url": "https://www.youtube.com/shorts/4m-X9E-fjaY",
+      "title": "5 People Vanished on One Mountain #Shorts #DarkHistory #Mystery",
+      "topic": "The Bennington Triangle Disappearances",
+      "title_pattern_type": "emotion_word_present",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261229_234641.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_4m-X9E-fjaY_5_People_Vanished_on_One_Mountain_Shorts_DarkHistory_Mystery.jpg",
+      "file_sha256": "4abe60e4d6e4f0dbda34fef0cd33a600d65f17cee7bb3253d6a29e82f6bf084a",
+      "script_sha256": "839007c1accce61a7de5e92c4008164a1bc943bbfc9d0a8ed7f7acc5785f0bc5",
+      "status": "uploaded"
     }
   ]
 }
