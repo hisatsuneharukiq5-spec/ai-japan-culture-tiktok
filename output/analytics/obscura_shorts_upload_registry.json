@@ -928,6 +928,21 @@
       "file_sha256": "daca706658e6d054f861d88b11187d774aba84a2312c9112cbe910cd6e7d2110",
       "script_sha256": "a076293197b8ce137a5cf1ce2b69a8ccaca348f3c9000feec9335a536999214b",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-29T01:45:11.908754+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "jTxzXkj-5Q8",
+      "video_url": "https://www.youtube.com/shorts/jTxzXkj-5Q8",
+      "title": "Cold Case: Seven Strangers Died the Same #Shorts #DarkHistory #Mystery",
+      "topic": "The Chicago Tylenol Murders",
+      "title_pattern_type": "prefix_label",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261229_014413.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_jTxzXkj-5Q8_Cold_Case_Seven_Strangers_Died_the_Same_Shorts_DarkHistory_M.jpg",
+      "file_sha256": "8575569789ccc1de4fed87eb8e3989cb4c7e14735f3e8562718961eefdd946d0",
+      "script_sha256": "a4c76ecaa0373d7b1134b23ae22eec3913e7cb167de2bdf396d63a3cf36297ce",
+      "status": "uploaded"
     }
   ]
 }
