@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-27T19:59:05",
+  "timestamp": "2026-12-29T00:17:59",
   "internal": {
     "top5_patterns": [
       {
@@ -30,7 +30,7 @@
   },
   "competitor": {
     "status": "youtube_api",
-    "videos_analyzed": 47,
+    "videos_analyzed": 45,
     "popular_topics": [
       "science",
       "experiment",
@@ -38,8 +38,8 @@
       "physics",
       "sciencefacts",
       "earth",
-      "youtubeshorts",
-      "human"
+      "human",
+      "didn"
     ],
     "hashtags": [
       "#shorts",
@@ -49,14 +49,14 @@
       "#knowledge",
       "#trending",
       "#physics",
-      "#experiment",
-      "#youtubeshorts",
-      "#education",
       "#new",
       "#didyouknow",
-      "#amazing",
-      "#memes",
-      "#science experiments"
+      "#experiment",
+      "#animation",
+      "#youtubeshorts",
+      "#funny",
+      "#education",
+      "#amazing"
     ],
     "hook_phrases": [
       "This is SO cool",
@@ -87,14 +87,13 @@
       "ashusir",
       "sciencefacts",
       "earth",
-      "youtubeshorts",
       "unbelievable",
       "amazing",
       "never",
       "fastest"
     ],
     "pattern_counts": {
-      "statement": 24,
+      "statement": 22,
       "number-lead": 8,
       "wh-question": 8,
       "statistic": 4,
@@ -109,16 +108,16 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "if the patriots lose today are they out of the playoffs",
-        "kyle pitts",
-        "thunder vs rockets",
-        "will howard",
-        "darío osorio",
-        "david howard thornton",
-        "patriots",
-        "russia ukraine war",
-        "jake moody",
-        "germie bernard"
+        "gardner-webb vs kentucky",
+        "cavaliers vs celtics",
+        "elizabeth holmes",
+        "chow chow",
+        "elizabeth holmes documentary",
+        "syracuse vs duke",
+        "grand theft auto",
+        "amd chip export law january",
+        "2027 haircut trends",
+        "bobby valli"
       ]
     },
     "youtube_trending": {
@@ -127,18 +126,18 @@
         "World Most Dangerous Jobs #shortvideo",
         "China&#39;s Futuristic School 😱",
         "How Much Is Too Much 😱",
-        "Walking On Water Trick Revealed! #facts #shorts",
+        "A Hole Through The Earth 😱",
         "Animal Fact Time! 🪲 #shorts #kids #learn #animals",
         "How Rare Are You 😱",
         "The Lobster 😱",
+        "What Really Happens Inside Your Body After You Take Antibiotics? 💊🦠#YouTubeShorts #halo #shorts",
+        "Walking On Water Trick Revealed! #facts #shorts",
         "क्या आपको BLACK रंग पसंद है? | Top 3 AMAZING facts | Vanta Black | #shorts #factsmine",
         "10 Facts You Didn’t Know That Could Save Your Life #Shorts",
         "Slicing A Bullet In Half?  #3danimationfact #facts #science",
-        "Indonesia village Beauty 😍😲 #nature #travel #java #villagelife #rain #mountain #facts #shorts",
         "Inside A Camel Hump 😱",
         "Strongest Glass in The World",
-        "How Many Hours Do You Sleep 😱",
-        "Fun Facts That Are Not Funny"
+        "How Many Hours Do You Sleep 😱"
       ]
     },
     "pytrends": {
@@ -152,7 +151,7 @@
   },
   "video_quality": {
     "status": "ok",
-    "avg_real_clips": 15.7,
+    "avg_real_clips": 15.8,
     "avg_lavfi_clips": 0,
     "avg_static_skipped": 0,
     "lavfi_rate_pct": 0.0,
@@ -166,18 +165,9 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 260,
+    "total_tests": 261,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,
-  "playlist_sync": {
-    "Amazing Facts #Shorts": 75,
-    "Animal Facts #Shorts": 8,
-    "Human Body Facts #Shorts": 33,
-    "Space Facts #Shorts": 12,
-    "Earth Science Facts #Shorts": 13,
-    "Ocean Facts #Shorts": 4,
-    "History Facts #Shorts": 3
-  },
-  "description_refreshed": 0
+  "description_refreshed": 3
 }
