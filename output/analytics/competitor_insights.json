@@ -41,14 +41,14 @@
     "#knowledge",
     "#trending",
     "#physics",
+    "#experiment",
+    "#youtubeshorts",
+    "#education",
     "#new",
     "#didyouknow",
-    "#experiment",
-    "#animation",
-    "#youtubeshorts",
-    "#funny",
-    "#education",
-    "#amazing"
+    "#amazing",
+    "#memes",
+    "#science experiments"
   ],
   "top_topics": [
     "science",
@@ -83,7 +83,7 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 41.8,
+  "avg_duration_secs": 41.7,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
@@ -94,5 +94,5 @@
     "How wound stitches really work",
     "How to Remove Ear Wax"
   ],
-  "timestamp": "2026-12-29T00:17:58"
+  "timestamp": "2026-12-29T21:55:38"
 }

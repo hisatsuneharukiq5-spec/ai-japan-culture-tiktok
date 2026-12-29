@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-29T00:17:59",
+  "timestamp": "2026-12-29T21:55:39",
   "internal": {
     "top5_patterns": [
       {
@@ -49,14 +49,14 @@
       "#knowledge",
       "#trending",
       "#physics",
+      "#experiment",
+      "#youtubeshorts",
+      "#education",
       "#new",
       "#didyouknow",
-      "#experiment",
-      "#animation",
-      "#youtubeshorts",
-      "#funny",
-      "#education",
-      "#amazing"
+      "#amazing",
+      "#memes",
+      "#science experiments"
     ],
     "hook_phrases": [
       "This is SO cool",
@@ -108,16 +108,16 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "gardner-webb vs kentucky",
-        "cavaliers vs celtics",
-        "elizabeth holmes",
-        "chow chow",
-        "elizabeth holmes documentary",
-        "syracuse vs duke",
-        "grand theft auto",
-        "amd chip export law january",
-        "2027 haircut trends",
-        "bobby valli"
+        "google gemini ai",
+        "laguardia airport",
+        "new taylor sheridan thriller streaming",
+        "lakers rumors",
+        "oklahoma st vs clemson",
+        "dallas cowboys news",
+        "cj carr",
+        "riley green meets elderly fan",
+        "chicago budget",
+        "fetterman"
       ]
     },
     "youtube_trending": {
@@ -126,18 +126,18 @@
         "World Most Dangerous Jobs #shortvideo",
         "China&#39;s Futuristic School 😱",
         "How Much Is Too Much 😱",
-        "A Hole Through The Earth 😱",
+        "Walking On Water Trick Revealed! #facts #shorts",
         "Animal Fact Time! 🪲 #shorts #kids #learn #animals",
         "How Rare Are You 😱",
         "The Lobster 😱",
         "What Really Happens Inside Your Body After You Take Antibiotics? 💊🦠#YouTubeShorts #halo #shorts",
-        "Walking On Water Trick Revealed! #facts #shorts",
         "क्या आपको BLACK रंग पसंद है? | Top 3 AMAZING facts | Vanta Black | #shorts #factsmine",
         "10 Facts You Didn’t Know That Could Save Your Life #Shorts",
         "Slicing A Bullet In Half?  #3danimationfact #facts #science",
         "Inside A Camel Hump 😱",
         "Strongest Glass in The World",
-        "How Many Hours Do You Sleep 😱"
+        "How Many Hours Do You Sleep 😱",
+        "Fun Facts That Are Not Funny"
       ]
     },
     "pytrends": {
@@ -165,7 +165,7 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 261,
+    "total_tests": 262,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,

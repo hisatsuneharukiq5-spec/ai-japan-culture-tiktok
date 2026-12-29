@@ -3112,12 +3112,24 @@
     "title_a": "Did you know that tardigrades survived 10 days in outer space? #Shorts",
     "title_b": "The Mariana Trench Can Swallow Mount Everest! 🌊 (3 Facts) #Shorts",
     "compare_after_hours": 48,
-    "status": "pending"
+    "status": "learned",
+    "winner": "title_a",
+    "loser": "title_b",
+    "views_a": 8263,
+    "views_b": 77,
+    "reason": "Compared 48h view counts from facts upload registry"
   },
   {
     "created_at": "2026-12-29T00:18:00",
     "title_a": "The Spacecraft That Outran Everything Humans Ever Built! 🚀 (3 Facts) #Shorts",
     "title_b": "Your Tongue Is Really Eight Muscles in One! 👅 (3 Facts) #Shorts",
+    "compare_after_hours": 48,
+    "status": "pending"
+  },
+  {
+    "created_at": "2026-12-29T21:55:40",
+    "title_a": "Earth's Biggest Waterfall Is Hidden Underwater! 🌊 (3 Facts) #Shorts",
+    "title_b": "This Lake Can BURN Your Skin, Yet Flamingos Live There! 🦩 (3 Facts) #Shorts",
     "compare_after_hours": 48,
     "status": "pending"
   }
