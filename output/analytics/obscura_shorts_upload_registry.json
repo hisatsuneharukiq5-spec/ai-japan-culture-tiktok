@@ -958,6 +958,21 @@
       "file_sha256": "4abe60e4d6e4f0dbda34fef0cd33a600d65f17cee7bb3253d6a29e82f6bf084a",
       "script_sha256": "839007c1accce61a7de5e92c4008164a1bc943bbfc9d0a8ed7f7acc5785f0bc5",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-30T23:31:36.881453+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "HmRrPhW7EZY",
+      "video_url": "https://www.youtube.com/shorts/HmRrPhW7EZY",
+      "title": "Cold Case: Hollywood's First Cover-Up #Shorts #DarkHistory #Mystery",
+      "topic": "The Murder of William Desmond Taylor",
+      "title_pattern_type": "prefix_label",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261230_233009.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_HmRrPhW7EZY_Cold_Case_Hollywood_s_First_Cover-Up_Shorts_DarkHistory_Myst.jpg",
+      "file_sha256": "decd02b282cf7b74aa51f46605247d3fef6f89cb7448d28d2bafc56fd16bb3cf",
+      "script_sha256": "dcf79eb24720c823b037c5c1f875c0e1f965554c84b9664fabd7868f30849260",
+      "status": "uploaded"
     }
   ]
 }
