@@ -973,6 +973,21 @@
       "file_sha256": "decd02b282cf7b74aa51f46605247d3fef6f89cb7448d28d2bafc56fd16bb3cf",
       "script_sha256": "dcf79eb24720c823b037c5c1f875c0e1f965554c84b9664fabd7868f30849260",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2026-12-31T23:04:30.795243+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "smCXMYlViuk",
+      "video_url": "https://www.youtube.com/shorts/smCXMYlViuk",
+      "title": "Unsolved: He Walked Into the Jungle Fore #Shorts #DarkHistory #Mystery",
+      "topic": "The Jim Thompson Disappearance in Malaysia",
+      "title_pattern_type": "prefix_label",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20261231_230328.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_smCXMYlViuk_Unsolved_He_Walked_Into_the_Jungle_Fore_Shorts_DarkHistory_M.jpg",
+      "file_sha256": "0b29d8af35d8a4e685626bb81a6093417de345b6391b0808c48b637a09dea992",
+      "script_sha256": "6bbd723ca41316c3bb14f8cf03259a0944513f534d2a141f4c35236dc257107a",
+      "status": "uploaded"
     }
   ]
 }
