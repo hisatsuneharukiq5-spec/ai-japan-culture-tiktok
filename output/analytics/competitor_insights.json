@@ -1,20 +1,20 @@
 {
   "source": "youtube_api",
-  "videos_analyzed": 44,
+  "videos_analyzed": 45,
   "pattern_counts": {
-    "statement": 23,
-    "number-lead": 7,
-    "wh-question": 7,
-    "statistic": 4,
-    "did-you-know": 3
+    "statement": 26,
+    "number-lead": 8,
+    "wh-question": 6,
+    "statistic": 3,
+    "did-you-know": 2
   },
   "top_hooks": [
     "This is SO cool",
     "What Is The Real Shape",
     "Never Do This | Science",
+    "The Last Country Norway",
     "This can help make Artificial",
     "How Deep Do Humans Have",
-    "Did You Know That In",
     "How wound stitches really work",
     "How to Remove Ear Wax",
     "Did You Know This Fact",
@@ -24,11 +24,11 @@
     "science",
     "experiment",
     "physics",
-    "sciencefacts",
     "human",
+    "sciencefacts",
+    "never",
     "ashusir",
     "unbelievable",
-    "never",
     "fastest"
   ],
   "top_hashtags": [
@@ -38,37 +38,38 @@
     "#viral",
     "#trending",
     "#knowledge",
-    "#experiment",
-    "#youtubeshorts",
-    "#physics",
     "#education",
     "#sciencefacts",
-    "#didyouknow",
+    "#experiment",
+    "#youtubeshorts",
+    "#funny",
+    "#physics",
+    "#factsmine",
     "#memes",
     "#science experiments",
-    "#youtube shorts"
+    "#didyouknow"
   ],
   "top_topics": [
     "science",
     "experiment",
     "sciencefacts",
+    "human",
     "ashusir",
     "physics",
-    "human",
+    "never",
     "didn",
     "cool",
     "gravity",
     "gifts",
     "scienceandfun",
     "ocean",
+    "real",
     "earth",
     "without",
     "really",
     "inside",
     "body",
-    "youtubeshorts",
-    "want",
-    "have"
+    "youtubeshorts"
   ],
   "title_templates": [
     "Did you know that {fact}? #Shorts",
@@ -81,16 +82,16 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 42.1,
+  "avg_duration_secs": 44.0,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
     "Never Do This | Science",
+    "The Last Country Norway",
     "This can help make Artificial",
     "How Deep Do Humans Have",
-    "Did You Know That In",
     "How wound stitches really work",
     "How to Remove Ear Wax"
   ],
-  "timestamp": "2026-12-30T21:37:18"
+  "timestamp": "2026-12-31T21:31:38"
 }

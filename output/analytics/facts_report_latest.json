@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-30T21:37:19",
+  "timestamp": "2026-12-31T21:31:38",
   "internal": {
     "top5_patterns": [
       {
@@ -30,16 +30,16 @@
   },
   "competitor": {
     "status": "youtube_api",
-    "videos_analyzed": 44,
+    "videos_analyzed": 45,
     "popular_topics": [
       "science",
       "experiment",
       "sciencefacts",
+      "human",
       "ashusir",
       "physics",
-      "human",
-      "didn",
-      "cool"
+      "never",
+      "didn"
     ],
     "hashtags": [
       "#shorts",
@@ -48,23 +48,24 @@
       "#viral",
       "#trending",
       "#knowledge",
-      "#experiment",
-      "#youtubeshorts",
-      "#physics",
       "#education",
       "#sciencefacts",
-      "#didyouknow",
+      "#experiment",
+      "#youtubeshorts",
+      "#funny",
+      "#physics",
+      "#factsmine",
       "#memes",
       "#science experiments",
-      "#youtube shorts"
+      "#didyouknow"
     ],
     "hook_phrases": [
       "This is SO cool",
       "What Is The Real Shape",
       "Never Do This | Science",
+      "The Last Country Norway",
       "This can help make Artificial",
       "How Deep Do Humans Have",
-      "Did You Know That In",
       "How wound stitches really work",
       "How to Remove Ear Wax"
     ],
@@ -83,19 +84,19 @@
       "science",
       "experiment",
       "physics",
-      "sciencefacts",
       "human",
+      "sciencefacts",
+      "never",
       "ashusir",
       "unbelievable",
-      "never",
       "fastest"
     ],
     "pattern_counts": {
-      "statement": 23,
-      "number-lead": 7,
-      "wh-question": 7,
-      "statistic": 4,
-      "did-you-know": 3
+      "statement": 26,
+      "number-lead": 8,
+      "wh-question": 6,
+      "statistic": 3,
+      "did-you-know": 2
     },
     "optimal_length_seconds": [
       55,
@@ -106,16 +107,16 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "is anthony davis playing tonight",
-        "viento",
-        "oregon vs ohio state",
-        "trey nyoni",
-        "alex manske",
-        "fireworks near me",
-        "depaul basketball",
-        "new year's eve",
-        "willie rodriguez",
-        "california vs unc"
+        "grok 5",
+        "waymond jordan",
+        "qatar",
+        "james madison basketball",
+        "william shatner",
+        "pascal siakam",
+        "five-star dl kellan hall",
+        "miami fl vs nc state",
+        "cyber threats emergency virginia",
+        "big ten vs sec bowl games 2026"
       ]
     },
     "youtube_trending": {
@@ -163,7 +164,7 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 263,
+    "total_tests": 264,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,

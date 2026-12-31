@@ -127,7 +127,7 @@ BANNED_TITLE_PATTERNS = [
 ]
 
 # FACTS_BRAIN_MANAGED_START
-LEARNED_TOPIC_STYLE = "science, experiment, sciencefacts, ashusir, physics, human, didn, cool"
+LEARNED_TOPIC_STYLE = "science, experiment, sciencefacts, human, ashusir, physics, never, didn"
 LEARNED_TITLE_TEMPLATES = [
   "Your {body_part} {shocking_claim}! {emoji}",
   "{subject} {shocking_claim}! {emoji}",
@@ -152,9 +152,9 @@ LEARNED_HOOK_PHRASES = [
   "This is SO cool",
   "What Is The Real Shape",
   "Never Do This | Science",
+  "The Last Country Norway",
   "This can help make Artificial",
   "How Deep Do Humans Have",
-  "Did You Know That In",
   "How wound stitches really work",
   "How to Remove Ear Wax"
 ]
@@ -165,15 +165,16 @@ LEARNED_HASHTAGS = [
   "#viral",
   "#trending",
   "#knowledge",
-  "#experiment",
-  "#youtubeshorts",
-  "#physics",
   "#education",
   "#sciencefacts",
-  "#didyouknow",
+  "#experiment",
+  "#youtubeshorts",
+  "#funny",
+  "#physics",
+  "#factsmine",
   "#memes",
   "#science experiments",
-  "#youtube shorts"
+  "#didyouknow"
 ]
 PREFERRED_POST_HOURS = [3, 4, 10, 12, 14]
 # FACTS_BRAIN_MANAGED_END
