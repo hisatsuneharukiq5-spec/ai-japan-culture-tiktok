@@ -988,6 +988,21 @@
       "file_sha256": "0b29d8af35d8a4e685626bb81a6093417de345b6391b0808c48b637a09dea992",
       "script_sha256": "6bbd723ca41316c3bb14f8cf03259a0944513f534d2a141f4c35236dc257107a",
       "status": "uploaded"
+    },
+    {
+      "uploaded_at": "2027-01-01T23:19:50.398965+00:00",
+      "channel_id": "UCoKDxOC6OdqsqWpFrSJn3JQ",
+      "channel_title": "The Obscura Files",
+      "video_id": "43VjNSKyth8",
+      "video_url": "https://www.youtube.com/shorts/43VjNSKyth8",
+      "title": "He Vanished Outside a Restaurant #Shorts #DarkHistory #Mystery",
+      "topic": "The Disappearance of Jimmy Hoffa",
+      "title_pattern_type": "emotion_word_present",
+      "video_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/videos/obscura_short_20270101_231846.mp4",
+      "thumbnail_path": "/home/runner/work/ai-japan-culture-tiktok/ai-japan-culture-tiktok/output/thumbnails/obscura_43VjNSKyth8_He_Vanished_Outside_a_Restaurant_Shorts_DarkHistory_Mystery.jpg",
+      "file_sha256": "0483f8abad423978e38e20ecabd787a2651f7e7b9e596ab34c84cac2daaba690",
+      "script_sha256": "c6d5e7f6ab79dbe532b497d7552b762420d31a5097758cdc761fac97d4fc786e",
+      "status": "uploaded"
     }
   ]
 }
