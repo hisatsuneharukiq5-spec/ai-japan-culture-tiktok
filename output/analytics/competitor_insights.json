@@ -1,10 +1,10 @@
 {
   "source": "youtube_api",
-  "videos_analyzed": 45,
+  "videos_analyzed": 46,
   "pattern_counts": {
-    "statement": 26,
+    "statement": 25,
     "number-lead": 8,
-    "wh-question": 6,
+    "wh-question": 8,
     "statistic": 3,
     "did-you-know": 2
   },
@@ -12,7 +12,6 @@
     "This is SO cool",
     "What Is The Real Shape",
     "Never Do This | Science",
-    "The Last Country Norway",
     "This can help make Artificial",
     "How Deep Do Humans Have",
     "How wound stitches really work",
@@ -25,10 +24,12 @@
     "experiment",
     "physics",
     "human",
-    "sciencefacts",
     "never",
     "ashusir",
+    "sciencefacts",
+    "earth",
     "unbelievable",
+    "amazing",
     "fastest"
   ],
   "top_hashtags": [
@@ -36,15 +37,15 @@
     "#facts",
     "#science",
     "#viral",
-    "#trending",
     "#knowledge",
+    "#trending",
+    "#physics",
     "#education",
-    "#sciencefacts",
+    "#factsmine",
+    "#new",
     "#experiment",
     "#youtubeshorts",
     "#funny",
-    "#physics",
-    "#factsmine",
     "#memes",
     "#science experiments",
     "#didyouknow"
@@ -52,10 +53,11 @@
   "top_topics": [
     "science",
     "experiment",
-    "sciencefacts",
     "human",
     "ashusir",
     "physics",
+    "sciencefacts",
+    "earth",
     "never",
     "didn",
     "cool",
@@ -64,7 +66,6 @@
     "scienceandfun",
     "ocean",
     "real",
-    "earth",
     "without",
     "really",
     "inside",
@@ -82,16 +83,16 @@
     "{topic} is SO cool #Shorts",
     "{topic}'s the fastest way to empty a bottle #Shorts"
   ],
-  "avg_duration_secs": 44.0,
+  "avg_duration_secs": 43.3,
   "hook_phrases": [
     "This is SO cool",
     "What Is The Real Shape",
     "Never Do This | Science",
-    "The Last Country Norway",
     "This can help make Artificial",
     "How Deep Do Humans Have",
     "How wound stitches really work",
-    "How to Remove Ear Wax"
+    "How to Remove Ear Wax",
+    "Did You Know This Fact"
   ],
-  "timestamp": "2026-12-31T21:31:38"
+  "timestamp": "2027-01-01T21:48:42"
 }

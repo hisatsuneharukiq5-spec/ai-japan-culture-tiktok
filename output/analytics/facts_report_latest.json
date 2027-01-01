@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-31T21:31:38",
+  "timestamp": "2027-01-01T21:48:42",
   "internal": {
     "top5_patterns": [
       {
@@ -30,31 +30,31 @@
   },
   "competitor": {
     "status": "youtube_api",
-    "videos_analyzed": 45,
+    "videos_analyzed": 46,
     "popular_topics": [
       "science",
       "experiment",
-      "sciencefacts",
       "human",
       "ashusir",
       "physics",
-      "never",
-      "didn"
+      "sciencefacts",
+      "earth",
+      "never"
     ],
     "hashtags": [
       "#shorts",
       "#facts",
       "#science",
       "#viral",
-      "#trending",
       "#knowledge",
+      "#trending",
+      "#physics",
       "#education",
-      "#sciencefacts",
+      "#factsmine",
+      "#new",
       "#experiment",
       "#youtubeshorts",
       "#funny",
-      "#physics",
-      "#factsmine",
       "#memes",
       "#science experiments",
       "#didyouknow"
@@ -63,11 +63,11 @@
       "This is SO cool",
       "What Is The Real Shape",
       "Never Do This | Science",
-      "The Last Country Norway",
       "This can help make Artificial",
       "How Deep Do Humans Have",
       "How wound stitches really work",
-      "How to Remove Ear Wax"
+      "How to Remove Ear Wax",
+      "Did You Know This Fact"
     ],
     "title_templates": [
       "Did you know that {fact}? #Shorts",
@@ -85,16 +85,18 @@
       "experiment",
       "physics",
       "human",
-      "sciencefacts",
       "never",
       "ashusir",
+      "sciencefacts",
+      "earth",
       "unbelievable",
+      "amazing",
       "fastest"
     ],
     "pattern_counts": {
-      "statement": 26,
+      "statement": 25,
       "number-lead": 8,
-      "wh-question": 6,
+      "wh-question": 8,
       "statistic": 3,
       "did-you-know": 2
     },
@@ -107,16 +109,16 @@
     "google_trends": {
       "status": "ok",
       "topics": [
-        "grok 5",
-        "waymond jordan",
-        "qatar",
-        "james madison basketball",
-        "william shatner",
-        "pascal siakam",
-        "five-star dl kellan hall",
-        "miami fl vs nc state",
-        "cyber threats emergency virginia",
-        "big ten vs sec bowl games 2026"
+        "mike bobo",
+        "byu football roster",
+        "jack smith",
+        "commanders vs jaguars",
+        "drew bobo",
+        "byu coach",
+        "jemele hill",
+        "chris cole",
+        "aew",
+        "lions injury report"
       ]
     },
     "youtube_trending": {
@@ -144,8 +146,9 @@
       "topics": []
     },
     "seasonal": [
-      "winter space phenomena",
-      "holiday science myths"
+      "space exploration",
+      "human body mysteries",
+      "extreme nature facts"
     ]
   },
   "video_quality": {
@@ -164,7 +167,7 @@
     "complaints": []
   },
   "ab_test": {
-    "total_tests": 264,
+    "total_tests": 265,
     "latest_status": "pending"
   },
   "channel_desc_updated": false,

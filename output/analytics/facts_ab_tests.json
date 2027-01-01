@@ -3136,19 +3136,36 @@
     "title_a": "Earth's Biggest Waterfall Is Hidden Underwater! 🌊 (3 Facts) #Shorts",
     "title_b": "This Lake Can BURN Your Skin, Yet Flamingos Live There! 🦩 (3 Facts) #Shorts",
     "compare_after_hours": 48,
-    "status": "pending"
+    "status": "learned",
+    "winner": "title_a",
+    "loser": "title_b",
+    "views_a": 73,
+    "views_b": 10,
+    "reason": "Compared 48h view counts from facts upload registry"
   },
   {
     "created_at": "2026-12-30T21:37:19",
     "title_a": "One Human Hair Can Hold 100 Grams! 💇 #Shorts",
     "title_b": "Jonathan the Tortoise Is Over 190 Years Old! 🐢 #Shorts",
     "compare_after_hours": 48,
-    "status": "pending"
+    "status": "learned",
+    "winner": "title_a",
+    "loser": "title_b",
+    "views_a": 806,
+    "views_b": 410,
+    "reason": "Compared 48h view counts from facts upload registry"
   },
   {
     "created_at": "2026-12-31T21:31:39",
     "title_a": "Identical Twins Never Share Fingerprints! 🖐️ (3 Facts) #Shorts",
     "title_b": "The Tiny Animal That Revived After 24,000 Years! ❄️ #Shorts",
+    "compare_after_hours": 48,
+    "status": "pending"
+  },
+  {
+    "created_at": "2027-01-01T21:48:43",
+    "title_a": "Your Nose Can Tell Apart 1 Trillion Smells! 👃 #Shorts",
+    "title_b": "The Lobster That Refuses To Age! 🦞 (3 Facts) #Shorts",
     "compare_after_hours": 48,
     "status": "pending"
   }
