@@ -108,6 +108,10 @@ SECONDARY_THEMES = [
 ]
 # The same subject (e.g. "immortal jellyfish") is not used again within this many days.
 SUBJECT_REPEAT_BAN_DAYS = 30
+# Avoided for this many days, but allowed when nothing else is left (src/facts_dedup.py):
+# the same body part, or a title number with the same unit within CLOSE_NUMBER_TOLERANCE.
+SOFT_REPEAT_BAN_DAYS = 14
+CLOSE_NUMBER_TOLERANCE = 0.10
 
 # ── Titles ────────────────────────────────────────────────────────────────
 # Title shapes that worked on this channel. facts_brain.py ranks them from this

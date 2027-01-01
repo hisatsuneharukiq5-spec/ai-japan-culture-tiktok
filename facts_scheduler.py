@@ -28,6 +28,7 @@ from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
 import config_facts
+from src import facts_dedup
 from src import facts_quality as fq
 from src import facts_voice as fv
 
@@ -85,7 +86,7 @@ FACTS_SUBTITLE_MAX_WORDS = 4
 POST_JITTER_MIN_SEC = 120    # 2 min minimum — more human-like
 POST_JITTER_MAX_SEC = 900   # up to 15 min — harder for YouTube to fingerprint
 FACTS_DUPLICATE_LOOKBACK_DAYS = 90
-FACTS_SCRIPT_ATTEMPTS = 5
+FACTS_SCRIPT_ATTEMPTS = 8
 RECENT_TOPIC_AVOID_COUNT = 20
 
 
@@ -1023,12 +1024,14 @@ def _build_script(
     topic: str | None = None,
     excluded_topics: set[str] | None = None,
     theme: str | None = None,
+    avoid: str = "",
 ) -> dict[str, Any]:
     """Beats, script, title, subject and closing question for one Short.
 
     `topic` forces a subject. Otherwise `theme` (or the next one from the
     rotation) is narrowed to one specific subject that is not in
-    `excluded_topics` (the subjects used in the last 30 days).
+    `excluded_topics` (the subjects used in the last 30 days). `avoid` adds
+    prompt lines about recently used body parts and numbers.
     On failure the beats are empty, which the script gate rejects: no stock
     fallback script is ever uploaded.
     """
@@ -1059,6 +1062,8 @@ def _build_script(
                 f"- Do NOT pick any of these subjects (used in the last "
                 f"{config_facts.SUBJECT_REPEAT_BAN_DAYS} days): {avoided_topics}"
             )
+            if avoid:
+                subject_rule += f"\n{avoid}"
 
         prompt = f"""Write a YouTube Shorts narration for channel '{config_facts.CHANNEL_NAME}', as beats.
 
@@ -1089,7 +1094,9 @@ Question for the viewer (said right after the script ends):
 - Max {FACTS_QUESTION_MAX_WORDS - 3} words, ends with "?"; do not mention comments or subscribing
 
 Return strict JSON:
-{{"title": "...", "topic": "the specific subject in 1 to 5 words", "question": "...",
+{{"title": "...", "topic": "the specific subject in 1 to 5 words",
+  "entity": "only the common English name of the creature, organ, object or event (e.g. glass sponge, not its lifespan)",
+  "place": "the specific named place the video is about, or an empty string", "question": "...",
   "beats": [{{"part": "hook", "text": "...", "visual": "..."}}, {{"part": "reason", ...}}, ..., {{"part": "twist", ...}}]}}
 """
         data = _json_from_model(_ask_model(prompt))
@@ -1104,6 +1111,8 @@ Return strict JSON:
             "beats": beats,
             "script": fq.assemble_script(beats, FACTS_CTA),
             "topic": data.get("topic", selected_topic),
+            "entity": str(data.get("entity") or "").strip(),
+            "place": str(data.get("place") or "").strip(),
             "theme": theme,
             "question": _viewer_question(str(data.get("question", ""))),
         }
@@ -1675,6 +1684,52 @@ def _find_youtube_duplicate_id(youtube: Any, title: str) -> str | None:
     return None
 
 
+def _unrecorded_uploads(youtube: Any, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Videos of the last 30 days that are on the channel but not in the registry.
+
+    A run whose registry push failed leaves no row, so the subject check would not see
+    that video (2026-12-22). Never stops a post: on any error the registry is used alone.
+    """
+    try:
+        from src.quota_guard import can_afford, charge
+
+        if not can_afford("playlistItems.list", 5):
+            return []
+        charge("channels.list")
+        channels = youtube.channels().list(part="contentDetails", mine=True, maxResults=1).execute()
+        uploads_id = channels["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        oldest = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=config_facts.SUBJECT_REPEAT_BAN_DAYS)
+        uploads: list[dict[str, Any]] = []
+        request = youtube.playlistItems().list(part="snippet", playlistId=uploads_id, maxResults=50)
+        for _ in range(4):  # newest first; 3 videos a day = 2 pages for 30 days
+            charge("playlistItems.list")
+            response = request.execute()
+            page = [
+                {
+                    "video_id": ((item.get("snippet") or {}).get("resourceId") or {}).get("videoId"),
+                    "title": (item.get("snippet") or {}).get("title", ""),
+                    "created_at": (item.get("snippet") or {}).get("publishedAt", ""),
+                }
+                for item in response.get("items", [])
+            ]
+            recent = [u for u in page if (facts_dedup.created_at(u) or oldest) > oldest]
+            uploads.extend(recent)
+            if len(recent) < len(page):
+                break
+            request = youtube.playlistItems().list_next(request, response)
+            if not request:
+                break
+        missing = facts_dedup.missing_from_registry(uploads, rows)
+        if missing:
+            print(f"[facts-dedup] {len(missing)} upload(s) missing from the registry: "
+                  + "; ".join(f"{u['video_id']} {u['title']}" for u in missing))
+        return missing
+    except Exception as exc:
+        logger.warning("Could not compare the registry with the channel: %s", exc)
+        print("[facts-dedup] channel list unavailable: checking against the registry only")
+        return []
+
+
 def _ensure_not_duplicate_title(youtube: Any, title: str) -> tuple[bool, str]:
     reg_dup = _find_registry_duplicate(title)
     if reg_dup:
@@ -2061,14 +2116,27 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
     recent_topics = set(_recent_subjects(rows)) if topic is None else set()
     theme = _choose_theme(rows) if topic is None else ""
     tried_themes: set[str] = set()
+    # What the channel already covered: the registry plus uploads it never recorded.
+    covered = rows + _unrecorded_uploads(youtube, rows) if topic is None else []
+    recent_topics |= {_normalize_topic(str(r.get("title", ""))) for r in covered[len(rows):]}
+    avoid = facts_dedup.avoid_notes(covered, soft_days=config_facts.SOFT_REPEAT_BAN_DAYS) if covered else ""
+    fallback: tuple[dict[str, Any], str, str] | None = None  # only breaks a soft rule
 
     for attempt in range(1, FACTS_SCRIPT_ATTEMPTS + 1):
-        script_data = _build_script(topic=topic, excluded_topics=recent_topics, theme=theme or None)
+        script_data = _build_script(topic=topic, excluded_topics=recent_topics, theme=theme or None, avoid=avoid)
         title = str(script_data.get("title", "")).strip()
         script_text = str(script_data.get("script", "")).strip()
         topic_used = str(script_data.get("topic", "")).strip()
 
+        conflict = facts_dedup.find_conflict(
+            script_data, covered,
+            hard_days=config_facts.SUBJECT_REPEAT_BAN_DAYS,
+            soft_days=config_facts.SOFT_REPEAT_BAN_DAYS,
+            tolerance=config_facts.CLOSE_NUMBER_TOLERANCE,
+        ) if topic is None else None
         repeated = _repeats_recent_subject(topic_used, recent_topics) if topic is None else None
+        if not repeated and conflict and conflict["level"] == "hard":
+            repeated = f"{conflict['row'].get('title', '')} [{conflict['reason']}]"
         if repeated:
             duplicate_reason = f"subject used in the last {config_facts.SUBJECT_REPEAT_BAN_DAYS} days: {topic_used} (~ {repeated})"
             logger.warning(
@@ -2079,6 +2147,7 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
                 repeated,
                 theme,
             )
+            print(f"[facts-dedup] rejected: {title} ~ {repeated}")
             # A theme can run short of fresh subjects: move on to another one.
             tried_themes.add(theme)
             theme = _choose_theme(rows, exclude=tried_themes)
@@ -2100,6 +2169,12 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
 
         title = _optimize_title_for_growth(title)
         ok, reason = _ensure_not_duplicate_title(youtube, title)
+        if ok and conflict:  # same body part or a close number: try for something fresher
+            duplicate_reason = f"{conflict['reason']} (~ {conflict['row'].get('title', '')})"
+            print(f"[facts-dedup] avoided: {title} ~ {duplicate_reason}")
+            fallback = fallback or (script_data, title, duplicate_reason)
+            recent_topics.add(_normalize_topic(topic_used))
+            continue
         if ok:
             duplicate_reason = ""
             break
@@ -2107,6 +2182,11 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
         duplicate_reason = reason
         logger.warning("Duplicate FACTS title candidate rejected (attempt %d/%d): %s | %s", attempt, FACTS_SCRIPT_ATTEMPTS, title, reason)
 
+    if duplicate_reason and fallback:  # nothing fresher came up: posting goes on
+        script_data, title, soft_reason = fallback
+        topic_used = str(script_data.get("topic", "")).strip()
+        duplicate_reason = ""
+        print(f"[facts-dedup] rule relaxed to keep posting: {title} ~ {soft_reason}")
     if duplicate_reason:
         raise RuntimeError(f"Could not generate non-duplicate FACTS video title after {FACTS_SCRIPT_ATTEMPTS} attempts: {duplicate_reason}")
 
@@ -2115,6 +2195,8 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
     question = _viewer_question(str((script_data or {}).get("question", "")))
     outro = _outro(question)
     theme_used = str((script_data or {}).get("theme") or theme or "")
+    entity, place = (str((script_data or {}).get(k) or "") for k in ("entity", "place"))
+    print(f"[facts-dedup] accepted: {title} | topic={topic_used} | entity={entity or '-'} | place={place or '-'}")
     script_text = fq.assemble_script(beats, outro)
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -2264,6 +2346,8 @@ def run_facts_short(topic: str | None = None, publish_after_hours: float | None 
         "title": title,
         "topic": topic_used,
         "theme": theme_used,
+        "entity": entity,
+        "place": place,
         "question": question,
         "duration": target_duration,
         "video_path": str(final_video),

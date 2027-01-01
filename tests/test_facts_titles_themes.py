@@ -210,7 +210,7 @@ def test_run_rejects_repeats_and_banned_titles_and_ends_with_the_question(monkey
     ])
     themes_asked = []
 
-    def fake_build(topic=None, excluded_topics=None, theme=None):
+    def fake_build(topic=None, excluded_topics=None, theme=None, avoid=""):
         themes_asked.append(theme)
         assert "immortal jellyfish" in excluded_topics
         return dict(next(replies), theme=theme)
@@ -224,6 +224,7 @@ def test_run_rejects_repeats_and_banned_titles_and_ends_with_the_question(monkey
 
     monkeypatch.setattr(fs, "_authenticate_youtube", lambda: object())
     monkeypatch.setattr(fs, "_registry_rows", lambda: rows)
+    monkeypatch.setattr(fs, "_unrecorded_uploads", lambda yt, r: [])
     monkeypatch.setattr(fs, "_build_script", fake_build)
     monkeypatch.setattr(fs, "_ensure_not_duplicate_title", lambda yt, title: (True, ""))
     monkeypatch.setattr(fs, "_narrate", fake_narrate)
