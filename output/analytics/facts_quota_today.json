@@ -1,6 +1,6 @@
 {
   "date": "2027-01-01",
-  "used": 5615,
+  "used": 5666,
   "log": [
     {
       "op": "channels.list",
@@ -416,6 +416,16 @@
       "op": "videos.update",
       "units": 50,
       "ts": "2027-01-01T23:32:48"
+    },
+    {
+      "op": "channels.list",
+      "units": 1,
+      "ts": "2027-01-02T00:12:05"
+    },
+    {
+      "op": "commentThreads.insert",
+      "units": 50,
+      "ts": "2027-01-02T00:12:45"
     }
   ]
 }
